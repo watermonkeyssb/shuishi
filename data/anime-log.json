@@ -1,4 +1,705 @@
 {
-  "updated_at": "2026-12-02T21:40:00+08:00",
-  "items": []
+  "updated_at": "2026-12-02T22:00:00+08:00",
+  "items": [
+    {
+      "title": "源氏物语千年纪",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/a1/d7/2098_eEuqN.jpg",
+      "release": "2009-01-15",
+      "start": "",
+      "finish": "2026-11-30",
+      "review": "前面的日期都是看完时间。",
+      "score": 6.1,
+      "link": ""
+    },
+    {
+      "title": "四叠半神话大系",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7f/c6/4019_f34f4.jpg",
+      "release": "2010-04-22",
+      "start": "",
+      "finish": "2026-11-28",
+      "review": "",
+      "score": 8.6,
+      "link": ""
+    },
+    {
+      "title": "皿三味",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-11-03",
+      "review": "棒。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "金属外壳",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/66/22/37385_2K97z.jpg",
+      "release": "1987-12-15",
+      "start": "",
+      "finish": "2026-11-03",
+      "review": "一流的开头，三流的剧本；只要看第一分钟就好了。",
+      "score": 4.3,
+      "link": ""
+    },
+    {
+      "title": "笨蛋，测试，召唤兽 一二季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-10-08",
+      "review": "好看。8 号晚上又戒断反应了，找不到番；雪之少女看不下去，玉子市场也看不下去（看太多次了，等日后回味）。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "变态王子与不笑猫",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9c/1e/45842_ZF94F.jpg",
+      "release": "2013-04-13",
+      "start": "",
+      "finish": "2026-10-06",
+      "review": "画风喜欢，女主喜欢，最后一集男主那里感动。",
+      "score": 6.9,
+      "link": ""
+    },
+    {
+      "title": "丹特丽安的书架",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/28/db/14667_FznyN.jpg",
+      "release": "2011-07-15",
+      "start": "",
+      "finish": "2026-10-05",
+      "review": "",
+      "score": 7.1,
+      "link": ""
+    },
+    {
+      "title": "末日三问",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-09-27",
+      "review": "最后一话感动。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "无职转生 第三季第14集",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-09-27",
+      "review": "期待下半部。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "调教咖啡厅",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f4/fe/204145_mbsLs.jpg",
+      "release": "2017-10-07",
+      "start": "",
+      "finish": "2026-09-25",
+      "review": "画面干净恬淡，喜欢。",
+      "score": 6.8,
+      "link": ""
+    },
+    {
+      "title": "无职转生 第一季+第二季+第三季第13集",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-09-22",
+      "review": "好看，尤其是第一季；第二季开头一般。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "孤独摇滚 第一季",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/e2/e7/328609_2EHLJ.jpg",
+      "release": "2022-10-08",
+      "start": "",
+      "finish": "2026-08-12",
+      "review": "",
+      "score": 8.4,
+      "link": ""
+    },
+    {
+      "title": "GIRLS BAND CRY（GBC）",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-08-10",
+      "review": "冰！live 的演出很强，ED 的漫画风很棒，空之箱好听；但不喜欢又是全员「天使」的包饺子结局😇",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "缘之空",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/6e/01/7157_hF46A.jpg",
+      "release": "2010-10-04",
+      "start": "",
+      "finish": "2026-08-05",
+      "review": "",
+      "score": 6.6,
+      "link": ""
+    },
+    {
+      "title": "达洛斯（史上第一部OVA）",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-07-14",
+      "review": "震撼，感动。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "横滨购物纪行",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/d5/77/9713_nMSZT.jpg",
+      "release": "1998",
+      "start": "",
+      "finish": "2026-07-11",
+      "review": "",
+      "score": 7.5,
+      "link": ""
+    },
+    {
+      "title": "新世纪福音战士 TV 版（EVA）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/e5/69/265_Z5Uou.jpg",
+      "release": "1995",
+      "start": "",
+      "finish": "2026-07-07",
+      "review": "👍🏻👍🏻👍🏻",
+      "score": 8.7,
+      "link": ""
+    },
+    {
+      "title": "摇曳露营 第一季",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg",
+      "release": "2018-01-04",
+      "start": "",
+      "finish": "2026-07-02",
+      "review": "芝麻凌可爱。",
+      "score": 8.2,
+      "link": ""
+    },
+    {
+      "title": "橙路",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/e0/2042_Ujauz.jpg",
+      "release": "1987",
+      "start": "",
+      "finish": "2026-06-23",
+      "review": "鲇川圆好美好喜欢😭",
+      "score": 7.4,
+      "link": ""
+    },
+    {
+      "title": "机动警察旧OVA",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-04-10",
+      "review": "👍🏻",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "FLCL",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/af/da/822_9y55j.jpg",
+      "release": "2000-04-26",
+      "start": "",
+      "finish": "2026-03-28",
+      "review": "看不懂。",
+      "score": 8.3,
+      "link": ""
+    },
+    {
+      "title": "回转企鹅罐",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/92/f6/18624_ZFj5M.jpg",
+      "release": "2011-07-07",
+      "start": "",
+      "finish": "2026-03-26",
+      "review": "第 12 集看哭；3/17–26 全剧看完。good👍🏻",
+      "score": 8,
+      "link": ""
+    },
+    {
+      "title": "漂流少年",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/30/fb/332649_32TAQ.jpg",
+      "release": "2021-07-15",
+      "start": "",
+      "finish": "2026-03-15",
+      "review": "",
+      "score": 7.8,
+      "link": ""
+    },
+    {
+      "title": "人鱼之殇 OVA",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-03",
+      "review": "3 月看完，具体日期没记。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "浪客剑心追忆篇",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/37/1728_HLsCr.jpg",
+      "release": "1999",
+      "start": "",
+      "finish": "2026-02-22",
+      "review": "剑是凶器，剑技是杀人的伎俩；无论用多么美丽的语言去掩饰，那始终是事实。",
+      "score": 8.9,
+      "link": ""
+    },
+    {
+      "title": "京吹全系列",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-02-18",
+      "review": "第三季 ep12 有点接受不了，久美子圣人啊。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "Ave Mujica",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/77/c3/454684_ZH5tU.jpg",
+      "release": "2025-01-02",
+      "start": "",
+      "finish": "2026-02-14",
+      "review": "第七集结尾怪怪的，其他感觉没那么糟糕。",
+      "score": 4.1,
+      "link": ""
+    },
+    {
+      "title": "It's MyGO!!!!!",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-02-10",
+      "review": "挺好哭的，剧情好。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "冰菓（3刷完）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+      "release": "2012-04-22",
+      "start": "",
+      "finish": "2026-02-09",
+      "review": "3 刷完。之前好几次没看下去，这次心静下来才看进去；细节满满，OP/ED、文化祭、绕远路的雏人偶，还有每个人略带苦涩的青春感。不愧是我当初看完就喜欢的作品，能完整重看真好。不跳 OP/ED、不开弹幕，认真看每一秒，再去打卡弹幕看大家的感想，感觉真不赖。",
+      "score": 8.1,
+      "link": ""
+    },
+    {
+      "title": "电波女与青春男",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/29/4e/10377_2xnN5.jpg",
+      "release": "2011-04-14",
+      "start": "",
+      "finish": "2026-01-31",
+      "review": "流子我说。",
+      "score": 7.1,
+      "link": ""
+    },
+    {
+      "title": "魔法少女小圆",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/cb/57/9717_sAVag.jpg",
+      "release": "2011-01-06",
+      "start": "",
+      "finish": "2026-01-18",
+      "review": "老虚确实是爱的战士啊我艹😭",
+      "score": 8.6,
+      "link": ""
+    },
+    {
+      "title": "小不点社长",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-01-18",
+      "review": "蛮搞的，正片比 OP 多没几分钟。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "关公说事 第二季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-01-14",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "关公说事 第一季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2026-01-13",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "机动战士高达SEED 第一季",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/96/c5/1860_Q7Nn5.jpg",
+      "release": "2002-10-05",
+      "start": "",
+      "finish": "2026-01-11",
+      "review": "48 集。好看，好哭，好嗑；基拉的成长史。😭",
+      "score": 7.4,
+      "link": ""
+    },
+    {
+      "title": "DARLING in the FRANXX（国家队）",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-12-29",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "电锯人 第一季+剧场版·蕾塞篇",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-12-17",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "轻音少女 第一季（2刷）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/48/9d/1424_q8FMQ.jpg",
+      "release": "2009-04-02",
+      "start": "",
+      "finish": "2025-12-09",
+      "review": "2 刷。",
+      "score": 8.3,
+      "link": ""
+    },
+    {
+      "title": "玉子市场（3刷）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f8/7f/55113_TR5Is.jpg",
+      "release": "2013-01-09",
+      "start": "",
+      "finish": "2025-12-07",
+      "review": "3 刷。",
+      "score": 7.3,
+      "link": ""
+    },
+    {
+      "title": "白箱",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/73/26/110467_Fx9tT.jpg",
+      "release": "2014-10-09",
+      "start": "",
+      "finish": "2025-11-30",
+      "review": "",
+      "score": 8.7,
+      "link": ""
+    },
+    {
+      "title": "敦君与女朋友",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/b7/a1/230940_Mk5DV.jpg",
+      "release": "2018-04-06",
+      "start": "",
+      "finish": "2025-11-27",
+      "review": "",
+      "score": 6.2,
+      "link": ""
+    },
+    {
+      "title": "终将成为你",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/bc/72/243981_J20I2.jpg",
+      "release": "2018-10-05",
+      "start": "",
+      "finish": "2025-11-26",
+      "review": "",
+      "score": 7.8,
+      "link": ""
+    },
+    {
+      "title": "更衣人偶坠入爱河（第一季+第二季）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9c/4d/333158_PA0F4.jpg",
+      "release": "2022-01-08",
+      "start": "",
+      "finish": "2025-11-17",
+      "review": "11/16–17 看完。",
+      "score": 7.2,
+      "link": ""
+    },
+    {
+      "title": "阿宅的恋爱真难",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-11-15",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "他和她的故事",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/06/b1/2049_3tnSs.jpg",
+      "release": "1998",
+      "start": "",
+      "finish": "2025-11-01",
+      "review": "",
+      "score": 7.5,
+      "link": ""
+    },
+    {
+      "title": "人形电脑天使心",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/c2/0a/12_q23bZ.jpg",
+      "release": "2002-04-02",
+      "start": "",
+      "finish": "2025-10-26",
+      "review": "",
+      "score": 7.5,
+      "link": ""
+    },
+    {
+      "title": "满脑都是○○的我没办法谈恋爱",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-10-26",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "路人女主的养成方法（第一季+第二季+剧场版）",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/6b/01/100403_R8KN2.jpg",
+      "release": "2015-01-08",
+      "start": "",
+      "finish": "2025-10-23",
+      "review": "",
+      "score": 7.2,
+      "link": ""
+    },
+    {
+      "title": "在下坂本，有何贵干",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7c/01/165829_cwSZV.jpg",
+      "release": "2016-04-07",
+      "start": "",
+      "finish": "2025-10-19",
+      "review": "",
+      "score": 6.5,
+      "link": ""
+    },
+    {
+      "title": "恋爱随意链接",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/07/2e/37154_69Axl.jpg",
+      "release": "2012-07-07",
+      "start": "",
+      "finish": "2025-10-18",
+      "review": "10/17–18 看完。",
+      "score": 7.4,
+      "link": ""
+    },
+    {
+      "title": "鸭乃桥论的禁忌推理",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/aa/fa/411426_27zIS.jpg",
+      "release": "2023-10-02",
+      "start": "",
+      "finish": "2025-10-06",
+      "review": "",
+      "score": 5.5,
+      "link": ""
+    },
+    {
+      "title": "会长是女仆大人",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/77/16/4313_Ov8p2.jpg",
+      "release": "2010-04-01",
+      "start": "",
+      "finish": "2025-10-06",
+      "review": "",
+      "score": 7,
+      "link": ""
+    },
+    {
+      "title": "薰香花朵凛然绽放",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/b8/0d/513345_jv4wM.jpg",
+      "release": "2025-07-05",
+      "start": "",
+      "finish": "2025-10-05",
+      "review": "",
+      "score": 6.9,
+      "link": ""
+    },
+    {
+      "title": "强风吹拂",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/d0/e0/248154_D8z6D.jpg",
+      "release": "2018-10-02",
+      "start": "",
+      "finish": "2025-09-26",
+      "review": "",
+      "score": 8.4,
+      "link": ""
+    },
+    {
+      "title": "石纪元 美洲篇",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-09-21",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "坏蛋联盟 第二季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2025-08-16",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "GOSICK",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9d/3d/9781_Kkik8.jpg",
+      "release": "2011-01-07",
+      "start": "",
+      "finish": "2024-09-08",
+      "review": "",
+      "score": 7.4,
+      "link": ""
+    },
+    {
+      "title": "赤发的白雪姬 第二季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2024-08-09",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "一周的朋友",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/98/a3/88493_tKAht.jpg",
+      "release": "2014-04-06",
+      "start": "",
+      "finish": "2024-07-24",
+      "review": "",
+      "score": 7.1,
+      "link": ""
+    },
+    {
+      "title": "赤发的白雪姬 第一季",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2023-08-23",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "凉宫春日的忧郁",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/21/8a/485_Et062.jpg",
+      "release": "2006-04-02",
+      "start": "",
+      "finish": "2023-07-17",
+      "review": "",
+      "score": 8.2,
+      "link": ""
+    },
+    {
+      "title": "关于前辈很烦人这件事",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2022-10-02",
+      "review": "",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "冰菓",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+      "release": "2012-04-22",
+      "start": "",
+      "finish": "2022-10-01",
+      "review": "以前看的。",
+      "score": 8.1,
+      "link": ""
+    },
+    {
+      "title": "擅长捉弄的高木同学",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/09/16/219200_wFT9i.jpg",
+      "release": "2018-01-08",
+      "start": "",
+      "finish": "2022-09-10",
+      "review": "",
+      "score": 7.5,
+      "link": ""
+    },
+    {
+      "title": "境界的彼方",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/0e/32/49278_mo7EP.jpg",
+      "release": "2013-10-02",
+      "start": "",
+      "finish": "2022-08-24",
+      "review": "以前看的。",
+      "score": 6.8,
+      "link": ""
+    },
+    {
+      "title": "玉子市场",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f8/7f/55113_TR5Is.jpg",
+      "release": "2013-01-09",
+      "start": "",
+      "finish": "2022-08-18",
+      "review": "",
+      "score": 7.3,
+      "link": ""
+    },
+    {
+      "title": "夏洛特",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9b/d6/120925_Zp040.jpg",
+      "release": "2015-07-04",
+      "start": "",
+      "finish": "2022-08-12",
+      "review": "",
+      "score": 6.4,
+      "link": ""
+    },
+    {
+      "title": "辉夜大小姐想要我告白",
+      "poster": "",
+      "release": "",
+      "start": "",
+      "finish": "2022-06-10",
+      "review": "以前看的。",
+      "score": "",
+      "link": ""
+    },
+    {
+      "title": "日常",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/0e/14/9912_vHEd6.jpg",
+      "release": "2011-04-02",
+      "start": "",
+      "finish": "2022-02-10",
+      "review": "以前看的。",
+      "score": 8.5,
+      "link": ""
+    },
+    {
+      "title": "元气少女缘结神",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/d9/f1/43525_lOAlP.jpg",
+      "release": "2012-10-01",
+      "start": "",
+      "finish": "2021-07-23",
+      "review": "",
+      "score": 7,
+      "link": ""
+    }
+  ]
 }
