@@ -310,7 +310,11 @@
     cover.appendChild(art);
 
     var localCover = item.cover && (item.cover.indexOf("assets/posters/") === 0 || item.cover.indexOf("data:image/") === 0);
-    if (SHOW_COVERS && localCover) {
+    var remoteCover = item.cover && (
+      item.cover.indexOf("https://lain.fxbgm.tv/") === 0 ||
+      /^https:\/\/i\d+\.hdslb\.com\//.test(item.cover)
+    );
+    if (SHOW_COVERS && (localCover || remoteCover)) {
       var img = document.createElement("img");
       img.src = item.cover;
       img.alt = "";

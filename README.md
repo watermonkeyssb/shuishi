@@ -37,6 +37,7 @@ shuishi/
 ├─ projects.html          # 项目：三只爬虫 + 底座
 ├─ logs.html              # 爬虫日志：真实 runs
 ├─ data.html              # 三张网：浏览抓取结果
+├─ changelog.html         # 网站日志：手动记录每次改动
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
 │  ├─ index.json
@@ -44,6 +45,7 @@ shuishi/
 │  ├─ bilibili.json
 │  ├─ douban.json
 │  └─ logs.json
+├─ assets/posters/douban/  # 豆瓣海报（可压缩内嵌进 douban.json）
 ├─ crawlers/
 │  ├─ crawl.py            # 三只爬虫 + 统一导出
 │  └─ state.db            # SQLite（首次运行生成）
@@ -93,6 +95,13 @@ python crawlers/crawl.py bilibili --topic "blender 几何节点" --pages 2
 
 ```bash
 python crawlers/crawl.py douban --pages 10
+```
+
+豆瓣海报默认下载到 `assets/posters/douban/`。为了让 GitHub Pages 只需更新一个 JSON，可以压成 WebP data URI：
+
+```bash
+node crawlers/fetch_posters.mjs
+python crawlers/embed_posters.py
 ```
 
 ### 共同底座
@@ -162,7 +171,8 @@ python -m http.server 8080 --directory shuishi
 
 - 简介：三张网入口、实时数字、最近文章、最近运行
 - 爬虫日志：从 `data/logs.json` 渲染真实 runs、7 日柱状图、状态筛选
-- 三张网：按来源分栏、搜索、排序、翻页；封面失败时显示首字占位
+- 三张网：按来源分栏、搜索、排序、翻页；豆瓣用内嵌海报，Bangumi / B 站用远程封面，失败时回退字体占位
+- 网站日志：`changelog.html`，复制一条 `<li class="log-entry">` 就能手动记一笔
 
 ## 改 UI 和布局
 
@@ -225,7 +235,7 @@ server {
 - 先看目标站的 robots.txt 和 ToS；本项目只抓公开列表/搜索页，不登录、不绕验证码、不碰付费墙。
 - 限速是默认行为，不要为了快把 `--delay` 调到 0。
 - 封面和文字版权归原站/原作者；页面只做索引和摘要，每条都链回原站，不复制全文。
-- 数据页默认不加载外链封面（`assets/data.js` 的 `SHOW_COVERS = false`），用字体封面兜底；图床可达时再打开。
+- 豆瓣海报下载到 `assets/posters/douban/`，JSON 只存路径；Bangumi 封面走 `lain.fxbgm.tv` 镜像，B 站封面直接用视频封面；加载失败都会回退字体占位。
 - 如果公开部署，建议把封面下载到自己的存储并压缩（先确认许可），或直接不显示封面。
 - Bangumi 数据经 `fxbgm.tv` 镜像获取；它是第三方前端，不是 Bangumi 官方。官方 API 可直连时优先用官方。
 - B 站匿名指纹只用于让搜索接口返回正常结果，不是登录态。
