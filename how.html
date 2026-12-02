@@ -1,0 +1,186 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>做法 · 水師</title>
+  <meta name="description" content="水師是怎么做的：三只爬虫、数据导出、封面、日志、网页编辑器和 GitHub Pages 部署。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=20261202h">
+  <script src="assets/site.js?v=20261202g" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html">简介</a>
+        <a href="articles.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="crawlers.html">爬虫</a>
+        <a href="logs.html" aria-current="page">日志</a>
+        <a href="friends.html">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>HOW / 做法</p>
+      <h1>从数据，<br>到一张卡片。</h1>
+      <p class="lede">水師没有后端。三只 Python 爬虫把数据抓成静态 JSON，网页编辑器再用 Bangumi / 豆瓣 / OMDb 和 GitHub API 把新记录写回仓库。</p>
+      <p class="log-note"><a href="logs.html#changelog">← 回网站日志</a> · <a href="editor.html">打开编辑器</a></p>
+    </section>
+
+    <div class="wrap">
+      <section class="section">
+        <header class="section-head"><span class="index">01</span><h2>总览</h2><p class="note">静态数据流</p></header>
+        <pre class="snippet"><code>Bangumi / B站 / 豆瓣
+        ↓  crawl.py（urllib + lxml + SQLite）
+   crawlers/state.db
+        ↓  export
+   data/*.json + assets/posters/
+        ↓  Git push / GitHub API
+   GitHub Pages（纯静态）
+        ↓
+   index / data / logs / editor</code></pre>
+        <p>没有数据库服务，也没有运行时后端。浏览器只读静态 JSON；网页编辑器需要保存时，直接调用 GitHub Contents API 提交文件。</p>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">02</span><h2>三只爬虫</h2><p class="note">Python</p></header>
+        <div class="net-grid">
+          <article class="net-card">
+            <p class="k">ANIME</p>
+            <h3>Bangumi</h3>
+            <p>1980–1999，按年分页；正式 API 在本网络不可达，改走 <code>fxbgm.tv</code> 镜像。封面统一换成 <code>lain.fxbgm.tv</code>。</p>
+          </article>
+          <article class="net-card">
+            <p class="k">VIDEO</p>
+            <h3>B 站</h3>
+            <p>搜索 API 先取匿名 <code>buvid3/buvid4</code>；按主题翻页，按 bvid 去重。封面直接用 <code>i*.hdslb.com</code>，浏览器 no-referrer。</p>
+          </article>
+          <article class="net-card">
+            <p class="k">MOVIE</p>
+            <h3>豆瓣</h3>
+            <p>Top250 十个 HTML 页面，lxml 解析排名、评分、导演、短评；海报下载到本地，JSON 只存路径。</p>
+          </article>
+        </div>
+        <p>统一入口是 <code>crawlers/crawl.py</code>：UA、延时、指数退避、超时；SQLite 的 <code>items</code> 表按 <code>(dataset,id)</code> 去重，<code>runs</code> 表记录每次运行。</p>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">03</span><h2>导出与精简</h2><p class="note">JSON</p></header>
+        <p><code>crawl.py export</code> 把 SQLite 导出成 <code>data/anime.json</code>、<code>bilibili.json</code>、<code>douban.json</code>、<code>index.json</code> 和 <code>logs.json</code>。动画 JSON 去掉了列表页不用的简介、日期、排名、原文链接等字段，从 3.7 MB 降到约 0.9 MB；tags 只留 3 个。</p>
+        <pre class="snippet"><code>python crawlers/crawl.py douban --pages 10
+python crawlers/crawl.py bilibili --topic blender --pages 3
+python crawlers/crawl.py export</code></pre>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">04</span><h2>封面</h2><p class="note">防盗链与回退</p></header>
+        <p>豆瓣海报：Node 带 <code>Referer: https://movie.douban.com/</code> 下载到 <code>assets/posters/douban/</code>；B 站封面直接远程加载；Bangumi 封面走 <code>lain.fxbgm.tv</code> 镜像。全部 <code>img</code> 都设置 <code>referrerPolicy="no-referrer"</code>，加载失败回退字体封面。</p>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">05</span><h2>日志页</h2><p class="note">爬虫 + 网站 + 动画 + 电影</p></header>
+        <p><code>logs.js</code> 读 <code>data/logs.json</code>，渲染统计和 7 日图；同一天运行按日期合并，点击展开到 <code>HH:MM:SS</code>。搜索和状态筛选先作用于单次运行，再重新分组。</p>
+        <p><code>watch-log.js</code> 同时渲染动画和电影：海报在左，发行/看完时间、双评分、监督/制作会社用小字；多季不同监督/公司用 <code>credits</code> 数组逐季标。</p>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">06</span><h2>网页编辑器</h2><p class="note">无后端写入</p></header>
+        <p><code>editor.html</code> + <code>assets/editor.js</code>：输入作品名，Bangumi 搜索直接请求 <code>fxbgm.tv</code>（CORS <code>*</code>）；电影再用豆瓣代理和 OMDb 补豆瓣/IMDb 评分、导演、海报。</p>
+        <p>保存不是写服务器，而是调用 GitHub Contents API：先 GET 拿 <code>sha</code>，再 PUT base64 后的 JSON。Token 只放 <code>sessionStorage</code>，不写进页面；也可以下载 JSON 手动提交。</p>
+        <pre class="snippet"><code>GET  /repos/watermonkeyssb/shuishi/contents/data/anime-log.json
+PUT  /repos/watermonkeyssb/shuishi/contents/data/anime-log.json
+Authorization: Bearer &lt;fine-grained token&gt;
+Permissions: Contents — Read and write</code></pre>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">07</span><h2>部署</h2><p class="note">GitHub Pages</p></header>
+        <p>仓库 <code>watermonkeyssb/shuishi</code> 直接托管静态文件；每次 <code>git push</code> 后 Pages 自动重建。Cloudflare Worker 留作备用入口；浏览器缓存用 <code>?v=</code> 版本号破。</p>
+      </section>
+
+      <section class="section">
+        <header class="section-head"><span class="index">08</span><h2>维护节奏</h2><p class="note">别把站点跑坏</p></header>
+        <ul>
+          <li>豆瓣 Top250 每周跑一次即可；同一天不要并发。</li>
+          <li>Bangumi 动画全量约 5 分钟，别和 B 站/豆瓣同一分钟跑。</li>
+          <li>新记录优先用网页编辑器；提交前看 GitHub Desktop 的 diff。</li>
+          <li>海报下载失败先留占位，不要让脚本用假图。</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="crawlers.html">爬虫</a>
+          <a href="logs.html">日志</a>
+          <a href="friends.html">友站</a>
+          <a href="data.html">三张网</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/watermonkeyssb" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 三只爬虫</span>
+        <span>做法 · 静态数据流</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

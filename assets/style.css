@@ -2579,3 +2579,24 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 .editor-entry-link a:hover {
   text-decoration: underline;
 }
+
+
+/* 网站日志：每条的关键做法 */
+
+.log-how {
+  margin: 10px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.log-how strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.log-how code {
+  color: var(--ink-2);
+}

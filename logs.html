@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -18,7 +18,7 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202g">
+  <link rel="stylesheet" href="assets/style.css?v=20261202h">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
   <script src="assets/watch-log.js?v=20261202g" defer></script>
@@ -173,14 +173,24 @@
           <h2>网站日志</h2>
           <p class="note">手动记录每次改动</p>
         </header>
-        <p class="log-note">最新在上。新增时在 <code>logs.html</code> 里复制一条 <code>&lt;li class="log-entry"&gt;</code>，改日期和内容。</p>
+        <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>做法页上线</h2>
+            <p>把总览、三只爬虫、导出、封面、日志、网页编辑器和部署写成 <a href="how.html">做法</a>；网站日志的每一条补上「关键做法」。</p>
+            <div class="log-tags"><span>文档</span><span>做法</span></div>
+            <p class="log-how"><strong>关键做法：</strong>把数据流拆成「抓取 → SQLite → JSON → 静态页 → GitHub API」五段，分别写成可复用的命令和接口；每条日志只留 1–2 句实现要点。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
             <h2>网页日志编辑器上线</h2>
             <p>新增 <a href="editor.html">编辑日志</a>：输入作品名自动查 Bangumi / 豆瓣 / IMDb，补海报、发行、监督、制作和评分；写完可直接用 GitHub Token 提交，或下载 JSON 手动提交。</p>
             <div class="log-tags"><span>编辑</span><span>工具</span></div>
+            <p class="log-how"><strong>关键做法：</strong>纯前端表单 + GitHub Contents API：Bangumi 搜索直连 CORS，豆瓣走 allorigins，IMDb 用 OMDb；Token 只存 sessionStorage，保存时 GET sha → PUT base64 JSON。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -189,6 +199,7 @@
             <h2>动画归入动画日志</h2>
             <p>「看番日志」更名为「动画日志」；所有动画电影、OVA、TV 共 33 条从电影日志移入动画日志。电影日志现在只保留真人电影。</p>
             <div class="log-tags"><span>动画</span><span>电影</span></div>
+            <p class="log-how"><strong>关键做法：</strong>按 <code>bgm_id</code> 和显式片单识别 33 条动画，从 movie-log 迁到 anime-log；用 <code>title+finish</code> 去重，按 finish 倒序，并同步改 tab、标题和 README。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -197,6 +208,7 @@
             <h2>电影日志补 35 部</h2>
             <p>补入 2024–2026 的 35 部电影，按看完时间记录。评分同时标豆瓣和 IMDb；导演、制作会社和海报尽量从 OMDb / 豆瓣补齐。</p>
             <div class="log-tags"><span>电影</span><span>评分</span><span>数据</span></div>
+            <p class="log-how"><strong>关键做法：</strong>拆 2024–2026 片单；豆瓣 suggest/abstract 取豆瓣分，OMDb 取 IMDb/导演/海报；无 IMDb/海报的 3 部手动补；合并去重后按看完时间排序。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -205,6 +217,7 @@
             <h2>爬虫日志按天合并</h2>
             <p>同一天的运行先合并成一行，显示当天总条数、总耗时和状态；点击日期展开到每次运行的精确时间（时:分:秒）。搜索和状态筛选仍然作用于单次运行。</p>
             <div class="log-tags"><span>日志</span><span>交互</span></div>
+            <p class="log-how"><strong>关键做法：</strong><code>logs.js</code> 按本地日期分组，汇总状态/条目/耗时；点击日期展开 <code>HH:MM:SS</code> 子行；搜索和筛选先作用于单次 run，再重新分组。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -213,6 +226,7 @@
             <h2>动画与电影记录导入</h2>
             <p>按你给的 2021–2026 片单录了 100 条，日期都按「看完时间」；海报、发行时间、评分、监督和制作会社均已从 Bangumi（bgm.lat）补齐。简称/别称保留在正式名后的括号里，系列标注季数。</p>
             <div class="log-tags"><span>动画</span><span>电影</span><span>数据</span></div>
+            <p class="log-how"><strong>关键做法：</strong>把 2021–2026 片单拆成 anime/movie 两个数组；Bangumi 搜索走 <code>fxbgm.tv</code>，别名/季数单独字段；OMDb/豆瓣补评分；100 条按 finish 倒序。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -221,6 +235,7 @@
             <h2>电影日志与海报卡片</h2>
             <p>「日志」新增电影分区，字段和动画日志一致；两个分区都在名称前加海报，发行时间和评分改成小字。</p>
             <div class="log-tags"><span>日志</span><span>海报</span></div>
+            <p class="log-how"><strong>关键做法：</strong>抽出 <code>watch-log.js</code> 共用渲染；卡片 grid 海报在左；<code>score</code>/<code>score_imdb</code> 双评分；<code>credits</code> 显示监督/制作；空状态给 JSON 模板。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -229,6 +244,7 @@
             <h2>动画日志上线</h2>
             <p>「日志」新增第三个分区：动画名称、开始时间、看完时间、简评、评分和条目链接。数据在 <code>data/anime-log.json</code>，手动添加。</p>
             <div class="log-tags"><span>日志</span><span>动画</span></div>
+            <p class="log-how"><strong>关键做法：</strong>新增 <code>#anime-log</code> section + tab；<code>data/anime-log.json</code> 空数组；<code>watch-log.js</code> 按 finish 排序；空状态给添加模板。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -237,6 +253,7 @@
             <h2>站点名统一为「水師」</h2>
             <p>首页浏览器标题只保留「水師」；页头、页脚和数据索引继续使用同一个名字。</p>
             <div class="log-tags"><span>站点</span><span>品牌</span></div>
+            <p class="log-how"><strong>关键做法：</strong>改 <code>index.html</code> title 为「水師」，补 application-name / og:site_name；页头、页脚、<code>data/index.json</code> 同步。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -245,6 +262,7 @@
             <h2>导航重组</h2>
             <p>顶部导航改为「简介 / 文章 / 项目 / 爬虫 / 日志 / 友站」。爬虫独立成页；爬虫日志和网站日志合并到「日志」；友站只保留一个 Bangumi 相关站点。</p>
             <div class="log-tags"><span>导航</span><span>日志</span></div>
+            <p class="log-how"><strong>关键做法：</strong>新增 <code>crawlers.html</code>，合并 <code>logs.html</code>；用正则统一 header/footer nav；旧 <code>changelog.html</code> 用 meta refresh 跳到 <code>logs.html#changelog</code>。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -253,6 +271,7 @@
             <h2>跳页与镜像</h2>
             <p>数据页支持输入页码直接跳转；Bangumi 条目链接改走 <code>bgm.lat</code>；网站日志加进导航。</p>
             <div class="log-tags"><span>数据</span><span>镜像</span></div>
+            <p class="log-how"><strong>关键做法：</strong><code>data.js</code> pager 加 number input + 跳转按钮；Bangumi 卡片链接改 <code>bgm.lat</code>；数据 fetch 加 <code>?v=Date.now()</code> 破缓存。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -261,6 +280,7 @@
             <h2>动画数据精简</h2>
             <p>去掉列表页不用的简介、日期、排名、原文链接等字段，<code>data/anime.json</code> 从 3.7 MB 降到约 0.9 MB，动画分栏加载更快。</p>
             <div class="log-tags"><span>性能</span><span>数据</span></div>
+            <p class="log-how"><strong>关键做法：</strong><code>export_anime</code> 去掉 summary/date/rank/original 等列表不用字段，tags 截 3 个；JSON 3.7MB→0.9MB，加载从 47s 降到约 3s。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -269,6 +289,7 @@
             <h2>三类封面补齐</h2>
             <p>B 站视频换成真实封面，Bangumi 动画换成海报；豆瓣 250 张海报改为本地文件，减小 JSON 体积。图片加载失败时自动回退到字体封面。</p>
             <div class="log-tags"><span>封面</span><span>数据</span></div>
+            <p class="log-how"><strong>关键做法：</strong>豆瓣海报下载到 <code>assets/posters/douban</code>；B 站 <code>i*.hdslb.com</code> 直接 no-referrer；Bangumi 走 <code>lain.fxbgm.tv</code>；<code>onerror</code> 回退字体封面。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -277,6 +298,7 @@
             <h2>网站日志上线</h2>
             <p>新增手动维护的改动记录。现在并入「日志」页，和爬虫运行记录放在一起。</p>
             <div class="log-tags"><span>站点</span></div>
+            <p class="log-how"><strong>关键做法：</strong>新建静态 timeline；后来并入 <code>logs.html#changelog</code>，旧链接 redirect；每条日志加日期、标题和标签。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -285,6 +307,7 @@
             <h2>GitHub Pages 上线</h2>
             <p>站点发布到 <code>watermonkeyssb.github.io/shuishi/</code>；Cloudflare Worker 保留为备用入口。</p>
             <div class="log-tags"><span>部署</span></div>
+            <p class="log-how"><strong>关键做法：</strong>仓库 <code>watermonkeyssb/shuishi</code> 直接 Pages；push 后自动 build；Cloudflare Worker 备用；静态资源加 <code>?v=</code> 破缓存。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -293,6 +316,7 @@
             <h2>豆瓣 Top250 与海报</h2>
             <p>抓完 250 部电影；海报先压缩内嵌，后改为 <code>assets/posters/douban</code> 本地文件。</p>
             <div class="log-tags"><span>数据</span><span>海报</span></div>
+            <p class="log-how"><strong>关键做法：</strong><code>crawl.py douban --pages 10</code> 抓 10 页 HTML，lxml 解析 rank/title/score/quote；SQLite upsert；海报先 data URI 后改本地文件。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -301,6 +325,7 @@
             <h2>三只爬虫跑通</h2>
             <p>动画 4,306 条、B 站 105 条（Blender / STM32）、豆瓣 250 条，共 4,661 条；日志开始记录真实运行。</p>
             <div class="log-tags"><span>爬虫</span><span>数据</span></div>
+            <p class="log-how"><strong>关键做法：</strong>统一 Fetcher + SQLite + export；Bangumi 走 fxbgm API，B 站匿名 buvid，豆瓣 HTML；runs 表记录每次运行。</p>
           </div>
         </li>
         <li class="log-entry">
@@ -309,6 +334,7 @@
             <h2>水師建站</h2>
             <p>最初的五个一级页面：简介、文章、项目、爬虫日志、友站；外加一个「三张网」数据页。</p>
             <div class="log-tags"><span>站点</span></div>
+            <p class="log-how"><strong>关键做法：</strong>纯静态 HTML/CSS/JS；<code>data-preset/theme/accent/width/view/motion</code> + CSS 变量；localStorage 存偏好；无构建步骤。</p>
           </div>
         </li>
         </ol>

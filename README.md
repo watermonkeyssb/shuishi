@@ -38,6 +38,7 @@ shuishi/
 ├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
 ├─ logs.html              # 日志：动画 + 电影 + 网站 + 爬虫 runs
 ├─ editor.html            # 网页编辑：搜索作品、写简评、提交 GitHub
+├─ how.html               # 做法：爬虫、导出、封面、日志、编辑器、部署
 ├─ data.html              # 三张网：浏览抓取结果
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
