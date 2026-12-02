@@ -270,7 +270,7 @@
         title: item.title,
         subtitle: bits.join(" · "),
         poster: item.poster,
-        onSelect: function () { fillForm(item, row.index); },
+        onSelect: function () { clearSearchResults(); fillForm(item, row.index); },
       };
     });
   }
