@@ -278,7 +278,7 @@
     var config = TABS[state.tab];
     var link = document.createElement("a");
     link.className = "data-card" + (config.kind === "bilibili" ? " video" : "");
-    link.href = item.url || "#";
+    link.href = item.url || (config.kind === "anime" ? "https://bgm.tv/subject/" + item.id : "#");
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
@@ -355,7 +355,7 @@
     var sub = document.createElement("p");
     sub.className = "data-sub";
     if (config.kind === "anime") {
-      sub.textContent = extra.original || item.subtitle || "";
+      sub.textContent = (extra.tags || []).slice(0, 3).join(" / ") || item.subtitle || "";
     } else if (config.kind === "bilibili") {
       sub.textContent = (extra.author || "未知 UP 主") + " · " + playLabel(extra.play) + " 播放 · " + (extra.duration || "");
     } else {
