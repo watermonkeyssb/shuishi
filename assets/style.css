@@ -2600,3 +2600,24 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 .log-how code {
   color: var(--ink-2);
 }
+
+
+.token-remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.token-remember input,
+.editor-form .token-remember input {
+  width: auto;
+  margin: 0;
+}
+
+.btn-quiet {
+  color: var(--muted);
+}

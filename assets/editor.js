@@ -25,6 +25,7 @@
   var formMode = $("form-mode");
   var deleteBtn = $("delete-entry");
   var tokenInput = $("gh-token");
+  var rememberInput = $("remember-token");
 
   function setStatus(node, text, kind) {
     if (!node) return;
@@ -374,10 +375,15 @@
   }
 
   async function publish() {
-    var token = tokenInput.value.trim() || sessionStorage.getItem("shuishi:gh-token") || "";
+    var token = tokenInput.value.trim() || localStorage.getItem("shuishi:gh-token") || sessionStorage.getItem("shuishi:gh-token") || "";
     if (!token) {
       setStatus(publishStatus, "先填 GitHub Token；或先用「下载 JSON」手动提交。", "warn");
       return;
+    }
+    if (rememberInput.checked) {
+      localStorage.setItem("shuishi:gh-token", token);
+    } else {
+      localStorage.removeItem("shuishi:gh-token");
     }
     sessionStorage.setItem("shuishi:gh-token", token);
     var pending = Object.keys(state.dirty).filter(function (key) { return state.dirty[key]; });
@@ -426,7 +432,14 @@
       sortItems(state.data.anime);
       sortItems(state.data.movie);
       renderList();
-      if (sessionStorage.getItem("shuishi:gh-token")) tokenInput.value = sessionStorage.getItem("shuishi:gh-token");
+      var localToken = localStorage.getItem("shuishi:gh-token");
+      var sessionToken = sessionStorage.getItem("shuishi:gh-token");
+      if (localToken) {
+        tokenInput.value = localToken;
+        rememberInput.checked = true;
+      } else if (sessionToken) {
+        tokenInput.value = sessionToken;
+      }
     } catch (err) {
       listCount.textContent = "读取失败";
       setStatus(entryStatus, "读取日志失败：" + err.message, "bad");
@@ -442,6 +455,13 @@
   deleteBtn.addEventListener("click", deleteEntry);
   $("publish-btn").addEventListener("click", publish);
   $("download-btn").addEventListener("click", download);
+  $("forget-token").addEventListener("click", function () {
+    localStorage.removeItem("shuishi:gh-token");
+    sessionStorage.removeItem("shuishi:gh-token");
+    tokenInput.value = "";
+    rememberInput.checked = false;
+    setStatus(publishStatus, "已清除记住的 Token。", "ok");
+  });
   listSearch.addEventListener("input", function () { state.query = listSearch.value; renderList(); });
   window.addEventListener("beforeunload", function (event) {
     if (state.dirty.anime || state.dirty.movie) {

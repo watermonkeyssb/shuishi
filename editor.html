@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -19,9 +19,9 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202h">
+  <link rel="stylesheet" href="assets/style.css?v=20261202i">
   <script src="assets/site.js" defer></script>
-  <script src="assets/editor.js?v=20261202h" defer></script>
+  <script src="assets/editor.js?v=20261202i" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -141,10 +141,15 @@
         <div class="publish-box">
           <label for="gh-token">GitHub Token</label>
           <input id="gh-token" type="password" placeholder="github_pat_… / ghp_…" autocomplete="off">
-          <p class="field-hint">只存在当前浏览器会话，不会写进页面。需要 <strong>Contents: Read and write</strong> 权限。</p>
+          <label class="token-remember">
+            <input id="remember-token" type="checkbox">
+            <span>在这台电脑长期记住 Token（localStorage）</span>
+          </label>
+          <p class="field-hint">不勾选时只存在当前会话；勾选后会以明文存在浏览器里，公共电脑不要用。需要 <strong>Contents: Read and write</strong> 权限。</p>
           <div class="editor-actions">
             <button class="btn btn-primary" type="button" id="publish-btn">保存到 GitHub</button>
             <button class="btn" type="button" id="download-btn">下载 JSON</button>
+            <button class="btn btn-quiet" type="button" id="forget-token">清除记住的 Token</button>
           </div>
           <p class="editor-status" id="publish-status" role="status"></p>
           <details class="token-help">

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -175,6 +175,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>编辑器记住 Token</h2>
+            <p>编辑器增加「在这台电脑长期记住 Token」选项，存 localStorage；另有「清除记住的 Token」按钮。默认仍然只存当前会话。</p>
+            <div class="log-tags"><span>编辑</span><span>体验</span></div>
+            <p class="log-how"><strong>关键做法：</strong>勾选后写入 <code>localStorage["shuishi:gh-token"]</code>，加载时优先读取并回填；不勾选则清除长期存储，只留 sessionStorage。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>

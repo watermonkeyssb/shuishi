@@ -229,7 +229,7 @@ python -m http.server 8080 --directory shuishi
 2. 补看完日期和简评，点「加入 / 更新」。
 3. 填 GitHub Token，点「保存到 GitHub」。
 
-Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 只存在当前浏览器会话，不会写进页面；也可以下载 JSON 手动提交。
+Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 默认只存在当前浏览器会话；编辑器可勾选「长期记住」（localStorage），公共电脑不要勾选。也可以下载 JSON 手动提交。
 
 ## 改 UI 和布局
 
