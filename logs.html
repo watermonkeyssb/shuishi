@@ -59,16 +59,16 @@
     <section class="page-head wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 日志</p>
       <h1>跑过的，改过的，<br>都记在这里。</h1>
-      <p class="lede">上半是爬虫运行记录，下半是网站改动日志。失败不丢人，藏起来才会重复犯错。</p>
+      <p class="lede">两个分区：爬虫运行记录、网站改动日志。默认打开网站日志，点上面的标签切换。</p>
     </section>
 
     <div class="wrap">
-      <div class="chips log-jump" aria-label="日志分区">
-        <a class="chip is-on" href="#crawler-log">爬虫日志</a>
-        <a class="chip" href="#changelog">网站日志</a>
+      <div class="chips log-jump" role="tablist" aria-label="日志分区">
+        <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="crawler-log" data-log-view="crawler">爬虫日志</button>
+        <button class="chip is-on" type="button" role="tab" aria-selected="true" aria-controls="changelog" data-log-view="changelog">网站日志</button>
       </div>
 
-      <section id="crawler-log" class="log-section">
+      <section id="crawler-log" class="log-section" hidden>
         <header class="section-head">
           <span class="index">01</span>
           <h2>爬虫日志</h2>

@@ -4,6 +4,35 @@
   var body = document.getElementById("log-body");
   if (!body) return;
 
+  var crawlerSection = document.getElementById("crawler-log");
+  var changelogSection = document.getElementById("changelog");
+  var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-log-view]"));
+
+  function showLogView(name, updateHash) {
+    if (!crawlerSection || !changelogSection) return;
+    var isCrawler = name === "crawler";
+    crawlerSection.hidden = !isCrawler;
+    changelogSection.hidden = isCrawler;
+    viewButtons.forEach(function (button) {
+      var active = button.getAttribute("data-log-view") === name;
+      button.classList.toggle("is-on", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (updateHash) {
+      try {
+        history.replaceState(null, "", isCrawler ? "#crawler-log" : "#changelog");
+      } catch (err) {}
+    }
+  }
+
+  viewButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      showLogView(button.getAttribute("data-log-view"), true);
+    });
+  });
+
+  showLogView(location.hash === "#crawler-log" ? "crawler" : "changelog", false);
+
   var state = { status: "all", query: "" };
   var rows = [];
 
