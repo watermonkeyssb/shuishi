@@ -17,21 +17,6 @@
       "studio": "トムス・エンタテインメント、手塚プロダクション"
     },
     {
-      "title": "百合熊风暴",
-      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/4a/59825_uK55k.jpg",
-      "release": "2015-01-05",
-      "start": "",
-      "finish": "2026-11-30",
-      "review": "月底看完。",
-      "score": 7.2,
-      "link": "https://bgm.lat/subject/59825",
-      "alias": "",
-      "season": "",
-      "bgm_id": 59825,
-      "director": "幾原邦彦",
-      "studio": "SILVER LINK."
-    },
-    {
       "title": "四叠半神话大系",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7f/c6/4019_f34f4.jpg",
       "release": "2010-04-22",
@@ -354,6 +339,21 @@
       "bgm_id": 7157,
       "director": "高橋丈夫",
       "studio": "ガンジス"
+    },
+    {
+      "title": "百合熊岚",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/4a/59825_uK55k.jpg",
+      "release": "2015-01-05",
+      "start": "",
+      "finish": "2026-07-31",
+      "review": "7 月底看完。",
+      "score": 7.2,
+      "link": "https://bgm.lat/subject/59825",
+      "alias": "百合熊风暴",
+      "season": "",
+      "bgm_id": 59825,
+      "director": "幾原邦彦",
+      "studio": "SILVER LINK."
     },
     {
       "title": "千年女优",
