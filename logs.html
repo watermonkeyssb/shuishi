@@ -178,6 +178,15 @@
         <li class="log-entry">
           <time datetime="2026-12-03">2026-12-03</time>
           <div>
+            <h2>修正监督 / 公司搜索</h2>
+            <p>人物搜索改成只保留匹配的人，再拉取该人全部作品；只保留「导演 / 监督 / 动画制作」角色，并按监督作品优先排序。补了「金敏 → 今敏」等常见别名。</p>
+            <div class="log-tags"><span>编辑</span><span>修正</span></div>
+            <p class="log-how"><strong>关键做法：</strong>人物接口改 <code>limit=100</code>，先按姓名过滤人物，再遍历作品角色；同一作品可能有多条 staff，先过滤角色再去重；人名别名映射放在搜索前。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-03">2026-12-03</time>
+          <div>
             <h2>编辑器支持监督 / 公司 / 别名搜索</h2>
             <p>搜索框不再只认作品名：可以输入别名、监督或制作公司；结果以带海报预览的候选卡片展示，点选后再载入详情。</p>
             <div class="log-tags"><span>编辑</span><span>搜索</span></div>

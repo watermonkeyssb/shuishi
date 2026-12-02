@@ -5,6 +5,12 @@
     anime: { file: "data/anime-log.json", label: "动画", title: "动画日志" },
     movie: { file: "data/movie-log.json", label: "电影", title: "电影日志" },
   };
+  var PERSON_ALIASES = {
+    "金敏": "今敏",
+    "宫崎俊": "宫崎骏",
+    "新海城": "新海诚",
+    "satoshi kon": "今敏",
+  };
   var state = {
     type: "anime",
     data: { anime: [], movie: [] },
@@ -307,31 +313,43 @@
       signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) return [];
-    var people = (await res.json()).data || [];
+    var q = normalize(query);
+    var people = ((await res.json()).data || []).filter(function (person) {
+      return [person.name, person.name_cn].filter(Boolean).some(function (name) {
+        var n = normalize(name);
+        return n === q || n.indexOf(q) !== -1 || (q.length >= 3 && q.indexOf(n) !== -1);
+      });
+    }).slice(0, 3);
     var results = [];
     var seen = {};
-    await Promise.all(people.slice(0, 3).map(async function (person) {
+    await Promise.all(people.map(async function (person) {
       try {
-        var workRes = await fetch("https://fxbgm.tv/v0/persons/" + person.id + "/subjects?limit=8", { signal: AbortSignal.timeout(20000) });
+        var workRes = await fetch("https://fxbgm.tv/v0/persons/" + person.id + "/subjects?limit=100", { signal: AbortSignal.timeout(20000) });
         if (!workRes.ok) return;
         var works = await workRes.json();
         (Array.isArray(works) ? works : []).forEach(function (work) {
           if (work.type !== 2 && work.type !== 6) return;
+          var staff = String(work.staff || "");
+          var isDirector = /导演|监督|总导演/.test(staff);
+          var isStudio = /动画制作/.test(staff);
+          if (!isDirector && !isStudio) return;
           var key = "bgm:" + work.id;
           if (seen[key]) return;
           seen[key] = true;
           results.push({
             key: key,
-            source: "监督 / 公司",
+            source: isDirector ? "监督作品" : "公司作品",
+            priority: isDirector ? 2 : 1,
             title: work.name_cn || work.name || "未命名",
-            subtitle: [person.name, work.staff || ""].filter(Boolean).join(" · "),
+            subtitle: [person.name, staff].filter(Boolean).join(" · "),
             poster: work.image,
             onSelect: function () { loadSubject(work.id, ""); },
           });
         });
       } catch (err) {}
     }));
-    return results.slice(0, 10);
+    results.sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
+    return results.slice(0, 12);
   }
 
   async function loadSubject(id, query) {
@@ -379,14 +397,17 @@
     clearSearchResults();
     setStatus(searchStatus, "正在找候选…", "loading");
     try {
+      var personQuery = PERSON_ALIASES[query] || PERSON_ALIASES[query.toLowerCase()] || query;
       var local = searchLocal(query);
-      var subjectPromise = searchSubjectList(query).catch(function () { return []; });
-      var personPromise = searchPersonWorks(query).catch(function () { return []; });
+      var subjectPromise = personQuery !== query
+        ? Promise.resolve([])
+        : searchSubjectList(query).catch(function () { return []; });
+      var personPromise = searchPersonWorks(personQuery).catch(function () { return []; });
       var subjectResults = await subjectPromise;
       var personResults = await personPromise;
       var seen = {};
       var results = [];
-      local.concat(subjectResults, personResults).forEach(function (item) {
+      local.concat(personResults, subjectResults).forEach(function (item) {
         if (!item || seen[item.key]) return;
         seen[item.key] = true;
         results.push(item);
@@ -395,7 +416,10 @@
       if (!results.length) {
         setStatus(searchStatus, "没有候选，换个作品名、别名、监督或公司试试。", "warn");
       } else {
-        setStatus(searchStatus, "找到 " + results.length + " 个候选；点一个有海报的，自动填入。", "ok");
+        setStatus(searchStatus,
+          "找到 " + results.length + " 个候选" +
+          (personQuery !== query ? "；已按「" + personQuery + "」查监督/公司作品" : "") +
+          "。点一个有海报的，自动填入。", "ok");
       }
     } catch (err) {
       setStatus(searchStatus, "搜索失败：" + err.message, "bad");
