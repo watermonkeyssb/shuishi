@@ -7,9 +7,12 @@
   };
   var PERSON_ALIASES = {
     "金敏": "今敏",
-    "宫崎俊": "宫崎骏",
-    "新海城": "新海诚",
     "satoshi kon": "今敏",
+    "新海诚": "新海誠",
+    "新海城": "新海誠",
+    "宫崎骏": "宮崎駿",
+    "宫崎俊": "宮崎駿",
+    "高畑勋": "高畑勲",
   };
   var state = {
     type: "anime",
@@ -330,7 +333,7 @@
         (Array.isArray(works) ? works : []).forEach(function (work) {
           if (work.type !== 2 && work.type !== 6) return;
           var staff = String(work.staff || "");
-          var isDirector = /导演|监督|总导演/.test(staff);
+          var isDirector = /(^|[、,，])\s*(导演|总导演|監督)\s*($|[、,，])/.test(staff) || /^(导演|总导演|監督)$/.test(staff);
           var isStudio = /动画制作/.test(staff);
           if (!isDirector && !isStudio) return;
           var key = "bgm:" + work.id;
@@ -343,7 +346,7 @@
             title: work.name_cn || work.name || "未命名",
             subtitle: [person.name, staff].filter(Boolean).join(" · "),
             poster: work.image,
-            onSelect: function () { loadSubject(work.id, ""); },
+            onSelect: function () { loadSubject(work.id, "", isDirector ? person.name : ""); },
           });
         });
       } catch (err) {}
@@ -352,7 +355,7 @@
     return results.slice(0, 40);
   }
 
-  async function loadSubject(id, query) {
+  async function loadSubject(id, query, directorHint) {
     try {
       var found = subjectCache[id];
       if (!found) {
@@ -363,6 +366,9 @@
         subjectCache[id] = found;
       }
       applyBangumi(found, query || "");
+      if (directorHint && !infoValue(found.infobox, ["导演", "总导演", "監督", "总监督"])) {
+        setValue("f-director", directorHint);
+      }
       clearSearchResults();
       setStatus(searchStatus, "已选中《" + (found.name_cn || found.name || "条目") + "》，补看完日期和简评。", "ok");
       document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
