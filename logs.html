@@ -176,6 +176,15 @@
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
         <li class="log-entry">
+          <time datetime="2026-12-03">2026-12-03</time>
+          <div>
+            <h2>编辑器支持监督 / 公司 / 别名搜索</h2>
+            <p>搜索框不再只认作品名：可以输入别名、监督或制作公司；结果以带海报预览的候选卡片展示，点选后再载入详情。</p>
+            <div class="log-tags"><span>编辑</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>同时查本地记录、Bangumi 作品搜索和 Bangumi 人物搜索；人物命中的监督/公司再拉 <code>/v0/persons/{id}/subjects</code>；候选统一渲染海报/标题/来源，点选时才请求 <code>/v0/subjects/{id}</code> 详情并填充。</p>
+          </div>
+        </li>
+        <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
             <h2>编辑器记住 Token</h2>

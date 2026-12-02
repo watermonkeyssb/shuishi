@@ -19,9 +19,9 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202i">
+  <link rel="stylesheet" href="assets/style.css?v=20261202j">
   <script src="assets/site.js" defer></script>
-  <script src="assets/editor.js?v=20261202i" defer></script>
+  <script src="assets/editor.js?v=20261202j" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -83,10 +83,11 @@
           <div class="field field-title">
             <label for="f-title">作品名称</label>
             <div class="title-row">
-              <input id="f-title" name="title" type="text" placeholder="例如：冰菓 / 泰坦尼克号" required>
-              <button class="btn btn-primary" type="button" id="search-btn">搜索并填充</button>
+              <input id="f-title" name="title" type="text" placeholder="作品名 / 别名 / 监督 / 公司" required>
+              <button class="btn btn-primary" type="button" id="search-btn">搜索</button>
             </div>
-            <p class="field-hint" id="search-status">先搜索，再补简评；也可以手动填。</p>
+            <p class="field-hint" id="search-status">可搜作品名、别名、监督或制作公司；结果点一下再填。</p>
+            <div class="search-results" id="search-results" hidden></div>
           </div>
 
           <div class="field-grid">

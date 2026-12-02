@@ -25,6 +25,8 @@
   var formMode = $("form-mode");
   var deleteBtn = $("delete-entry");
   var tokenInput = $("gh-token");
+  var searchResults = $("search-results");
+  var subjectCache = {};
   var rememberInput = $("remember-token");
 
   function setStatus(node, text, kind) {
@@ -87,6 +89,7 @@
     formTitle.textContent = "新增" + FILES[state.type].label;
     formMode.textContent = "新建";
     deleteBtn.hidden = true;
+    clearSearchResults();
     setStatus(entryStatus, "");
   }
 
@@ -194,16 +197,227 @@
     return "";
   }
 
+  function clearSearchResults() {
+    if (!searchResults) return;
+    searchResults.hidden = true;
+    searchResults.replaceChildren();
+  }
+
+  function renderSearchResults(results) {
+    if (!searchResults) return;
+    clearSearchResults();
+    if (!results.length) return;
+    results.slice(0, 18).forEach(function (result) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "search-result";
+
+      var poster = document.createElement("span");
+      poster.className = "search-poster";
+      if (result.poster) {
+        var img = document.createElement("img");
+        img.src = String(result.poster).replace("https://lain.bgm.tv/", "https://lain.fxbgm.tv/");
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", function () {
+          img.remove();
+          poster.classList.add("is-empty");
+          poster.textContent = "?";
+        });
+        poster.appendChild(img);
+      } else {
+        poster.classList.add("is-empty");
+        poster.textContent = "?";
+      }
+
+      var info = document.createElement("span");
+      info.className = "search-result-info";
+      var title = document.createElement("b");
+      title.textContent = result.title || "未命名";
+      var subtitle = document.createElement("small");
+      subtitle.textContent = result.subtitle || "";
+      var source = document.createElement("em");
+      source.textContent = result.source || "";
+      info.append(title, subtitle, source);
+
+      button.append(poster, info);
+      button.addEventListener("click", function () {
+        result.onSelect();
+      });
+      searchResults.appendChild(button);
+    });
+    searchResults.hidden = false;
+  }
+
+  function searchLocal(query) {
+    var needle = String(query || "").toLowerCase();
+    if (!needle) return [];
+    return currentItems().map(function (item, index) {
+      return { item: item, index: index };
+    }).filter(function (row) {
+      var text = [row.item.title, row.item.alias, row.item.director, row.item.studio].join(" ").toLowerCase();
+      return text.indexOf(needle) !== -1;
+    }).slice(0, 6).map(function (row) {
+      var item = row.item;
+      var bits = [];
+      if (item.finish) bits.push(item.finish);
+      if (item.director) bits.push(item.director);
+      if (item.studio) bits.push(item.studio);
+      return {
+        key: "local:" + row.index,
+        source: "已有记录",
+        title: item.title,
+        subtitle: bits.join(" · "),
+        poster: item.poster,
+        onSelect: function () { fillForm(item, row.index); },
+      };
+    });
+  }
+
+  async function searchSubjectList(query) {
+    var res = await fetch("https://fxbgm.tv/v0/search/subjects?limit=10", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ keyword: query, filter: { type: state.type === "movie" ? [6, 2] : [2] } }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error("Bangumi HTTP " + res.status);
+    var list = (await res.json()).data || [];
+    return list.map(function (item) {
+      var bits = [];
+      if (item.date) bits.push(item.date);
+      if (item.platform) bits.push(item.platform);
+      return {
+        key: "bgm:" + item.id,
+        source: "Bangumi",
+        title: item.name_cn || item.name || "未命名",
+        subtitle: bits.join(" · "),
+        poster: item.images && (item.images.medium || item.images.common),
+        onSelect: function () { loadSubject(item.id, query); },
+      };
+    });
+  }
+
+  async function searchPersonWorks(query) {
+    var res = await fetch("https://fxbgm.tv/v0/search/persons?limit=3", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ keyword: query }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) return [];
+    var people = (await res.json()).data || [];
+    var results = [];
+    var seen = {};
+    await Promise.all(people.slice(0, 3).map(async function (person) {
+      try {
+        var workRes = await fetch("https://fxbgm.tv/v0/persons/" + person.id + "/subjects?limit=8", { signal: AbortSignal.timeout(20000) });
+        if (!workRes.ok) return;
+        var works = await workRes.json();
+        (Array.isArray(works) ? works : []).forEach(function (work) {
+          if (work.type !== 2 && work.type !== 6) return;
+          var key = "bgm:" + work.id;
+          if (seen[key]) return;
+          seen[key] = true;
+          results.push({
+            key: key,
+            source: "监督 / 公司",
+            title: work.name_cn || work.name || "未命名",
+            subtitle: [person.name, work.staff || ""].filter(Boolean).join(" · "),
+            poster: work.image,
+            onSelect: function () { loadSubject(work.id, ""); },
+          });
+        });
+      } catch (err) {}
+    }));
+    return results.slice(0, 10);
+  }
+
+  async function loadSubject(id, query) {
+    try {
+      var found = subjectCache[id];
+      if (!found) {
+        setStatus(searchStatus, "载入条目…", "loading");
+        var res = await fetch("https://fxbgm.tv/v0/subjects/" + id, { signal: AbortSignal.timeout(20000) });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        found = await res.json();
+        subjectCache[id] = found;
+      }
+      applyBangumi(found, query || "");
+      clearSearchResults();
+      setStatus(searchStatus, "已选中《" + (found.name_cn || found.name || "条目") + "》，补看完日期和简评。", "ok");
+      document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (state.type === "movie") enrichMovie(formValue("f-title"));
+    } catch (err) {
+      setStatus(searchStatus, "载入失败：" + err.message, "bad");
+    }
+  }
+
+  async function enrichMovie(query) {
+    setStatus(searchStatus, "已选中；补豆瓣 / IMDb…", "loading");
+    var douban = null;
+    try {
+      douban = await searchDouban(query);
+    } catch (err) {}
+    try {
+      await searchOmdb((douban && douban.hit && douban.hit.sub_title) || formValue("f-title"));
+      setStatus(searchStatus, "已填充；检查一下，再写简评。", "ok");
+    } catch (err) {
+      setStatus(searchStatus, "已填充 Bangumi 信息；豆瓣 / IMDb 没补全。", "warn");
+    }
+  }
+
+  async function doSearch() {
+    var query = formValue("f-title");
+    if (!query) {
+      setStatus(searchStatus, "先输入作品名、别名、监督或公司。", "warn");
+      return;
+    }
+    var button = $("search-btn");
+    button.disabled = true;
+    clearSearchResults();
+    setStatus(searchStatus, "正在找候选…", "loading");
+    try {
+      var local = searchLocal(query);
+      var subjectPromise = searchSubjectList(query).catch(function () { return []; });
+      var personPromise = searchPersonWorks(query).catch(function () { return []; });
+      var subjectResults = await subjectPromise;
+      var personResults = await personPromise;
+      var seen = {};
+      var results = [];
+      local.concat(subjectResults, personResults).forEach(function (item) {
+        if (!item || seen[item.key]) return;
+        seen[item.key] = true;
+        results.push(item);
+      });
+      renderSearchResults(results);
+      if (!results.length) {
+        setStatus(searchStatus, "没有候选，换个作品名、别名、监督或公司试试。", "warn");
+      } else {
+        setStatus(searchStatus, "找到 " + results.length + " 个候选；点一个有海报的，自动填入。", "ok");
+      }
+    } catch (err) {
+      setStatus(searchStatus, "搜索失败：" + err.message, "bad");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function applyBangumi(found, query) {
     var title = found.name_cn || found.name || query;
+    var director = infoValue(found.infobox, ["导演", "总导演", "監督", "总监督"]);
+    var studio = infoValue(found.infobox, ["动画制作", "制作", "製作", "动画制作公司", "制作公司", "工作室"]);
+    var q = normalize(query || "");
+    var staffQuery = q && ((normalize(director).indexOf(q) !== -1) || (normalize(studio).indexOf(q) !== -1));
     setValue("f-title", title);
-    if (!formValue("f-alias") && normalize(title) !== normalize(query)) setValue("f-alias", query);
+    if (query && !staffQuery && !formValue("f-alias") && normalize(title) !== q) setValue("f-alias", query);
     setValue("f-poster", (found.images && (found.images.medium || found.images.large)) ? (found.images.medium || found.images.large).replace("https://lain.bgm.tv/", "https://lain.fxbgm.tv/") : formValue("f-poster"));
     setValue("f-release", found.date || formValue("f-release"));
     var score = found.rating && found.rating.score;
     if (score) setValue("f-score", score);
-    setValue("f-director", infoValue(found.infobox, ["导演", "总导演", "監督", "总监督"]) || formValue("f-director"));
-    setValue("f-studio", infoValue(found.infobox, ["动画制作", "制作", "製作", "动画制作公司", "制作公司", "工作室"]) || formValue("f-studio"));
+    setValue("f-director", director || formValue("f-director"));
+    setValue("f-studio", studio || formValue("f-studio"));
     if (found.id) setValue("f-link", "https://bgm.lat/subject/" + found.id);
   }
 
@@ -255,55 +469,6 @@
     var rate = data && data.subject && data.subject.rate;
     if (rate) setValue("f-score", rate);
     return { hit: hit, rate: rate };
-  }
-
-  async function doSearch() {
-    var query = formValue("f-title");
-    if (!query) {
-      setStatus(searchStatus, "先输入作品名称。", "warn");
-      return;
-    }
-    var button = $("search-btn");
-    button.disabled = true;
-    try {
-      if (state.type === "movie") {
-        var douban = null;
-        setStatus(searchStatus, "查豆瓣…", "loading");
-        try {
-          douban = await searchDouban(query);
-        } catch (err) {
-          setStatus(searchStatus, "豆瓣没连上，继续查 IMDb…", "warn");
-        }
-        var omdbQuery = (douban && douban.hit && douban.hit.sub_title) || query;
-        try {
-          await searchOmdb(omdbQuery);
-          setStatus(searchStatus, "豆瓣 / IMDb 已填充。检查一下，再写简评。", "ok");
-        } catch (err) {
-          setStatus(searchStatus, "IMDb 没查到；再试 Bangumi…", "warn");
-        }
-        if (!formValue("f-poster") || !formValue("f-release")) {
-          try {
-            await searchBangumi(query);
-            setStatus(searchStatus, "已用 Bangumi 补了缺的信息。检查一下。", "ok");
-          } catch (err) {
-            if (!formValue("f-poster")) setStatus(searchStatus, "没找到完整信息，手动补一下。", "warn");
-          }
-        }
-      } else {
-        setStatus(searchStatus, "搜索 Bangumi…", "loading");
-        await searchBangumi(query);
-        try {
-          await searchDouban(query);
-          setStatus(searchStatus, "已填充。检查一下，再写简评。", "ok");
-        } catch (err) {
-          setStatus(searchStatus, "已填充 Bangumi 信息。", "ok");
-        }
-      }
-    } catch (err) {
-      setStatus(searchStatus, "搜索失败：" + err.message, "bad");
-    } finally {
-      button.disabled = false;
-    }
   }
 
   function saveEntry(event) {
