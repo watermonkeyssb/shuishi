@@ -1986,3 +1986,33 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   }
   .log-entry time { padding-top: 0; }
 }
+
+
+/* 数据页：自由跳页 */
+
+.pager { flex-wrap: wrap; }
+
+.pager-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pager-jump input {
+  width: 64px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 12px/1 var(--font-mono);
+  text-align: center;
+}
+
+.pager-jump input:focus {
+  border-color: var(--accent);
+  outline: none;
+}

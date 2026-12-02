@@ -265,7 +265,39 @@
       scrollToGrid();
     });
 
-    pager.replaceChildren(prev, info, next);
+    var jump = document.createElement("span");
+    jump.className = "pager-jump";
+    var jumpLabel = document.createElement("span");
+    jumpLabel.textContent = "跳到";
+    var jumpInput = document.createElement("input");
+    jumpInput.type = "number";
+    jumpInput.min = "1";
+    jumpInput.max = String(pages);
+    jumpInput.value = String(state.page);
+    jumpInput.setAttribute("aria-label", "跳转到第几页");
+    var jumpButton = document.createElement("button");
+    jumpButton.type = "button";
+    jumpButton.textContent = "跳转";
+    var jumpTo = function () {
+      var target = parseInt(jumpInput.value, 10);
+      if (!Number.isFinite(target)) {
+        jumpInput.value = String(state.page);
+        return;
+      }
+      state.page = Math.min(pages, Math.max(1, target));
+      render();
+      scrollToGrid();
+    };
+    jumpButton.addEventListener("click", jumpTo);
+    jumpInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        jumpTo();
+      }
+    });
+    jump.append(jumpLabel, jumpInput, jumpButton);
+
+    pager.replaceChildren(prev, info, next, jump);
   }
 
   function scrollToGrid() {
@@ -278,7 +310,7 @@
     var config = TABS[state.tab];
     var link = document.createElement("a");
     link.className = "data-card" + (config.kind === "bilibili" ? " video" : "");
-    link.href = item.url || (config.kind === "anime" ? "https://bgm.tv/subject/" + item.id : "#");
+    link.href = item.url || (config.kind === "anime" ? "https://bgm.lat/subject/" + item.id : "#");
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
