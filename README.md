@@ -34,10 +34,10 @@
 shuishi/
 ├─ index.html             # 简介：三张网、数字、最近文章、最近运行
 ├─ articles.html          # 文章
-├─ projects.html          # 项目：三只爬虫 + 底座
-├─ logs.html              # 爬虫日志：真实 runs
+├─ projects.html          # 项目：站点周边工具
+├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
+├─ logs.html              # 日志：爬虫 runs + 网站日志
 ├─ data.html              # 三张网：浏览抓取结果
-├─ changelog.html         # 网站日志：手动记录每次改动
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
 │  ├─ index.json
@@ -165,14 +165,14 @@ python -m http.server 8080 --directory shuishi
 }
 ```
 
-## 站点：五个一级菜单 + 一个数据页
+## 站点：六个一级菜单 + 一个数据页
 
-一级菜单固定为 **简介 / 文章 / 项目 / 爬虫日志 / 友站**。数据浏览页 `data.html` 从简介、项目、页脚进入，不占一级菜单。
+一级菜单固定为 **简介 / 文章 / 项目 / 爬虫 / 日志 / 友站**。数据浏览页 `data.html` 从爬虫页、简介和页脚进入，不占一级菜单。
 
 - 简介：三张网入口、实时数字、最近文章、最近运行
-- 爬虫日志：从 `data/logs.json` 渲染真实 runs、7 日柱状图、状态筛选
-- 三张网：按来源分栏、搜索、排序、翻页；豆瓣用内嵌海报，Bangumi / B 站用远程封面，失败时回退字体占位
-- 网站日志：`changelog.html`，复制一条 `<li class="log-entry">` 就能手动记一笔
+- 日志：上半是爬虫真实 runs、7 日柱状图和状态筛选；下半是手动维护的网站日志
+- 三张网：按来源分栏、搜索、排序、翻页；豆瓣用本地海报，Bangumi / B 站用远程封面，失败时回退字体占位
+- 网站日志并入 `logs.html#changelog`，复制一条 `<li class="log-entry">` 就能记一笔
 
 ## 改 UI 和布局
 

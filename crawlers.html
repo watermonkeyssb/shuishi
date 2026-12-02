@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爬虫 · 水師</title>
+  <meta name="description" content="水師的三只爬虫：Bangumi 动画、B站视频、豆瓣电影；抓取、入库、导出和日志。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html">简介</a>
+        <a href="articles.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="crawlers.html" aria-current="page">爬虫</a>
+        <a href="logs.html">日志</a>
+        <a href="friends.html">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CRAWLERS / 爬虫</p>
+      <h1>三只爬虫，<br>一个底座。</h1>
+      <p class="lede">动画、B 站、豆瓣各一只；共用抓取器、SQLite、导出脚本和日志。数据入口在「三张网」，运行记录在「日志」。</p>
+    </section>
+
+    <div class="wrap">
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="p-top"><span class="p-no">01 / ANIME</span><span class="status ok">维护中</span></div>
+          <h2>动画网 <span>Anime Net</span></h2>
+          <p>Bangumi 1980–1999，国家不限。按年扫描、去重，保留评分、标签、海报和条目链接。</p>
+          <ul class="stack"><li>Python</li><li>Bangumi API</li><li>SQLite</li></ul>
+          <div class="p-foot"><span>4,306 条</span><a href="data.html#anime">看数据 ↗</a></div>
+        </article>
+
+        <article class="project-card">
+          <div class="p-top"><span class="p-no">02 / VIDEO</span><span class="status ok">维护中</span></div>
+          <h2>视频网 <span>Video Net</span></h2>
+          <p>按关键词抓 B 站搜索结果，主题是参数；Blender、STM32 都行。匿名指纹，不登录。</p>
+          <ul class="stack"><li>Python</li><li>Bilibili API</li><li>JSON</li></ul>
+          <div class="p-foot"><span>105 条 · 两个主题</span><a href="data.html#bilibili">看数据 ↗</a></div>
+        </article>
+
+        <article class="project-card">
+          <div class="p-top"><span class="p-no">03 / MOVIE</span><span class="status ok">维护中</span></div>
+          <h2>电影网 <span>Movie Net</span></h2>
+          <p>豆瓣 Top250 全量，十页一次抓完；海报下载到本地，JSON 只存路径。</p>
+          <ul class="stack"><li>Python</li><li>lxml</li><li>SQLite</li></ul>
+          <div class="p-foot"><span>250 条</span><a href="data.html#douban">看数据 ↗</a></div>
+        </article>
+
+        <article class="project-card">
+          <div class="p-top"><span class="p-no">04 / CORE</span><span class="status warn">实验</span></div>
+          <h2>潮汐 <span>Tide</span></h2>
+          <p>三只爬虫的共同底座：限速、重试、SQLite 入库、失败记录、JSON 导出。一个入口跑全部。</p>
+          <ul class="stack"><li>Python</li><li>SQLite</li><li>cron</li></ul>
+          <div class="p-foot"><span>统一调度</span><a href="logs.html#crawler-log">看日志 ↗</a></div>
+        </article>
+      </div>
+
+      <section class="section">
+        <header class="section-head">
+          <span class="index">+</span>
+          <h2>入口</h2>
+          <p class="note">数据和运行记录</p>
+        </header>
+        <div class="net-grid">
+          <article class="net-card">
+            <p class="k">DATA</p>
+            <h3>三张网</h3>
+            <p>4,661 条收录：动画、B 站、豆瓣，支持搜索、排序和跳页。</p>
+            <a class="link-btn" href="data.html">看数据 →</a>
+          </article>
+          <article class="net-card">
+            <p class="k">LOGS</p>
+            <h3>爬虫日志</h3>
+            <p>每次运行的时间、目标、状态、条数和耗时；失败也留着。</p>
+            <a class="link-btn" href="logs.html#crawler-log">看运行记录 →</a>
+          </article>
+          <article class="net-card">
+            <p class="k">SITE</p>
+            <h3>网站日志</h3>
+            <p>封面、数据、导航和部署的改动记录，手动维护。</p>
+            <a class="link-btn" href="logs.html#changelog">看改动 →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <header class="section-head">
+          <span class="index">+</span>
+          <h2>怎么跑</h2>
+          <p class="note">一条命令，三张网</p>
+        </header>
+        <pre class="snippet"><code># 三只一起跑
+python crawlers/crawl.py all
+
+# 只跑 B 站，主题换成 STM32
+python crawlers/crawl.py bilibili --topic stm32 --pages 3
+
+# 只重新导出 JSON
+python crawlers/crawl.py export</code></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="crawlers.html">爬虫</a>
+          <a href="logs.html">日志</a>
+          <a href="friends.html">友站</a>
+          <a href="data.html">三张网</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/watermonkeyssb" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="friends.html#apply">交换友链 →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 三只爬虫</span>
+        <span>三只爬虫 · 静态导出</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

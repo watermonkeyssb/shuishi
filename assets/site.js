@@ -301,3 +301,18 @@
 
   syncControls();
 })();
+
+
+/* 让 logs.html#changelog 这类深链接在内容渲染后仍然能定位 */
+(function () {
+  function jumpToHash() {
+    if (!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+  }
+  window.addEventListener("load", function () {
+    setTimeout(jumpToHash, 120);
+  });
+})();

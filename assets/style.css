@@ -2016,3 +2016,23 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   border-color: var(--accent);
   outline: none;
 }
+
+
+/* 日志页：爬虫日志 + 网站日志 */
+
+.log-jump {
+  margin: 0 0 6px;
+}
+
+.log-jump a.chip {
+  text-decoration: none;
+}
+
+.log-section {
+  margin-top: 54px;
+  scroll-margin-top: 88px;
+}
+
+.log-section .section-head {
+  margin-top: 0;
+}

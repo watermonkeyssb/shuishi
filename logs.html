@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>爬虫日志 · 水師</title>
-  <meta name="description" content="水師三只爬虫的真实运行日志：成功、失败、抓了多少、跑了多久。">
+  <title>日志 · 水師</title>
+  <meta name="description" content="水師的日志：三只爬虫的真实运行记录，以及网站每一次改动。">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
@@ -41,9 +41,9 @@
         <a href="index.html">简介</a>
         <a href="articles.html">文章</a>
         <a href="projects.html">项目</a>
-        <a href="logs.html" aria-current="page">爬虫日志</a>
+        <a href="crawlers.html">爬虫</a>
+        <a href="logs.html" aria-current="page">日志</a>
         <a href="friends.html">友站</a>
-        <a href="changelog.html">网站日志</a>
       </nav>
       <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -57,50 +57,146 @@
 
   <main id="main">
     <section class="page-head wrap">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 爬虫日志</p>
-      <h1>跑过的，都记下来。</h1>
-      <p class="lede">三只爬虫的真实运行记录：抓了多少、跑了多久、哪里失败了。失败不丢人，藏起来才会重复犯错。</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 日志</p>
+      <h1>跑过的，改过的，<br>都记在这里。</h1>
+      <p class="lede">上半是爬虫运行记录，下半是网站改动日志。失败不丢人，藏起来才会重复犯错。</p>
     </section>
 
     <div class="wrap">
-      <div class="log-summary">
-        <div class="sum-card"><b id="sum-runs">0</b><span>累计运行</span></div>
-        <div class="sum-card ok"><b id="sum-ok">0</b><span>成功</span></div>
-        <div class="sum-card fail"><b id="sum-bad">0</b><span>失败 / 部分失败</span></div>
-        <div class="sum-card"><b id="sum-items">0</b><span>写入条目</span></div>
+      <div class="chips log-jump" aria-label="日志分区">
+        <a class="chip is-on" href="#crawler-log">爬虫日志</a>
+        <a class="chip" href="#changelog">网站日志</a>
       </div>
 
-      <div class="chart" id="log-chart" role="img" aria-label="最近 7 天抓取量"></div>
+      <section id="crawler-log" class="log-section">
+        <header class="section-head">
+          <span class="index">01</span>
+          <h2>爬虫日志</h2>
+          <p class="note">真实运行记录</p>
+        </header>
 
-      <div class="toolbar">
-        <label class="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path>
-          </svg>
-          <span class="sr-only">搜索日志</span>
-          <input id="log-search" type="search" placeholder="搜索目标、备注或参数…" autocomplete="off">
-        </label>
-        <div class="chips" aria-label="按状态筛选">
-          <button class="chip is-on" type="button" data-log-status="all">全部</button>
-          <button class="chip" type="button" data-log-status="ok">成功</button>
-          <button class="chip" type="button" data-log-status="warn">部分失败</button>
-          <button class="chip" type="button" data-log-status="fail">失败</button>
+        <div class="log-summary">
+          <div class="sum-card"><b id="sum-runs">0</b><span>累计运行</span></div>
+          <div class="sum-card ok"><b id="sum-ok">0</b><span>成功</span></div>
+          <div class="sum-card fail"><b id="sum-bad">0</b><span>失败 / 部分失败</span></div>
+          <div class="sum-card"><b id="sum-items">0</b><span>写入条目</span></div>
         </div>
-      </div>
-      <p class="result-line" id="log-count" aria-live="polite">读取中…</p>
 
-      <div class="table-wrap">
-        <table class="log-table">
-          <thead>
-            <tr><th>时间</th><th>目标</th><th>状态</th><th class="num">条目</th><th class="num">耗时</th><th>备注</th></tr>
-          </thead>
-          <tbody id="log-body">
-            <tr><td colspan="6" class="muted">正在读取 data/logs.json…</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="empty" id="log-empty" hidden>没有匹配的记录，换个状态或关键词试试。</p>
-      <p class="log-note">日志来自 crawlers/state.db 的 runs 表，每次运行自动追加；表格显示最近 80 条。数据文件在 data/logs.json。</p>
+        <div class="chart" id="log-chart" role="img" aria-label="最近 7 天抓取量"></div>
+
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path>
+            </svg>
+            <span class="sr-only">搜索日志</span>
+            <input id="log-search" type="search" placeholder="搜索目标、备注或参数…" autocomplete="off">
+          </label>
+          <div class="chips" aria-label="按状态筛选">
+            <button class="chip is-on" type="button" data-log-status="all">全部</button>
+            <button class="chip" type="button" data-log-status="ok">成功</button>
+            <button class="chip" type="button" data-log-status="warn">部分失败</button>
+            <button class="chip" type="button" data-log-status="fail">失败</button>
+          </div>
+        </div>
+        <p class="result-line" id="log-count" aria-live="polite">读取中…</p>
+
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr><th>时间</th><th>目标</th><th>状态</th><th class="num">条目</th><th class="num">耗时</th><th>备注</th></tr>
+            </thead>
+            <tbody id="log-body">
+              <tr><td colspan="6" class="muted">正在读取 data/logs.json…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty" id="log-empty" hidden>没有匹配的记录，换个状态或关键词试试。</p>
+        <p class="log-note">日志来自 crawlers/state.db 的 runs 表，每次运行自动追加；表格显示最近 80 条。数据文件在 data/logs.json。</p>
+      </section>
+
+      <section id="changelog" class="log-section">
+        <header class="section-head">
+          <span class="index">02</span>
+          <h2>网站日志</h2>
+          <p class="note">手动记录每次改动</p>
+        </header>
+        <p class="log-note">最新在上。新增时在 <code>logs.html</code> 里复制一条 <code>&lt;li class="log-entry"&gt;</code>，改日期和内容。</p>
+        <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>导航重组</h2>
+            <p>顶部导航改为「简介 / 文章 / 项目 / 爬虫 / 日志 / 友站」。爬虫独立成页；爬虫日志和网站日志合并到「日志」；友站只保留一个 Bangumi 相关站点。</p>
+            <div class="log-tags"><span>导航</span><span>日志</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>跳页与镜像</h2>
+            <p>数据页支持输入页码直接跳转；Bangumi 条目链接改走 <code>bgm.lat</code>；网站日志加进导航。</p>
+            <div class="log-tags"><span>数据</span><span>镜像</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>动画数据精简</h2>
+            <p>去掉列表页不用的简介、日期、排名、原文链接等字段，<code>data/anime.json</code> 从 3.7 MB 降到约 0.9 MB，动画分栏加载更快。</p>
+            <div class="log-tags"><span>性能</span><span>数据</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>三类封面补齐</h2>
+            <p>B 站视频换成真实封面，Bangumi 动画换成海报；豆瓣 250 张海报改为本地文件，减小 JSON 体积。图片加载失败时自动回退到字体封面。</p>
+            <div class="log-tags"><span>封面</span><span>数据</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>网站日志上线</h2>
+            <p>新增手动维护的改动记录。现在并入「日志」页，和爬虫运行记录放在一起。</p>
+            <div class="log-tags"><span>站点</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>GitHub Pages 上线</h2>
+            <p>站点发布到 <code>watermonkeyssb.github.io/shuishi/</code>；Cloudflare Worker 保留为备用入口。</p>
+            <div class="log-tags"><span>部署</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>豆瓣 Top250 与海报</h2>
+            <p>抓完 250 部电影；海报先压缩内嵌，后改为 <code>assets/posters/douban</code> 本地文件。</p>
+            <div class="log-tags"><span>数据</span><span>海报</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-01">2026-12-01</time>
+          <div>
+            <h2>三只爬虫跑通</h2>
+            <p>动画 4,306 条、B 站 105 条（Blender / STM32）、豆瓣 250 条，共 4,661 条；日志开始记录真实运行。</p>
+            <div class="log-tags"><span>爬虫</span><span>数据</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-01">2026-12-01</time>
+          <div>
+            <h2>水師建站</h2>
+            <p>最初的五个一级页面：简介、文章、项目、爬虫日志、友站；外加一个「三张网」数据页。</p>
+            <div class="log-tags"><span>站点</span></div>
+          </div>
+        </li>
+        </ol>
+      </section>
     </div>
   </main>
 
@@ -124,15 +220,15 @@
           <a href="index.html">简介</a>
           <a href="articles.html">文章</a>
           <a href="projects.html">项目</a>
-          <a href="logs.html">爬虫日志</a>
+          <a href="crawlers.html">爬虫</a>
+          <a href="logs.html">日志</a>
           <a href="friends.html">友站</a>
           <a href="data.html">三张网</a>
-          <a href="changelog.html">网站日志</a>
         </div>
         <div class="foot-col">
           <h3>Contact</h3>
           <a href="mailto:hi@example.com">hi@example.com</a>
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/watermonkeyssb" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="friends.html#apply">交换友链 →</a>
         </div>
       </div>
