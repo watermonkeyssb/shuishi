@@ -264,24 +264,33 @@
     }
     var button = $("search-btn");
     button.disabled = true;
-    setStatus(searchStatus, "搜索 Bangumi…", "loading");
     try {
-      await searchBangumi(query);
-      setStatus(searchStatus, FILES[state.type].label === "电影" ? "Bangumi 已填；查 IMDb…" : "Bangumi 已填充。", "ok");
       if (state.type === "movie") {
+        var douban = null;
+        setStatus(searchStatus, "查豆瓣…", "loading");
         try {
-          await searchOmdb(formValue("f-title"));
-          setStatus(searchStatus, "IMDb 已填；查豆瓣评分…", "loading");
+          douban = await searchDouban(query);
         } catch (err) {
-          setStatus(searchStatus, "IMDb 没查到，继续查豆瓣…", "warn");
+          setStatus(searchStatus, "豆瓣没连上，继续查 IMDb…", "warn");
         }
+        var omdbQuery = (douban && douban.hit && douban.hit.sub_title) || query;
         try {
-          await searchDouban(query);
-          setStatus(searchStatus, "已填充。检查一下，再写简评。", "ok");
+          await searchOmdb(omdbQuery);
+          setStatus(searchStatus, "豆瓣 / IMDb 已填充。检查一下，再写简评。", "ok");
         } catch (err) {
-          setStatus(searchStatus, "豆瓣没查到，保留 Bangumi / IMDb 信息。", "warn");
+          setStatus(searchStatus, "IMDb 没查到；再试 Bangumi…", "warn");
+        }
+        if (!formValue("f-poster") || !formValue("f-release")) {
+          try {
+            await searchBangumi(query);
+            setStatus(searchStatus, "已用 Bangumi 补了缺的信息。检查一下。", "ok");
+          } catch (err) {
+            if (!formValue("f-poster")) setStatus(searchStatus, "没找到完整信息，手动补一下。", "warn");
+          }
         }
       } else {
+        setStatus(searchStatus, "搜索 Bangumi…", "loading");
+        await searchBangumi(query);
         try {
           await searchDouban(query);
           setStatus(searchStatus, "已填充。检查一下，再写简评。", "ok");
