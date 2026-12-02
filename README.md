@@ -37,6 +37,7 @@ shuishi/
 ├─ projects.html          # 项目：站点周边工具
 ├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
 ├─ logs.html              # 日志：动画 + 电影 + 网站 + 爬虫 runs
+├─ editor.html            # 网页编辑：搜索作品、写简评、提交 GitHub
 ├─ data.html              # 三张网：浏览抓取结果
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
@@ -57,6 +58,7 @@ shuishi/
    ├─ home.js             # 首页数字 / 最近运行
    ├─ logs.js             # 日志页标签
    ├─ watch-log.js       # 动画 / 电影日志渲染
+   ├─ editor.js          # 网页编辑器（Bangumi / 豆瓣 / IMDb + GitHub API）
    ├─ data.js             # 数据页渲染
    └─ favicon.svg
 ```
@@ -215,6 +217,18 @@ python -m http.server 8080 --directory shuishi
 ```
 
 `alias` 是简称/别称，会显示在正式名后面的括号里；`season` 用来标系列季数；`poster` 可以填外链或本地海报路径；`release` 填发行日期；`start` / `finish` 用 `YYYY-MM-DD`；`director` / `studio` 填监督和制作会社。多季但监督或公司不同时，加 `credits` 数组逐季标：`[{"label":"第一季","director":"…","studio":"…"}]`。保存后刷新 `logs.html`，按看完时间倒序显示。
+
+## 在网页上编辑日志
+
+打开 `editor.html`：
+
+1. 输入作品名称，点「搜索并填充」。
+   - 动画：Bangumi 自动补海报、发行、监督、制作会社、评分。
+   - 电影：再查 OMDb / IMDb 和豆瓣评分。
+2. 补看完日期和简评，点「加入 / 更新」。
+3. 填 GitHub Token，点「保存到 GitHub」。
+
+Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 只存在当前浏览器会话，不会写进页面；也可以下载 JSON 手动提交。
 
 ## 改 UI 和布局
 

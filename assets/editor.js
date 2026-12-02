@@ -1,0 +1,445 @@
+(function () {
+  "use strict";
+
+  var FILES = {
+    anime: { file: "data/anime-log.json", label: "动画", title: "动画日志" },
+    movie: { file: "data/movie-log.json", label: "电影", title: "电影日志" },
+  };
+  var state = {
+    type: "anime",
+    data: { anime: [], movie: [] },
+    editing: -1,
+    dirty: { anime: false, movie: false },
+    query: "",
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("entry-form");
+  var listEl = $("editor-list");
+  var listCount = $("list-count");
+  var listSearch = $("list-search");
+  var entryStatus = $("entry-status");
+  var searchStatus = $("search-status");
+  var publishStatus = $("publish-status");
+  var formTitle = $("form-title");
+  var formMode = $("form-mode");
+  var deleteBtn = $("delete-entry");
+  var tokenInput = $("gh-token");
+
+  function setStatus(node, text, kind) {
+    if (!node) return;
+    node.textContent = text;
+    node.className = "editor-status" + (kind ? " is-" + kind : "");
+  }
+
+  function escapeText(value) {
+    return String(value == null ? "" : value);
+  }
+
+  function normalize(value) {
+    return String(value || "")
+      .replace(/[（(][^）)]*[）)]/g, "")
+      .replace(/[^\w\u4e00-\u9fff]/g, "")
+      .toLowerCase();
+  }
+
+  function b64EncodeUnicode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = "";
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function formValue(id) { return $(id).value.trim(); }
+  function setValue(id, value) { if (value !== undefined && value !== null) $(id).value = value; }
+
+  function currentItems() { return state.data[state.type]; }
+
+  function sortItems(items) {
+    items.sort(function (a, b) {
+      return String(b.finish || "").localeCompare(String(a.finish || ""));
+    });
+  }
+
+  function switchType(type) {
+    if (!FILES[type] || type === state.type) return;
+    state.type = type;
+    state.editing = -1;
+    document.querySelectorAll("[data-editor-type]").forEach(function (button) {
+      var active = button.getAttribute("data-editor-type") === type;
+      button.classList.toggle("is-on", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    formTitle.textContent = "新增" + FILES[type].label;
+    formMode.textContent = "新建";
+    deleteBtn.hidden = true;
+    resetForm();
+    renderList();
+  }
+
+  function resetForm() {
+    form.reset();
+    state.editing = -1;
+    formTitle.textContent = "新增" + FILES[state.type].label;
+    formMode.textContent = "新建";
+    deleteBtn.hidden = true;
+    setStatus(entryStatus, "");
+  }
+
+  function readForm() {
+    var score = formValue("f-score");
+    var imdb = formValue("f-score-imdb");
+    return {
+      title: formValue("f-title"),
+      alias: formValue("f-alias"),
+      season: formValue("f-season"),
+      finish: formValue("f-finish"),
+      release: formValue("f-release"),
+      poster: formValue("f-poster"),
+      director: formValue("f-director"),
+      studio: formValue("f-studio"),
+      link: formValue("f-link"),
+      review: formValue("f-review"),
+      score: score === "" ? "" : Number(score),
+      score_imdb: imdb === "" ? "" : Number(imdb),
+    };
+  }
+
+  function fillForm(item, index) {
+    state.editing = index;
+    formTitle.textContent = "编辑" + FILES[state.type].label;
+    formMode.textContent = "编辑中";
+    deleteBtn.hidden = false;
+    setValue("f-title", item.title);
+    setValue("f-alias", item.alias);
+    setValue("f-season", item.season);
+    setValue("f-finish", item.finish);
+    setValue("f-release", item.release);
+    setValue("f-poster", item.poster);
+    setValue("f-director", item.director);
+    setValue("f-studio", item.studio);
+    setValue("f-link", item.link);
+    setValue("f-review", item.review);
+    setValue("f-score", item.score);
+    setValue("f-score-imdb", item.score_imdb);
+    document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderList() {
+    var items = currentItems();
+    var query = state.query.trim().toLowerCase();
+    var rows = items.map(function (item, index) { return { item: item, index: index }; });
+    if (query) {
+      rows = rows.filter(function (row) {
+        return [row.item.title, row.item.alias, row.item.review, row.item.director, row.item.studio]
+          .join(" ").toLowerCase().indexOf(query) !== -1;
+      });
+    }
+    listCount.textContent = "共 " + items.length + " 条" + (query ? " · 匹配 " + rows.length : "");
+    listEl.replaceChildren();
+    if (!rows.length) {
+      var empty = document.createElement("p");
+      empty.className = "editor-empty";
+      empty.textContent = query ? "没有匹配的记录。" : "还没有记录，先在上面加一条。";
+      listEl.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) {
+      var item = row.item;
+      var wrap = document.createElement("div");
+      wrap.className = "editor-item";
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "editor-item-main";
+      var title = document.createElement("b");
+      title.textContent = item.title || "未命名";
+      var meta = document.createElement("span");
+      var bits = [];
+      if (item.finish) bits.push(item.finish);
+      if (item.score) bits.push("豆瓣 " + item.score);
+      if (item.score_imdb) bits.push("IMDb " + item.score_imdb);
+      meta.textContent = bits.join(" · ");
+      button.append(title, meta);
+      button.addEventListener("click", function () { fillForm(item, row.index); });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "editor-item-del";
+      del.textContent = "删";
+      del.setAttribute("aria-label", "删除 " + item.title);
+      del.addEventListener("click", function () {
+        if (!confirm("删除《" + item.title + "》？保存到 GitHub 后才会真正生效。")) return;
+        currentItems().splice(row.index, 1);
+        state.dirty[state.type] = true;
+        if (state.editing === row.index) resetForm();
+        renderList();
+        setStatus(entryStatus, "已删除，记得保存到 GitHub。", "warn");
+      });
+      wrap.append(button, del);
+      listEl.appendChild(wrap);
+    });
+  }
+
+  function infoValue(infobox, keys) {
+    for (var i = 0; i < (infobox || []).length; i += 1) {
+      var row = infobox[i];
+      if (keys.indexOf(row.key) !== -1) {
+        if (Array.isArray(row.value)) return row.value.map(function (x) { return x.v || x; }).join("、");
+        if (row.value) return String(row.value);
+      }
+    }
+    return "";
+  }
+
+  function applyBangumi(found, query) {
+    var title = found.name_cn || found.name || query;
+    setValue("f-title", title);
+    if (!formValue("f-alias") && normalize(title) !== normalize(query)) setValue("f-alias", query);
+    setValue("f-poster", (found.images && (found.images.medium || found.images.large)) ? (found.images.medium || found.images.large).replace("https://lain.bgm.tv/", "https://lain.fxbgm.tv/") : formValue("f-poster"));
+    setValue("f-release", found.date || formValue("f-release"));
+    var score = found.rating && found.rating.score;
+    if (score) setValue("f-score", score);
+    setValue("f-director", infoValue(found.infobox, ["导演", "总导演", "監督", "总监督"]) || formValue("f-director"));
+    setValue("f-studio", infoValue(found.infobox, ["动画制作", "制作", "製作", "动画制作公司", "制作公司", "工作室"]) || formValue("f-studio"));
+    if (found.id) setValue("f-link", "https://bgm.lat/subject/" + found.id);
+  }
+
+  async function searchBangumi(query) {
+    var res = await fetch("https://fxbgm.tv/v0/search/subjects?limit=5", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ keyword: query, filter: { type: state.type === "movie" ? [6, 2] : [2] } }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error("Bangumi HTTP " + res.status);
+    var list = (await res.json()).data || [];
+    var q = normalize(query);
+    var found = list.find(function (item) {
+      return normalize(item.name_cn) === q || normalize(item.name) === q;
+    }) || list[0];
+    if (!found) throw new Error("Bangumi 没搜到");
+    applyBangumi(found, query);
+    return found;
+  }
+
+  async function searchOmdb(query) {
+    var s = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(query), { signal: AbortSignal.timeout(15000) });
+    var list = (await s.json()).Search || [];
+    var hit = list.find(function (x) { return x.Type === "movie"; }) || list[0];
+    if (!hit) return null;
+    var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&i=" + hit.imdbID, { signal: AbortSignal.timeout(15000) });
+    var d = await res.json();
+    if (d.Response === "False") return null;
+    if (d.imdbRating && d.imdbRating !== "N/A") setValue("f-score-imdb", d.imdbRating);
+    if (!formValue("f-poster") && d.Poster && d.Poster !== "N/A") setValue("f-poster", d.Poster);
+    if (!formValue("f-director") && d.Director && d.Director !== "N/A") setValue("f-director", d.Director.split(",")[0].trim());
+    if (!formValue("f-studio") && d.Production && d.Production !== "N/A") setValue("f-studio", d.Production);
+    if (!formValue("f-release") && d.Year && d.Year !== "N/A") setValue("f-release", d.Year);
+    return d;
+  }
+
+  async function doubanProxy(url) {
+    var res = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url), { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error("proxy HTTP " + res.status);
+    return await res.json();
+  }
+
+  async function searchDouban(query) {
+    var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
+    if (!Array.isArray(list) || !list.length) return null;
+    var hit = list[0];
+    var data = await doubanProxy("https://movie.douban.com/j/subject_abstract?subject_id=" + hit.id);
+    var rate = data && data.subject && data.subject.rate;
+    if (rate) setValue("f-score", rate);
+    return { hit: hit, rate: rate };
+  }
+
+  async function doSearch() {
+    var query = formValue("f-title");
+    if (!query) {
+      setStatus(searchStatus, "先输入作品名称。", "warn");
+      return;
+    }
+    var button = $("search-btn");
+    button.disabled = true;
+    setStatus(searchStatus, "搜索 Bangumi…", "loading");
+    try {
+      await searchBangumi(query);
+      setStatus(searchStatus, FILES[state.type].label === "电影" ? "Bangumi 已填；查 IMDb…" : "Bangumi 已填充。", "ok");
+      if (state.type === "movie") {
+        try {
+          await searchOmdb(formValue("f-title"));
+          setStatus(searchStatus, "IMDb 已填；查豆瓣评分…", "loading");
+        } catch (err) {
+          setStatus(searchStatus, "IMDb 没查到，继续查豆瓣…", "warn");
+        }
+        try {
+          await searchDouban(query);
+          setStatus(searchStatus, "已填充。检查一下，再写简评。", "ok");
+        } catch (err) {
+          setStatus(searchStatus, "豆瓣没查到，保留 Bangumi / IMDb 信息。", "warn");
+        }
+      } else {
+        try {
+          await searchDouban(query);
+          setStatus(searchStatus, "已填充。检查一下，再写简评。", "ok");
+        } catch (err) {
+          setStatus(searchStatus, "已填充 Bangumi 信息。", "ok");
+        }
+      }
+    } catch (err) {
+      setStatus(searchStatus, "搜索失败：" + err.message, "bad");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function saveEntry(event) {
+    event.preventDefault();
+    var data = readForm();
+    if (!data.title) {
+      setStatus(entryStatus, "作品名称不能为空。", "bad");
+      $("f-title").focus();
+      return;
+    }
+    if (!data.finish) {
+      setStatus(entryStatus, "看完日期不能为空。", "bad");
+      $("f-finish").focus();
+      return;
+    }
+    var items = currentItems();
+    var base = state.editing >= 0 && items[state.editing] ? items[state.editing] : {};
+    var entry = Object.assign({}, base, data);
+    if (state.editing >= 0) items[state.editing] = entry;
+    else items.push(entry);
+    sortItems(items);
+    state.dirty[state.type] = true;
+    renderList();
+    resetForm();
+    setStatus(entryStatus, "已更新本地列表；点「保存到 GitHub」才会发布。", "ok");
+  }
+
+  function deleteEntry() {
+    if (state.editing < 0) return;
+    var item = currentItems()[state.editing];
+    if (!item || !confirm("删除《" + item.title + "》？")) return;
+    currentItems().splice(state.editing, 1);
+    state.dirty[state.type] = true;
+    renderList();
+    resetForm();
+    setStatus(entryStatus, "已删除，记得保存到 GitHub。", "warn");
+  }
+
+  async function ghGet(file, token) {
+    var res = await fetch("https://api.github.com/repos/watermonkeyssb/shuishi/contents/" + file + "?ref=main", {
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error("GitHub 读取失败 HTTP " + res.status);
+    return await res.json();
+  }
+
+  async function ghPut(file, token, content, message) {
+    var current = await ghGet(file, token);
+    var body = {
+      message: message,
+      content: b64EncodeUnicode(content),
+      sha: current.sha,
+      branch: "main",
+    };
+    var res = await fetch("https://api.github.com/repos/watermonkeyssb/shuishi/contents/" + file, {
+      method: "PUT",
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30000),
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error("GitHub 提交失败 HTTP " + res.status + "：" + (data.message || ""));
+    return data;
+  }
+
+  async function publish() {
+    var token = tokenInput.value.trim() || sessionStorage.getItem("shuishi:gh-token") || "";
+    if (!token) {
+      setStatus(publishStatus, "先填 GitHub Token；或先用「下载 JSON」手动提交。", "warn");
+      return;
+    }
+    sessionStorage.setItem("shuishi:gh-token", token);
+    var pending = Object.keys(state.dirty).filter(function (key) { return state.dirty[key]; });
+    if (!pending.length) {
+      setStatus(publishStatus, "没有改动。先加入或编辑一条记录。", "warn");
+      return;
+    }
+    var button = $("publish-btn");
+    button.disabled = true;
+    setStatus(publishStatus, "提交中…", "loading");
+    try {
+      for (var i = 0; i < pending.length; i += 1) {
+        var type = pending[i];
+        var info = FILES[type];
+        var content = JSON.stringify({ updated_at: new Date().toISOString(), items: state.data[type] }, null, 2) + "\n";
+        await ghPut(info.file, token, content, "Update " + info.title + " from web editor");
+        state.dirty[type] = false;
+      }
+      setStatus(publishStatus, "已提交。等 1–2 分钟 GitHub Pages 自动重建。", "ok");
+    } catch (err) {
+      setStatus(publishStatus, "提交失败：" + err.message, "bad");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function download() {
+    var content = JSON.stringify({ updated_at: new Date().toISOString(), items: currentItems() }, null, 2) + "\n";
+    var blob = new Blob([content], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = state.type === "anime" ? "anime-log.json" : "movie-log.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus(publishStatus, "已下载，手动放到 data/ 后提交即可。", "ok");
+  }
+
+  async function load() {
+    try {
+      var results = await Promise.all([
+        fetch("data/anime-log.json?v=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }),
+        fetch("data/movie-log.json?v=" + Date.now(), { cache: "no-cache" }).then(function (r) { return r.json(); }),
+      ]);
+      state.data.anime = results[0].items || [];
+      state.data.movie = results[1].items || [];
+      sortItems(state.data.anime);
+      sortItems(state.data.movie);
+      renderList();
+      if (sessionStorage.getItem("shuishi:gh-token")) tokenInput.value = sessionStorage.getItem("shuishi:gh-token");
+    } catch (err) {
+      listCount.textContent = "读取失败";
+      setStatus(entryStatus, "读取日志失败：" + err.message, "bad");
+    }
+  }
+
+  document.querySelectorAll("[data-editor-type]").forEach(function (button) {
+    button.addEventListener("click", function () { switchType(button.getAttribute("data-editor-type")); });
+  });
+  $("search-btn").addEventListener("click", doSearch);
+  form.addEventListener("submit", saveEntry);
+  $("reset-form").addEventListener("click", resetForm);
+  deleteBtn.addEventListener("click", deleteEntry);
+  $("publish-btn").addEventListener("click", publish);
+  $("download-btn").addEventListener("click", download);
+  listSearch.addEventListener("input", function () { state.query = listSearch.value; renderList(); });
+  window.addEventListener("beforeunload", function (event) {
+    if (state.dirty.anime || state.dirty.movie) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+
+  load();
+})();
