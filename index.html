@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水師 · 三只爬虫，三张网</title>
+  <meta name="description" content="水師的数据站：Bangumi 1980–1999 动画、B站主题视频、豆瓣电影 Top250，三只真实爬虫的收录与日志。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">简介</a>
+        <a href="articles.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="logs.html">爬虫日志</a>
+        <a href="friends.html">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>数据站 · 三只爬虫</p>
+        <h1>把互联网当成一片海，<br><em>撒三张网。</em></h1>
+        <p class="lede">我是水師。三只 Python 爬虫分别盯着 Bangumi 的老动画、B 站的视频、豆瓣的电影；抓回来的东西洗干净，摊在这里。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="data.html">看数据 <span aria-hidden="true">→</span></a>
+          <a class="btn" href="logs.html">爬虫日志</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="站点状态">
+        <div class="term-bar" aria-hidden="true">
+          <span></span><span></span><span></span><b>fleet.log</b>
+        </div>
+        <pre><code><span class="c">$</span> whoami
+水師 / Shuishi
+<span class="c">$</span> fleet
+3 只爬虫 · <span id="term-total">0</span> 条数据
+<span class="c">$</span> last run
+<span id="term-last">读取中…</span>
+<span class="c">$</span> <span class="cursor" aria-hidden="true"></span></code></pre>
+      </aside>
+    </section>
+
+    <section class="stats wrap" aria-label="数据概览">
+      <div><b id="stat-total">0</b><span>收录条目</span></div>
+      <div><b id="stat-anime">0</b><span>动画 1980–1999</span></div>
+      <div><b id="stat-bili">0</b><span>B 站视频</span></div>
+      <div><b id="stat-douban">0</b><span>豆瓣电影</span></div>
+    </section>
+
+    <section class="section wrap">
+      <header class="section-head">
+        <span class="index">01</span>
+        <h2>三张网</h2>
+        <a class="note" href="data.html">全部数据 →</a>
+      </header>
+      <div class="net-grid">
+        <article class="net-card">
+          <p class="k">NET 01 · ANIME</p>
+          <h3>老动画</h3>
+          <p>Bangumi 1980–1999，国家不限。按年份和评分排，封面、标签、简介都在。</p>
+          <p class="net-count"><b id="net-anime">0</b> 条</p>
+          <a class="link-btn" href="data.html#anime">看动画 →</a>
+        </article>
+        <article class="net-card">
+          <p class="k">NET 02 · VIDEO</p>
+          <h3>B 站视频</h3>
+          <p>按关键词抓搜索结果，默认 Blender；换个主题就能抓 STM32，不用改代码。</p>
+          <p class="net-count"><b id="net-bili">0</b> 条</p>
+          <a class="link-btn" href="data.html#bilibili">看视频 →</a>
+        </article>
+        <article class="net-card">
+          <p class="k">NET 03 · MOVIE</p>
+          <h3>豆瓣电影</h3>
+          <p>Top250 全量，排名即顺序；导演、年份、国家、类型和短评都留下。</p>
+          <p class="net-count"><b id="net-douban">0</b> 条</p>
+          <a class="link-btn" href="data.html#douban">看电影 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="now">
+      <header class="section-head">
+        <span class="index">02</span>
+        <h2>现在</h2>
+        <p class="note">更新于 <span id="now-date">2026-12</span></p>
+      </header>
+      <div class="now-grid">
+        <article class="now-card">
+          <p class="k">在做</p>
+          <h3>三只爬虫 v1</h3>
+          <p>统一入库、统一导出、统一记日志。下一步是每周定时跑，并把失败页单独标出来。</p>
+        </article>
+        <article class="now-card">
+          <p class="k">在读</p>
+          <h3>《数据密集型应用系统设计》</h3>
+          <p>第二次读。这次重点看批处理那一章，想把“可重跑”这件事写进自己的工具里。</p>
+        </article>
+        <article class="now-card">
+          <p class="k">在听</p>
+          <h3>aspidistrafly</h3>
+          <p>写代码时的白噪音。循环了一整个下午，抓取日志都变得温柔了。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <header class="section-head">
+        <span class="index">03</span>
+        <h2>最近写的</h2>
+        <a class="note" href="articles.html">全部文章 →</a>
+      </header>
+      <div class="article-list article-list--home">
+        <article class="article-card">
+          <div class="a-meta"><time datetime="2026-11-24">2026-11-24</time><span class="sep">/</span><span class="tag">工程</span></div>
+          <h2><a href="articles.html#post-1">写一个守规矩的爬虫：robots、限速与重试</a></h2>
+          <p class="a-excerpt">先证明自己是个好客人，再谈抓多少数据。很多失败不是被封，而是没耐心。</p>
+          <div class="a-foot"><span class="a-time">8 分钟</span><a class="link-btn" href="articles.html#post-1">阅读全文 →</a></div>
+        </article>
+        <article class="article-card">
+          <div class="a-meta"><time datetime="2026-11-10">2026-11-10</time><span class="sep">/</span><span class="tag">随笔</span></div>
+          <h2><a href="articles.html#post-2">我为什么还在用静态网站</a></h2>
+          <p class="a-excerpt">不是怀旧，是把复杂度挪到构建时。省下来的时间，可以拿去写真正想写的东西。</p>
+          <div class="a-foot"><span class="a-time">5 分钟</span><a class="link-btn" href="articles.html#post-2">阅读全文 →</a></div>
+        </article>
+        <article class="article-card">
+          <div class="a-meta"><time datetime="2026-10-28">2026-10-28</time><span class="sep">/</span><span class="tag">数据</span></div>
+          <h2><a href="articles.html#post-3">用 SQLite 管好一份会长大的数据</a></h2>
+          <p class="a-excerpt">从 CSV 到 20 万行，Excel 先投降了。SQLite 接住了后面所有的事。</p>
+          <div class="a-foot"><span class="a-time">11 分钟</span><a class="link-btn" href="articles.html#post-3">阅读全文 →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <header class="section-head">
+        <span class="index">04</span>
+        <h2>爬虫最近怎么样</h2>
+        <a class="note" href="logs.html">完整日志 →</a>
+      </header>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr><th>时间</th><th>目标</th><th>状态</th><th class="num">条目</th><th>备注</th></tr>
+          </thead>
+          <tbody id="home-runs">
+            <tr><td colspan="5" class="muted">正在读取日志…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <blockquote class="manifesto">
+        <p>好的爬虫应该像好的渔夫：<br><em>看潮汐、守规矩、不竭泽而渔。</em></p>
+        <footer>—— 水師的爬虫守则</footer>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="logs.html">爬虫日志</a>
+          <a href="friends.html">友站</a>
+          <a href="data.html">三张网</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="friends.html#apply">交换友链 →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 三只爬虫</span>
+        <span>数据更新于 <span id="footer-updated">—</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

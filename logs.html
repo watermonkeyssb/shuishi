@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爬虫日志 · 水師</title>
+  <meta name="description" content="水師三只爬虫的真实运行日志：成功、失败、抓了多少、跑了多久。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/logs.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html">简介</a>
+        <a href="articles.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="logs.html" aria-current="page">爬虫日志</a>
+        <a href="friends.html">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 爬虫日志</p>
+      <h1>跑过的，都记下来。</h1>
+      <p class="lede">三只爬虫的真实运行记录：抓了多少、跑了多久、哪里失败了。失败不丢人，藏起来才会重复犯错。</p>
+    </section>
+
+    <div class="wrap">
+      <div class="log-summary">
+        <div class="sum-card"><b id="sum-runs">0</b><span>累计运行</span></div>
+        <div class="sum-card ok"><b id="sum-ok">0</b><span>成功</span></div>
+        <div class="sum-card fail"><b id="sum-bad">0</b><span>失败 / 部分失败</span></div>
+        <div class="sum-card"><b id="sum-items">0</b><span>写入条目</span></div>
+      </div>
+
+      <div class="chart" id="log-chart" role="img" aria-label="最近 7 天抓取量"></div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path>
+          </svg>
+          <span class="sr-only">搜索日志</span>
+          <input id="log-search" type="search" placeholder="搜索目标、备注或参数…" autocomplete="off">
+        </label>
+        <div class="chips" aria-label="按状态筛选">
+          <button class="chip is-on" type="button" data-log-status="all">全部</button>
+          <button class="chip" type="button" data-log-status="ok">成功</button>
+          <button class="chip" type="button" data-log-status="warn">部分失败</button>
+          <button class="chip" type="button" data-log-status="fail">失败</button>
+        </div>
+      </div>
+      <p class="result-line" id="log-count" aria-live="polite">读取中…</p>
+
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr><th>时间</th><th>目标</th><th>状态</th><th class="num">条目</th><th class="num">耗时</th><th>备注</th></tr>
+          </thead>
+          <tbody id="log-body">
+            <tr><td colspan="6" class="muted">正在读取 data/logs.json…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" id="log-empty" hidden>没有匹配的记录，换个状态或关键词试试。</p>
+      <p class="log-note">日志来自 crawlers/state.db 的 runs 表，每次运行自动追加；表格显示最近 80 条。数据文件在 data/logs.json。</p>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="logs.html">爬虫日志</a>
+          <a href="friends.html">友站</a>
+          <a href="data.html">三张网</a>
+        </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="friends.html#apply">交换友链 →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 三只爬虫</span>
+        <span>数据更新于 <span id="footer-updated">—</span></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

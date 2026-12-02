@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>友站 · 水師</title>
+  <meta name="description" content="一些会定期去看看的个人站，以及交换友链的说明。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html">简介</a>
+        <a href="articles.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="logs.html">爬虫日志</a>
+        <a href="friends.html" aria-current="page">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>FRIENDS / 友站</p>
+      <h1>会定期去看看的地方</h1>
+      <p class="lede">互联网上还有一些人在认真写自己的东西。这里放他们的站，也放交换友链的说明。</p>
+    </section>
+
+    <div class="wrap">
+      <div class="friend-grid">
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #5a7d5a" aria-hidden="true">苔</span>
+          <div class="friend-body">
+            <h2>苔原 <small>tundra.example</small></h2>
+            <p>写 Rust 和植物。更新很慢，但每篇都值得等。</p>
+            <div class="friend-tags"><span>Rust</span><span>植物</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #8a6a4f" aria-hidden="true">空</span>
+          <div class="friend-body">
+            <h2>空白相册 <small>blank.example</small></h2>
+            <p>胶片摄影与城市漫游，偶尔写点冲扫笔记。</p>
+            <div class="friend-tags"><span>摄影</span><span>城市</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #3f5f7a" aria-hidden="true">夜</span>
+          <div class="friend-body">
+            <h2>夜航船 <small>nightboat.example</small></h2>
+            <p>前端、字体与排版。对行高有执念。</p>
+            <div class="friend-tags"><span>前端</span><span>字体</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #6b5b7a" aria-hidden="true">慢</span>
+          <div class="friend-body">
+            <h2>慢速下载 <small>slowdl.example</small></h2>
+            <p>关于数据、劳动和技术的随笔，不追热点。</p>
+            <div class="friend-tags"><span>数据</span><span>随笔</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #a06a3f" aria-hidden="true">雀</span>
+          <div class="friend-body">
+            <h2>山雀实验室 <small>tit.example</small></h2>
+            <p>小工具和实验，做一半就发出来。</p>
+            <div class="friend-tags"><span>工具</span><span>实验</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #4f6b5a" aria-hidden="true">低</span>
+          <div class="friend-body">
+            <h2>低地 <small>lowland.example</small></h2>
+            <p>独立游戏开发日志，以及一些失败的 prototype。</p>
+            <div class="friend-tags"><span>游戏</span><span>开发</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #7a4f4f" aria-hidden="true">纸</span>
+          <div class="friend-body">
+            <h2>纸背 <small>backpaper.example</small></h2>
+            <p>读书笔记与摘录，字比图多。</p>
+            <div class="friend-tags"><span>阅读</span><span>笔记</span></div>
+          </div>
+        </a>
+        <a class="friend-card" href="https://example.com" target="_blank" rel="noopener">
+          <span class="avatar" style="--a: #4f5f8a" aria-hidden="true">光</span>
+          <div class="friend-body">
+            <h2>逆光 <small>backlight.example</small></h2>
+            <p>设计、CSS 与动效。偶尔分享代码片段。</p>
+            <div class="friend-tags"><span>设计</span><span>CSS</span></div>
+          </div>
+        </a>
+      </div>
+
+      <section class="apply" id="apply">
+        <h2>交换友链</h2>
+        <p>如果你也在写自己的东西，欢迎交换。先把我的链接放上去，再发邮件告诉我你的站名、地址和一句话介绍。</p>
+        <ul>
+          <li>有原创内容，半年内有更新；</li>
+          <li>站点能正常访问，不接纯 SEO / 采集站；</li>
+          <li>同意的话，我会在下次更新时加上。</li>
+        </ul>
+        <p><strong>我的信息：</strong>水師 · https://example.com · 在数据的海上，放三只爬虫。</p>
+        <a class="btn btn-primary" href="mailto:hi@example.com?subject=%E5%8F%8B%E9%93%BE%E4%BA%A4%E6%8D%A2">发邮件 →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="logs.html">爬虫日志</a>
+          <a href="friends.html">友站</a>
+        <a href="data.html">三张网</a>
+          </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="friends.html#apply">交换友链 →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 纯静态，无追踪</span>
+        <span>三只爬虫 · 静态导出</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

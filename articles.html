@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · 水師</title>
+  <meta name="description" content="关于爬虫、数据、静态网站，以及一些没地方放的随笔。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("shuishi:prefs:v1") || "{}");
+        var root = document.documentElement;
+        ["preset", "theme", "accent", "width", "view", "motion"].forEach(function (key) {
+          if (saved[key]) root.dataset[key] = saved[key];
+        });
+      } catch (err) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="水師 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+        <span class="brand-name">水師</span>
+        <span class="brand-en">SHUISHI</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">菜单</button>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="index.html">简介</a>
+        <a href="articles.html" aria-current="page">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="logs.html">爬虫日志</a>
+        <a href="friends.html">友站</a>
+      </nav>
+      <button class="prefs-open" type="button" data-prefs-open aria-label="外观与布局设置" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+        <span>外观</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>WRITING / 文章</p>
+      <h1>写下来的东西</h1>
+      <p class="lede">关于爬虫、数据、静态网站，以及一些没地方放的随笔。共 6 篇，按时间倒序。点“阅读全文”可以在当前页展开。</p>
+    </section>
+
+    <div class="wrap">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path>
+          </svg>
+          <span class="sr-only">搜索文章</span>
+          <input id="article-search" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off">
+        </label>
+        <div class="chips" id="article-tags" aria-label="按标签筛选">
+          <button class="chip is-on" type="button" data-tag="all">全部</button>
+          <button class="chip" type="button" data-tag="工程">工程</button>
+          <button class="chip" type="button" data-tag="数据">数据</button>
+          <button class="chip" type="button" data-tag="随笔">随笔</button>
+        </div>
+        <div class="seg" role="group" aria-label="文章视图">
+          <button type="button" data-view-set="cards">卡片</button>
+          <button type="button" data-view-set="list">列表</button>
+        </div>
+      </div>
+      <p class="result-line" id="article-count" aria-live="polite">6 篇</p>
+
+      <div class="article-list" id="article-list">
+        <article class="article-card" id="post-1" data-tags="工程">
+          <div class="a-meta">
+            <time datetime="2026-11-24">2026-11-24</time>
+            <span class="sep">/</span>
+            <span class="tag">工程</span>
+          </div>
+          <h2>写一个守规矩的爬虫：robots、限速与重试</h2>
+          <p class="a-excerpt">先证明自己是个好客人，再谈抓多少数据。很多失败不是被封，而是没耐心。</p>
+          <div class="a-body" hidden>
+            <p>很多人写爬虫的第一反应是“怎么绕过反爬”。我的顺序相反：先证明自己是个好客人。</p>
+            <p>robots.txt 不是法律，但它是对方划的线。UA 里留一个能联系到的地址，请求间隔至少一秒；如果站方给了 API，优先用 API。这些都不难，难的是忍住“再快一点”的念头。</p>
+            <p>重试也要分情况：404 不要重试，429 和 5xx 退避后再来，解析失败更不该盲目重试——那通常意味着页面改版了，应该停下来存一份 HTML。把一次抓取当成一次会失败的批处理：记录、断点、告警，比“跑得快”重要得多。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">8 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+        <article class="article-card" id="post-2" data-tags="随笔">
+          <div class="a-meta">
+            <time datetime="2026-11-10">2026-11-10</time>
+            <span class="sep">/</span>
+            <span class="tag">随笔</span>
+          </div>
+          <h2>我为什么还在用静态网站</h2>
+          <p class="a-excerpt">不是怀旧，是把复杂度挪到构建时。省下来的时间，可以拿去写真正想写的东西。</p>
+          <div class="a-body" hidden>
+            <p>静态站不是“退回上古”，而是把复杂度挪到构建时。访问时没有数据库、没有运行时、没有需要升级的依赖，只有 HTML、CSS 和一点 JS。</p>
+            <p>它便宜、快、可迁移。整站就是一个文件夹，换主机只需要复制；十年后拿出来，大概率还能直接打开。评论和搜索不是不能做，只是要想清楚：你是真的需要，还是只是习惯了“网站应该有”。</p>
+            <p>代价是内容多了要写工具。但个人站本来就不需要 CMS——需要的是你愿意一直写下去。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">5 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+        <article class="article-card" id="post-3" data-tags="数据">
+          <div class="a-meta">
+            <time datetime="2026-10-28">2026-10-28</time>
+            <span class="sep">/</span>
+            <span class="tag">数据</span>
+          </div>
+          <h2>用 SQLite 管好一份会长大的数据</h2>
+          <p class="a-excerpt">从 CSV 到 20 万行，Excel 先投降了。SQLite 接住了后面所有的事。</p>
+          <div class="a-body" hidden>
+            <p>一开始是 CSV，后来是 20 万行，Excel 打不开，pandas 每次都要重读。于是换成了 SQLite：一个文件，带事务、索引和 UPSERT，备份就是复制文件。</p>
+            <p>我给自己定了几个习惯：主键用稳定的哈希，不用自增 ID；每条都带 <code>scraped_at</code>；每轮抓取前先导出快照；偶尔 <code>VACUUM</code> 一次。这样重跑不会重复，出错也能回到上一轮。</p>
+            <p>它不适合高并发写入，但一个人用的爬虫，通常远没到那个量级。先让数据有地方安定下来，再谈架构。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">11 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+        <article class="article-card" id="post-4" data-tags="工程">
+          <div class="a-meta">
+            <time datetime="2026-10-09">2026-10-09</time>
+            <span class="sep">/</span>
+            <span class="tag">工程</span>
+          </div>
+          <h2>解析器挂了，别急着加代理</h2>
+          <p class="a-excerpt">九成的失败不是封 IP，而是页面改版、编码错了，或者你根本没登录。</p>
+          <div class="a-body" hidden>
+            <p>看到抓取失败，很多人的第一反应是“被封了，上代理”。但九成的失败不是封 IP：页面改版、编码读错、字段为空、请求少带了 header，都会长得像“被封”。</p>
+            <p>我的排查顺序是：把原始 HTML 存下来，和上一版 diff；用 fixture 写一个解析器测试；看抓取条数是不是突然掉了一半。条数骤降通常比报错更早说明问题。</p>
+            <p>代理是最后的手段，不是第一反应。先用便宜的方法把问题定位清楚，再决定要不要花钱。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">6 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+        <article class="article-card" id="post-5" data-tags="随笔">
+          <div class="a-meta">
+            <time datetime="2026-09-21">2026-09-21</time>
+            <span class="sep">/</span>
+            <span class="tag">随笔</span>
+          </div>
+          <h2>把 JSON 当数据库的五个坏习惯</h2>
+          <p class="a-excerpt">每次全量读写、没有并发控制、没有索引、没有 schema、没有备份。</p>
+          <div class="a-body" hidden>
+            <p>小项目用 JSON 存数据很方便，但有些习惯会很快反噬：每次全量读写、没有并发控制、没有索引、没有 schema、没有备份。</p>
+            <p>这五个问题里，最危险的是“没有唯一真相”。两个脚本同时改一个文件，最后谁赢取决于谁后写；出了问题也不知道该信哪一份。</p>
+            <p>JSON 适合交换，不适合当唯一的数据库。到了需要“查得快、改得对、能回滚”的时候，就该换 SQLite 了。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">4 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+        <article class="article-card" id="post-6" data-tags="数据">
+          <div class="a-meta">
+            <time datetime="2026-09-02">2026-09-02</time>
+            <span class="sep">/</span>
+            <span class="tag">数据</span>
+          </div>
+          <h2>数据清洗：先定契约，再写代码</h2>
+          <p class="a-excerpt">字段类型、空值含义、示例值——先写清楚，再写清洗函数。</p>
+          <div class="a-body" hidden>
+            <p>清洗代码写不下去，通常不是技术问题，而是没想清楚字段到底长什么样。我的做法是先写一张字段表：类型、是否必填、空值代表什么、给三个真实示例。</p>
+            <p>清洗函数只做确定性变换：去空白、统一日期格式、把“暂无”映射成空值。拿不准的记录不要猜，放进 dead-letter 表，等人工看。</p>
+            <p>每轮统计一次丢弃率。丢弃率突然从 1% 跳到 15%，不是数据变脏了，是上游改了。清洗代码应该为这种变化报警，而不是默默吞掉。</p>
+          </div>
+          <div class="a-foot">
+            <span class="a-time">9 分钟</span>
+            <button class="link-btn" type="button" data-expand aria-expanded="false">阅读全文</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="article-empty" hidden>没有匹配的文章，换个关键词或标签试试。</p>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="水師 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+  <path d="M4 10c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 16c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+  <path d="M4 22c3-3.6 6-3.6 9 0s6 3.6 9 0 3.5-2.2 6 0"/>
+</svg>
+            <span class="brand-name">水師</span>
+            <span class="brand-en">SHUISHI</span>
+          </a>
+          <p>在数据的海上，放三只爬虫。写着玩，也认真写。</p>
+        </div>
+        <div class="foot-col">
+          <h3>Navigate</h3>
+          <a href="index.html">简介</a>
+          <a href="articles.html">文章</a>
+          <a href="projects.html">项目</a>
+          <a href="logs.html">爬虫日志</a>
+          <a href="friends.html">友站</a>
+        <a href="data.html">三张网</a>
+          </div>
+        <div class="foot-col">
+          <h3>Contact</h3>
+          <a href="mailto:hi@example.com">hi@example.com</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="friends.html#apply">交换友链 →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> 水師 · 纯静态，无追踪</span>
+        <span>三只爬虫 · 静态导出</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
