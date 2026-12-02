@@ -53,7 +53,10 @@
     var head = document.createElement("div");
     head.className = "watch-head";
     var title = document.createElement("h3");
-    title.textContent = item.title || "未命名";
+    var displayTitle = item.title || "未命名";
+    if (item.season) displayTitle += " " + item.season;
+    if (item.alias) displayTitle += "（" + item.alias + "）";
+    title.textContent = displayTitle;
     head.appendChild(title);
 
     var score = scoreLabel(item.score);
@@ -78,6 +81,17 @@
 
     body.appendChild(head);
     if (meta.textContent) body.appendChild(meta);
+
+    var credits = [];
+    if (item.director) credits.push("监督 " + item.director);
+    if (item.studio) credits.push("制作 " + item.studio);
+    if (credits.length) {
+      var credit = document.createElement("p");
+      credit.className = "watch-credits";
+      credit.textContent = credits.join("　·　");
+      body.appendChild(credit);
+    }
+
     body.appendChild(review);
 
     if (item.link) {

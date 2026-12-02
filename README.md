@@ -176,7 +176,7 @@ python -m http.server 8080 --directory shuishi
 - 日志：四个分区——看番日志、电影日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开看番日志
 - 三张网：按来源分栏、搜索、排序、翻页；豆瓣用本地海报，Bangumi / B 站用远程封面，失败时回退字体占位
 - 网站日志并入 `logs.html#changelog`，复制一条 `<li class="log-entry">` 就能记一笔
-- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；手动加 `title` / `poster` / `release` / `start` / `finish` / `review` / `score` / `link`
+- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；字段：`title` / `alias` / `season` / `poster` / `release` / `start` / `finish` / `review` / `score` / `link` / `director` / `studio`
 
 ## 加一条看番 / 电影记录
 
@@ -184,14 +184,18 @@ python -m http.server 8080 --directory shuishi
 
 ```json
 {
-  "title": "小神拳",
-  "poster": "https://lain.fxbgm.tv/r/200/pic/cover/l/2a/0d/89332_v7ee7.jpg",
-  "release": "1980",
-  "start": "2026-11-20",
-  "finish": "2026-12-01",
+  "title": "末日时在做什么？有没有空？可以来拯救吗？",
+  "alias": "末日三问",
+  "season": "",
+  "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/a0/5f/185943_VDh22.jpg",
+  "release": "2017-04-11",
+  "start": "",
+  "finish": "2026-09-27",
   "review": "看完之后写一句。",
-  "score": 9.0,
-  "link": "https://bgm.lat/subject/89332"
+  "score": 7.6,
+  "link": "https://bgm.lat/subject/185943",
+  "director": "和田純一",
+  "studio": "サテライト×C2C"
 }
 ```
 
@@ -210,7 +214,7 @@ python -m http.server 8080 --directory shuishi
 }
 ```
 
-`poster` 可以填外链或本地海报路径；`release` 填发行年份或日期；`start` / `finish` 用 `YYYY-MM-DD`；`score` / `link` 可省略。保存后刷新 `logs.html`，按看完时间倒序显示。
+`alias` 是简称/别称，会显示在正式名后面的括号里；`season` 用来标系列季数；`poster` 可以填外链或本地海报路径；`release` 填发行日期；`start` / `finish` 用 `YYYY-MM-DD`；`director` / `studio` 填监督和制作会社。保存后刷新 `logs.html`，按看完时间倒序显示。
 
 ## 改 UI 和布局
 

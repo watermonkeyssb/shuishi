@@ -9,7 +9,12 @@
       "finish": "2026-11-30",
       "review": "前面的日期都是看完时间。",
       "score": 6.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/2098",
+      "alias": "",
+      "season": "",
+      "bgm_id": 2098,
+      "director": "出﨑統",
+      "studio": "トムス・エンタテインメント、手塚プロダクション"
     },
     {
       "title": "四叠半神话大系",
@@ -19,47 +24,72 @@
       "finish": "2026-11-28",
       "review": "",
       "score": 8.6,
-      "link": ""
+      "link": "https://bgm.lat/subject/4019",
+      "alias": "",
+      "season": "",
+      "bgm_id": 4019,
+      "director": "湯浅政明",
+      "studio": "MADHOUSE"
     },
     {
-      "title": "皿三味",
-      "poster": "",
-      "release": "",
+      "title": "皿三昧",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/ca/e6/239646_x7BYi.jpg",
+      "release": "2019-04-11",
       "start": "",
       "finish": "2026-11-03",
       "review": "棒。",
-      "score": "",
-      "link": ""
+      "score": 7,
+      "link": "https://bgm.lat/subject/239646",
+      "alias": "皿三味",
+      "season": "",
+      "bgm_id": 239646,
+      "director": "幾原邦彦",
+      "studio": "MAPPA・ラパントラック"
     },
     {
-      "title": "金属外壳",
+      "title": "金属外壳MADOX-01",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/66/22/37385_2K97z.jpg",
       "release": "1987-12-15",
       "start": "",
       "finish": "2026-11-03",
       "review": "一流的开头，三流的剧本；只要看第一分钟就好了。",
       "score": 4.3,
-      "link": ""
+      "link": "https://bgm.lat/subject/37385",
+      "alias": "金属外壳",
+      "season": "",
+      "bgm_id": 37385,
+      "director": "荒牧伸志",
+      "studio": "AIC"
     },
     {
-      "title": "笨蛋，测试，召唤兽 一二季",
-      "poster": "",
-      "release": "",
+      "title": "笨蛋，测验，召唤兽",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/db/a1/3326_lwy94.jpg",
+      "release": "2010-01-06",
       "start": "",
       "finish": "2026-10-08",
       "review": "好看。8 号晚上又戒断反应了，找不到番；雪之少女看不下去，玉子市场也看不下去（看太多次了，等日后回味）。",
-      "score": "",
-      "link": ""
+      "score": 7.4,
+      "link": "https://bgm.lat/subject/3326",
+      "alias": "笨蛋，测试，召唤兽",
+      "season": "第一季+第二季",
+      "bgm_id": 3326,
+      "director": "大沼心",
+      "studio": "SILVER LINK."
     },
     {
-      "title": "变态王子与不笑猫",
+      "title": "变态王子与不笑猫。",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9c/1e/45842_ZF94F.jpg",
       "release": "2013-04-13",
       "start": "",
       "finish": "2026-10-06",
       "review": "画风喜欢，女主喜欢，最后一集男主那里感动。",
       "score": 6.9,
-      "link": ""
+      "link": "https://bgm.lat/subject/45842",
+      "alias": "",
+      "season": "",
+      "bgm_id": 45842,
+      "director": "鈴木洋平",
+      "studio": "J.C.STAFF"
     },
     {
       "title": "丹特丽安的书架",
@@ -69,27 +99,42 @@
       "finish": "2026-10-05",
       "review": "",
       "score": 7.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/14667",
+      "alias": "",
+      "season": "",
+      "bgm_id": 14667,
+      "director": "上村泰",
+      "studio": "GAINAX"
     },
     {
-      "title": "末日三问",
-      "poster": "",
-      "release": "",
+      "title": "末日时在做什么？有没有空？可以来拯救吗？",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/a0/5f/185943_VDh22.jpg",
+      "release": "2017-04-11",
       "start": "",
       "finish": "2026-09-27",
       "review": "最后一话感动。",
-      "score": "",
-      "link": ""
+      "score": 7.6,
+      "link": "https://bgm.lat/subject/185943",
+      "alias": "末日三问",
+      "season": "",
+      "bgm_id": 185943,
+      "director": "和田純一",
+      "studio": "サテライト×C2C"
     },
     {
-      "title": "无职转生 第三季第14集",
-      "poster": "",
-      "release": "",
+      "title": "无职转生～到了异世界就拿出真本事～",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
+      "release": "2021-01-10",
       "start": "",
       "finish": "2026-09-27",
       "review": "期待下半部。",
-      "score": "",
-      "link": ""
+      "score": 8,
+      "link": "https://bgm.lat/subject/277554",
+      "alias": "",
+      "season": "第三季第14集",
+      "bgm_id": 277554,
+      "director": "岡本学",
+      "studio": "スタジオバインド（Studio Bind）"
     },
     {
       "title": "调教咖啡厅",
@@ -99,37 +144,57 @@
       "finish": "2026-09-25",
       "review": "画面干净恬淡，喜欢。",
       "score": 6.8,
-      "link": ""
+      "link": "https://bgm.lat/subject/204145",
+      "alias": "",
+      "season": "",
+      "bgm_id": 204145,
+      "director": "益山亮司",
+      "studio": "A-1 Pictures"
     },
     {
-      "title": "无职转生 第一季+第二季+第三季第13集",
-      "poster": "",
-      "release": "",
+      "title": "无职转生～到了异世界就拿出真本事～",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
+      "release": "2021-01-10",
       "start": "",
       "finish": "2026-09-22",
       "review": "好看，尤其是第一季；第二季开头一般。",
-      "score": "",
-      "link": ""
+      "score": 8,
+      "link": "https://bgm.lat/subject/277554",
+      "alias": "",
+      "season": "第一季+第二季+第三季第13集",
+      "bgm_id": 277554,
+      "director": "岡本学",
+      "studio": "スタジオバインド（Studio Bind）"
     },
     {
-      "title": "孤独摇滚 第一季",
+      "title": "孤独摇滚！",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/e2/e7/328609_2EHLJ.jpg",
       "release": "2022-10-08",
       "start": "",
       "finish": "2026-08-12",
       "review": "",
       "score": 8.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/328609",
+      "alias": "",
+      "season": "",
+      "bgm_id": 328609,
+      "director": "斎藤圭一郎",
+      "studio": "CloverWorks"
     },
     {
-      "title": "GIRLS BAND CRY（GBC）",
-      "poster": "",
-      "release": "",
+      "title": "少女乐队的呐喊",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/75/c1/431767_bX7FZ.jpg",
+      "release": "2024-04-05",
       "start": "",
       "finish": "2026-08-10",
       "review": "冰！live 的演出很强，ED 的漫画风很棒，空之箱好听；但不喜欢又是全员「天使」的包饺子结局😇",
-      "score": "",
-      "link": ""
+      "score": 7.6,
+      "link": "https://bgm.lat/subject/431767",
+      "alias": "GBC",
+      "season": "",
+      "bgm_id": 431767,
+      "director": "酒井和男",
+      "studio": "東映アニメーション"
     },
     {
       "title": "缘之空",
@@ -139,67 +204,101 @@
       "finish": "2026-08-05",
       "review": "",
       "score": 6.6,
-      "link": ""
+      "link": "https://bgm.lat/subject/7157",
+      "alias": "",
+      "season": "",
+      "bgm_id": 7157,
+      "director": "高橋丈夫",
+      "studio": "ガンジス"
     },
     {
-      "title": "达洛斯（史上第一部OVA）",
-      "poster": "",
-      "release": "",
+      "title": "宇宙战争",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/02/2a/26594_lsrKs.jpg",
+      "release": "1983-12-14",
       "start": "",
       "finish": "2026-07-14",
       "review": "震撼，感动。",
-      "score": "",
-      "link": ""
+      "score": 6.2,
+      "link": "https://bgm.lat/subject/26594",
+      "alias": "达洛斯",
+      "season": "",
+      "bgm_id": 26594,
+      "director": "押井守",
+      "studio": "スタジオぴえろ"
     },
     {
       "title": "横滨购物纪行",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/d5/77/9713_nMSZT.jpg",
-      "release": "1998",
+      "release": "1998-05-21",
       "start": "",
       "finish": "2026-07-11",
       "review": "",
       "score": 7.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/9713",
+      "alias": "",
+      "season": "",
+      "bgm_id": 9713,
+      "director": "安濃高志",
+      "studio": "亜細亜堂"
     },
     {
-      "title": "新世纪福音战士 TV 版（EVA）",
+      "title": "新世纪福音战士",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/e5/69/265_Z5Uou.jpg",
-      "release": "1995",
+      "release": "1995-10-04",
       "start": "",
       "finish": "2026-07-07",
       "review": "👍🏻👍🏻👍🏻",
       "score": 8.7,
-      "link": ""
+      "link": "https://bgm.lat/subject/265",
+      "alias": "",
+      "season": "",
+      "bgm_id": 265,
+      "director": "庵野秀明",
+      "studio": "タツノコプロ、GAINAX"
     },
     {
-      "title": "摇曳露营 第一季",
+      "title": "摇曳露营△",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg",
       "release": "2018-01-04",
       "start": "",
       "finish": "2026-07-02",
       "review": "芝麻凌可爱。",
       "score": 8.2,
-      "link": ""
+      "link": "https://bgm.lat/subject/207195",
+      "alias": "",
+      "season": "",
+      "bgm_id": 207195,
+      "director": "京極義昭",
+      "studio": "C-Station"
     },
     {
       "title": "橙路",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/e0/2042_Ujauz.jpg",
-      "release": "1987",
+      "release": "1987-04-06",
       "start": "",
       "finish": "2026-06-23",
       "review": "鲇川圆好美好喜欢😭",
       "score": 7.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/2042",
+      "alias": "",
+      "season": "",
+      "bgm_id": 2042,
+      "director": "小林治",
+      "studio": "スタジオぴえろ"
     },
     {
-      "title": "机动警察旧OVA",
-      "poster": "",
-      "release": "",
+      "title": "机动警察 OVA",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/4e/0c/8696_Rna4b.jpg",
+      "release": "1988-04-25",
       "start": "",
       "finish": "2026-04-10",
       "review": "👍🏻",
-      "score": "",
-      "link": ""
+      "score": 7.4,
+      "link": "https://bgm.lat/subject/8696",
+      "studio": "スタジオディーン",
+      "director": "押井守",
+      "alias": "旧OVA",
+      "bgm_id": 8696
     },
     {
       "title": "FLCL",
@@ -209,7 +308,12 @@
       "finish": "2026-03-28",
       "review": "看不懂。",
       "score": 8.3,
-      "link": ""
+      "link": "https://bgm.lat/subject/822",
+      "alias": "",
+      "season": "",
+      "bgm_id": 822,
+      "director": "鶴巻和哉",
+      "studio": "Production I.G、GAINAX"
     },
     {
       "title": "回转企鹅罐",
@@ -219,7 +323,12 @@
       "finish": "2026-03-26",
       "review": "第 12 集看哭；3/17–26 全剧看完。good👍🏻",
       "score": 8,
-      "link": ""
+      "link": "https://bgm.lat/subject/18624",
+      "alias": "",
+      "season": "",
+      "bgm_id": 18624,
+      "director": "幾原邦彦",
+      "studio": "Brain's Base"
     },
     {
       "title": "漂流少年",
@@ -229,67 +338,102 @@
       "finish": "2026-03-15",
       "review": "",
       "score": 7.8,
-      "link": ""
+      "link": "https://bgm.lat/subject/332649",
+      "alias": "",
+      "season": "",
+      "bgm_id": 332649,
+      "director": "夏目真悟",
+      "studio": "MADHOUSE"
     },
     {
-      "title": "人鱼之殇 OVA",
-      "poster": "",
-      "release": "",
+      "title": "人鱼之伤",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/14/1e/52827_4SgoS.jpg",
+      "release": "1993-09-24",
       "start": "",
       "finish": "2026-03",
       "review": "3 月看完，具体日期没记。",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/52827",
+      "alias": "人鱼之殇",
+      "season": "",
+      "bgm_id": 52827,
+      "director": "浅香守生",
+      "studio": "MADHOUSE"
     },
     {
-      "title": "浪客剑心追忆篇",
+      "title": "浪客剑心 追忆篇",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/71/37/1728_HLsCr.jpg",
-      "release": "1999",
+      "release": "1999-02-20",
       "start": "",
       "finish": "2026-02-22",
       "review": "剑是凶器，剑技是杀人的伎俩；无论用多么美丽的语言去掩饰，那始终是事实。",
       "score": 8.9,
-      "link": ""
+      "link": "https://bgm.lat/subject/1728",
+      "alias": "",
+      "season": "",
+      "bgm_id": 1728,
+      "director": "古橋一浩",
+      "studio": "SPEビジュアルワークス（Aniplex）"
     },
     {
-      "title": "京吹全系列",
-      "poster": "",
-      "release": "",
+      "title": "吹响吧！上低音号",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/37/df/115908_c0uQj.jpg",
+      "release": "2015-04-07",
       "start": "",
       "finish": "2026-02-18",
       "review": "第三季 ep12 有点接受不了，久美子圣人啊。",
-      "score": "",
-      "link": ""
+      "score": 8.3,
+      "link": "https://bgm.lat/subject/115908",
+      "alias": "京吹全系列",
+      "season": "第一季+第二季+第三季",
+      "bgm_id": 115908,
+      "director": "石原立也",
+      "studio": "京都アニメーション"
     },
     {
-      "title": "Ave Mujica",
+      "title": "BanG Dream! Ave Mujica",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/77/c3/454684_ZH5tU.jpg",
       "release": "2025-01-02",
       "start": "",
       "finish": "2026-02-14",
       "review": "第七集结尾怪怪的，其他感觉没那么糟糕。",
       "score": 4.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/454684",
+      "alias": "",
+      "season": "",
+      "bgm_id": 454684,
+      "director": "柿本広大",
+      "studio": "サンジゲン"
     },
     {
-      "title": "It's MyGO!!!!!",
-      "poster": "",
-      "release": "",
+      "title": "BanG Dream! It's MyGO!!!!!",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/e7/a7/428735_1v11n.jpg",
+      "release": "2023-06-29",
       "start": "",
       "finish": "2026-02-10",
       "review": "挺好哭的，剧情好。",
-      "score": "",
-      "link": ""
+      "score": 7.9,
+      "link": "https://bgm.lat/subject/428735",
+      "alias": "",
+      "season": "",
+      "bgm_id": 428735,
+      "director": "柿本広大",
+      "studio": "サンジゲン"
     },
     {
-      "title": "冰菓（3刷完）",
+      "title": "冰菓",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
       "release": "2012-04-22",
       "start": "",
       "finish": "2026-02-09",
       "review": "3 刷完。之前好几次没看下去，这次心静下来才看进去；细节满满，OP/ED、文化祭、绕远路的雏人偶，还有每个人略带苦涩的青春感。不愧是我当初看完就喜欢的作品，能完整重看真好。不跳 OP/ED、不开弹幕，认真看每一秒，再去打卡弹幕看大家的感想，感觉真不赖。",
       "score": 8.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/27364",
+      "alias": "3刷完",
+      "season": "",
+      "bgm_id": 27364,
+      "director": "武本康弘",
+      "studio": "京都アニメーション"
     },
     {
       "title": "电波女与青春男",
@@ -299,7 +443,12 @@
       "finish": "2026-01-31",
       "review": "流子我说。",
       "score": 7.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/10377",
+      "alias": "",
+      "season": "",
+      "bgm_id": 10377,
+      "director": "新房昭之",
+      "studio": "SHAFT"
     },
     {
       "title": "魔法少女小圆",
@@ -309,87 +458,131 @@
       "finish": "2026-01-18",
       "review": "老虚确实是爱的战士啊我艹😭",
       "score": 8.6,
-      "link": ""
+      "link": "https://bgm.lat/subject/9717",
+      "alias": "",
+      "season": "",
+      "bgm_id": 9717,
+      "director": "新房昭之",
+      "studio": "SHAFT"
     },
     {
-      "title": "小不点社长",
-      "poster": "",
-      "release": "",
+      "title": "幼女社长",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7b/ef/316795_AX47R.jpg",
+      "release": "2021-01-01",
       "start": "",
       "finish": "2026-01-18",
       "review": "蛮搞的，正片比 OP 多没几分钟。",
-      "score": "",
-      "link": ""
+      "score": 6,
+      "link": "https://bgm.lat/subject/316795",
+      "studio": "むじなカンパニー",
+      "director": "いわたかずや",
+      "alias": "小不点社长",
+      "bgm_id": 316795
     },
     {
-      "title": "关公说事 第二季",
-      "poster": "",
-      "release": "",
+      "title": "关于完全听不懂老公在说什么的事",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/ee/3d/105426_dOztK.jpg",
+      "release": "2014-10-02",
       "start": "",
       "finish": "2026-01-14",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/105426",
+      "alias": "关公说事",
+      "season": "第二季",
+      "bgm_id": 105426,
+      "director": "永居慎平",
+      "studio": "ドリームクリエイション"
     },
     {
-      "title": "关公说事 第一季",
-      "poster": "",
-      "release": "",
+      "title": "关于完全听不懂老公在说什么的事",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/ee/3d/105426_dOztK.jpg",
+      "release": "2014-10-02",
       "start": "",
       "finish": "2026-01-13",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/105426",
+      "alias": "关公说事",
+      "season": "第一季",
+      "bgm_id": 105426,
+      "director": "永居慎平",
+      "studio": "ドリームクリエイション"
     },
     {
-      "title": "机动战士高达SEED 第一季",
+      "title": "机动战士高达SEED",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/96/c5/1860_Q7Nn5.jpg",
       "release": "2002-10-05",
       "start": "",
       "finish": "2026-01-11",
       "review": "48 集。好看，好哭，好嗑；基拉的成长史。😭",
       "score": 7.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/1860",
+      "alias": "",
+      "season": "第一季",
+      "bgm_id": 1860,
+      "director": "福田己津央",
+      "studio": "サンライズ"
     },
     {
-      "title": "DARLING in the FRANXX（国家队）",
-      "poster": "",
-      "release": "",
+      "title": "DARLING in the FRANXX",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/77/dd/218711_5Z5t1.jpg",
+      "release": "2018-01-13",
       "start": "",
       "finish": "2025-12-29",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.2,
+      "link": "https://bgm.lat/subject/218711",
+      "alias": "",
+      "season": "",
+      "bgm_id": 218711,
+      "director": "錦織敦史",
+      "studio": "TRIGGER / A-1 Pictures高円寺スタジオ"
     },
     {
-      "title": "电锯人 第一季+剧场版·蕾塞篇",
-      "poster": "",
-      "release": "",
+      "title": "链锯人",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/26/b4/321885_92uzU.jpg",
+      "release": "2022-10-11",
       "start": "",
       "finish": "2025-12-17",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/321885",
+      "alias": "电锯人",
+      "season": "第一季+剧场版·蕾塞篇",
+      "bgm_id": 321885,
+      "director": "中山竜",
+      "studio": "MAPPA"
     },
     {
-      "title": "轻音少女 第一季（2刷）",
+      "title": "轻音少女",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/48/9d/1424_q8FMQ.jpg",
       "release": "2009-04-02",
       "start": "",
       "finish": "2025-12-09",
       "review": "2 刷。",
       "score": 8.3,
-      "link": ""
+      "link": "https://bgm.lat/subject/1424",
+      "alias": "2刷",
+      "season": "第一季",
+      "bgm_id": 1424,
+      "director": "山田尚子",
+      "studio": "京都アニメーション"
     },
     {
-      "title": "玉子市场（3刷）",
+      "title": "玉子市场",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f8/7f/55113_TR5Is.jpg",
       "release": "2013-01-09",
       "start": "",
       "finish": "2025-12-07",
       "review": "3 刷。",
       "score": 7.3,
-      "link": ""
+      "link": "https://bgm.lat/subject/55113",
+      "alias": "3刷",
+      "season": "",
+      "bgm_id": 55113,
+      "director": "山田尚子",
+      "studio": "京都アニメーション"
     },
     {
       "title": "白箱",
@@ -399,7 +592,12 @@
       "finish": "2025-11-30",
       "review": "",
       "score": 8.7,
-      "link": ""
+      "link": "https://bgm.lat/subject/110467",
+      "alias": "",
+      "season": "",
+      "bgm_id": 110467,
+      "director": "水島努",
+      "studio": "P.A.WORKS"
     },
     {
       "title": "敦君与女朋友",
@@ -409,7 +607,12 @@
       "finish": "2025-11-27",
       "review": "",
       "score": 6.2,
-      "link": ""
+      "link": "https://bgm.lat/subject/230940",
+      "alias": "",
+      "season": "",
+      "bgm_id": 230940,
+      "director": "片貝慎",
+      "studio": "ゆめ太カンパニー"
     },
     {
       "title": "终将成为你",
@@ -419,37 +622,57 @@
       "finish": "2025-11-26",
       "review": "",
       "score": 7.8,
-      "link": ""
+      "link": "https://bgm.lat/subject/243981",
+      "alias": "",
+      "season": "",
+      "bgm_id": 243981,
+      "director": "加藤誠",
+      "studio": "TROYCA"
     },
     {
-      "title": "更衣人偶坠入爱河（第一季+第二季）",
+      "title": "更衣人偶坠入爱河",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/9c/4d/333158_PA0F4.jpg",
       "release": "2022-01-08",
       "start": "",
       "finish": "2025-11-17",
       "review": "11/16–17 看完。",
       "score": 7.2,
-      "link": ""
+      "link": "https://bgm.lat/subject/333158",
+      "alias": "",
+      "season": "第一季+第二季",
+      "bgm_id": 333158,
+      "director": "篠原啓輔",
+      "studio": "CloverWorks"
     },
     {
-      "title": "阿宅的恋爱真难",
-      "poster": "",
-      "release": "",
+      "title": "宅男腐女恋爱真难",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/65/a5/220312_ErRl1.jpg",
+      "release": "2018-04-12",
       "start": "",
       "finish": "2025-11-15",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.6,
+      "link": "https://bgm.lat/subject/220312",
+      "alias": "阿宅的恋爱真难",
+      "season": "",
+      "bgm_id": 220312,
+      "director": "平池芳正",
+      "studio": "A-1 Pictures"
     },
     {
       "title": "他和她的故事",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/06/b1/2049_3tnSs.jpg",
-      "release": "1998",
+      "release": "1998-10-02",
       "start": "",
       "finish": "2025-11-01",
       "review": "",
       "score": 7.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/2049",
+      "alias": "",
+      "season": "",
+      "bgm_id": 2049,
+      "director": "庵野秀明",
+      "studio": "J.C.STAFF、GAINAX"
     },
     {
       "title": "人形电脑天使心",
@@ -459,37 +682,57 @@
       "finish": "2025-10-26",
       "review": "",
       "score": 7.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/12",
+      "alias": "",
+      "season": "",
+      "bgm_id": 12,
+      "director": "浅香守生",
+      "studio": "MADHOUSE"
     },
     {
-      "title": "满脑都是○○的我没办法谈恋爱",
-      "poster": "",
-      "release": "",
+      "title": "淫乱的青酱不能学习",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7d/87/268412_P63Pf.jpg",
+      "release": "2019-04-05",
       "start": "",
       "finish": "2025-10-26",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.2,
+      "link": "https://bgm.lat/subject/268412",
+      "alias": "满脑都是○○的我没办法谈恋爱",
+      "season": "",
+      "bgm_id": 268412,
+      "director": "井上圭介",
+      "studio": "みだらな青ちゃん"
     },
     {
-      "title": "路人女主的养成方法（第一季+第二季+剧场版）",
+      "title": "路人女主的养成方法",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/6b/01/100403_R8KN2.jpg",
       "release": "2015-01-08",
       "start": "",
       "finish": "2025-10-23",
       "review": "",
       "score": 7.2,
-      "link": ""
+      "link": "https://bgm.lat/subject/100403",
+      "alias": "",
+      "season": "第一季+第二季+剧场版",
+      "bgm_id": 100403,
+      "director": "亀井幹太",
+      "studio": "A-1 Pictures"
     },
     {
-      "title": "在下坂本，有何贵干",
+      "title": "在下坂本，有何贵干？",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7c/01/165829_cwSZV.jpg",
       "release": "2016-04-07",
       "start": "",
       "finish": "2025-10-19",
       "review": "",
       "score": 6.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/165829",
+      "alias": "",
+      "season": "",
+      "bgm_id": 165829,
+      "director": "高松信司",
+      "studio": "スタジオディーン"
     },
     {
       "title": "恋爱随意链接",
@@ -499,7 +742,12 @@
       "finish": "2025-10-18",
       "review": "10/17–18 看完。",
       "score": 7.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/37154",
+      "alias": "",
+      "season": "",
+      "bgm_id": 37154,
+      "director": "川面真也",
+      "studio": "SILVER LINK."
     },
     {
       "title": "鸭乃桥论的禁忌推理",
@@ -509,17 +757,27 @@
       "finish": "2025-10-06",
       "review": "",
       "score": 5.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/411426",
+      "alias": "",
+      "season": "",
+      "bgm_id": 411426,
+      "director": "井畑翔太",
+      "studio": "diomedéa"
     },
     {
-      "title": "会长是女仆大人",
+      "title": "会长是女仆大人！",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/77/16/4313_Ov8p2.jpg",
       "release": "2010-04-01",
       "start": "",
       "finish": "2025-10-06",
       "review": "",
       "score": 7,
-      "link": ""
+      "link": "https://bgm.lat/subject/4313",
+      "alias": "",
+      "season": "",
+      "bgm_id": 4313,
+      "director": "桜井弘明",
+      "studio": "J.C.STAFF"
     },
     {
       "title": "薰香花朵凛然绽放",
@@ -529,7 +787,12 @@
       "finish": "2025-10-05",
       "review": "",
       "score": 6.9,
-      "link": ""
+      "link": "https://bgm.lat/subject/513345",
+      "alias": "",
+      "season": "",
+      "bgm_id": 513345,
+      "director": "黒木美幸",
+      "studio": "CloverWorks"
     },
     {
       "title": "强风吹拂",
@@ -539,27 +802,42 @@
       "finish": "2025-09-26",
       "review": "",
       "score": 8.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/248154",
+      "alias": "",
+      "season": "",
+      "bgm_id": 248154,
+      "director": "野村和也",
+      "studio": "Production I.G"
     },
     {
-      "title": "石纪元 美洲篇",
-      "poster": "",
-      "release": "",
+      "title": "石纪元",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/08/3a/266794_imVve.jpg",
+      "release": "2019-07-05",
       "start": "",
       "finish": "2025-09-21",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 7.2,
+      "link": "https://bgm.lat/subject/266794",
+      "alias": "",
+      "season": "美洲篇",
+      "bgm_id": 266794,
+      "director": "飯野慎也",
+      "studio": "トムス・エンタテインメント"
     },
     {
-      "title": "坏蛋联盟 第二季",
-      "poster": "",
-      "release": "",
+      "title": "坏蛋联盟",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/cb/19/380229_3dhHd.jpg",
+      "release": "2022-04-22",
       "start": "",
       "finish": "2025-08-16",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.8,
+      "link": "https://bgm.lat/subject/380229",
+      "alias": "",
+      "season": "第二季",
+      "bgm_id": 380229,
+      "director": "Pierre Perifel",
+      "studio": "DreamWorks Animation SKG, Inc."
     },
     {
       "title": "GOSICK",
@@ -569,37 +847,57 @@
       "finish": "2024-09-08",
       "review": "",
       "score": 7.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/9781",
+      "alias": "",
+      "season": "",
+      "bgm_id": 9781,
+      "director": "難波日登志",
+      "studio": "BONES"
     },
     {
-      "title": "赤发的白雪姬 第二季",
-      "poster": "",
-      "release": "",
+      "title": "赤发白雪姬",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7d/82/126034_zXVXx.jpg",
+      "release": "2015-07-06",
       "start": "",
       "finish": "2024-08-09",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/126034",
+      "alias": "",
+      "season": "第二季",
+      "bgm_id": 126034,
+      "director": "安藤真裕",
+      "studio": "BONES"
     },
     {
-      "title": "一周的朋友",
+      "title": "一周的朋友。",
       "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/98/a3/88493_tKAht.jpg",
       "release": "2014-04-06",
       "start": "",
       "finish": "2024-07-24",
       "review": "",
       "score": 7.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/88493",
+      "alias": "",
+      "season": "",
+      "bgm_id": 88493,
+      "director": "岩崎太郎",
+      "studio": "Brain's Base"
     },
     {
-      "title": "赤发的白雪姬 第一季",
-      "poster": "",
-      "release": "",
+      "title": "赤发白雪姬",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/7d/82/126034_zXVXx.jpg",
+      "release": "2015-07-06",
       "start": "",
       "finish": "2023-08-23",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.9,
+      "link": "https://bgm.lat/subject/126034",
+      "alias": "",
+      "season": "第一季",
+      "bgm_id": 126034,
+      "director": "安藤真裕",
+      "studio": "BONES"
     },
     {
       "title": "凉宫春日的忧郁",
@@ -609,17 +907,27 @@
       "finish": "2023-07-17",
       "review": "",
       "score": 8.2,
-      "link": ""
+      "link": "https://bgm.lat/subject/485",
+      "alias": "",
+      "season": "",
+      "bgm_id": 485,
+      "director": "石原立也",
+      "studio": "京都アニメーション"
     },
     {
-      "title": "关于前辈很烦人这件事",
-      "poster": "",
-      "release": "",
+      "title": "关于前辈很烦人的事",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/68/a5/309670_SCMw3.jpg",
+      "release": "2021-10-09",
       "start": "",
       "finish": "2022-10-02",
       "review": "",
-      "score": "",
-      "link": ""
+      "score": 6.8,
+      "link": "https://bgm.lat/subject/309670",
+      "alias": "",
+      "season": "",
+      "bgm_id": 309670,
+      "director": "伊藤良太",
+      "studio": "動画工房"
     },
     {
       "title": "冰菓",
@@ -629,7 +937,12 @@
       "finish": "2022-10-01",
       "review": "以前看的。",
       "score": 8.1,
-      "link": ""
+      "link": "https://bgm.lat/subject/27364",
+      "alias": "",
+      "season": "",
+      "bgm_id": 27364,
+      "director": "武本康弘",
+      "studio": "京都アニメーション"
     },
     {
       "title": "擅长捉弄的高木同学",
@@ -639,7 +952,12 @@
       "finish": "2022-09-10",
       "review": "",
       "score": 7.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/219200",
+      "alias": "",
+      "season": "",
+      "bgm_id": 219200,
+      "director": "赤城博昭",
+      "studio": "シンエイ動画"
     },
     {
       "title": "境界的彼方",
@@ -649,7 +967,12 @@
       "finish": "2022-08-24",
       "review": "以前看的。",
       "score": 6.8,
-      "link": ""
+      "link": "https://bgm.lat/subject/49278",
+      "alias": "",
+      "season": "",
+      "bgm_id": 49278,
+      "director": "石立太一",
+      "studio": "京都アニメーション"
     },
     {
       "title": "玉子市场",
@@ -659,7 +982,12 @@
       "finish": "2022-08-18",
       "review": "",
       "score": 7.3,
-      "link": ""
+      "link": "https://bgm.lat/subject/55113",
+      "alias": "",
+      "season": "",
+      "bgm_id": 55113,
+      "director": "山田尚子",
+      "studio": "京都アニメーション"
     },
     {
       "title": "夏洛特",
@@ -669,17 +997,27 @@
       "finish": "2022-08-12",
       "review": "",
       "score": 6.4,
-      "link": ""
+      "link": "https://bgm.lat/subject/120925",
+      "alias": "",
+      "season": "",
+      "bgm_id": 120925,
+      "director": "浅井義之",
+      "studio": "P.A.WORKS"
     },
     {
-      "title": "辉夜大小姐想要我告白",
-      "poster": "",
-      "release": "",
+      "title": "辉夜大小姐想让我告白～天才们的恋爱头脑战～",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/2a/f7/248175_2w4zT.jpg",
+      "release": "2019-01-12",
       "start": "",
       "finish": "2022-06-10",
       "review": "以前看的。",
-      "score": "",
-      "link": ""
+      "score": 7.9,
+      "link": "https://bgm.lat/subject/248175",
+      "alias": "辉夜大小姐想要我告白",
+      "season": "",
+      "bgm_id": 248175,
+      "director": "畠山守",
+      "studio": "A-1 Pictures"
     },
     {
       "title": "日常",
@@ -689,7 +1027,12 @@
       "finish": "2022-02-10",
       "review": "以前看的。",
       "score": 8.5,
-      "link": ""
+      "link": "https://bgm.lat/subject/9912",
+      "alias": "",
+      "season": "",
+      "bgm_id": 9912,
+      "director": "石原立也",
+      "studio": "京都アニメーション"
     },
     {
       "title": "元气少女缘结神",
@@ -699,7 +1042,12 @@
       "finish": "2021-07-23",
       "review": "",
       "score": 7,
-      "link": ""
+      "link": "https://bgm.lat/subject/43525",
+      "alias": "",
+      "season": "",
+      "bgm_id": 43525,
+      "director": "大地丙太郎",
+      "studio": "トムス・エンタテインメント"
     }
   ]
 }
