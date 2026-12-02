@@ -2038,7 +2038,7 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 }
 
 
-/* 看番日志 */
+/* 动画日志 */
 
 .anime-log-list {
   display: grid;
@@ -2120,7 +2120,7 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 }
 
 
-/* 看番 / 电影日志：海报 + 小字发行时间和评分 */
+/* 动画 / 电影日志：海报 + 小字发行时间和评分 */
 
 .watch-list {
   display: grid;

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -60,12 +60,12 @@
     <section class="page-head wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 日志</p>
       <h1>跑过的，改过的，<br>都记在这里。</h1>
-      <p class="lede">四个分区：看番、电影、网站改动、爬虫运行。默认打开看番日志，点上面的标签切换。</p>
+      <p class="lede">四个分区：动画、电影、网站改动、爬虫运行。默认打开动画日志，点上面的标签切换。</p>
     </section>
 
     <div class="wrap">
       <div class="chips log-jump" role="tablist" aria-label="日志分区">
-        <button class="chip is-on" type="button" role="tab" aria-selected="true" aria-controls="anime-log" data-log-view="anime">看番日志</button>
+        <button class="chip is-on" type="button" role="tab" aria-selected="true" aria-controls="anime-log" data-log-view="anime">动画日志</button>
         <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="movie-log" data-log-view="movie">电影日志</button>
         <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="changelog" data-log-view="changelog">网站日志</button>
         <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="crawler-log" data-log-view="crawler">爬虫日志</button>
@@ -74,7 +74,7 @@
       <section id="anime-log" class="log-section">
         <header class="section-head">
           <span class="index">01</span>
-          <h2>看番日志</h2>
+          <h2>动画日志</h2>
           <p class="note">手动记录</p>
         </header>
         <p class="log-note">编辑 <code>data/anime-log.json</code>，在 <code>items</code> 里加一条；按看完时间倒序。字段：<code>title</code>、<code>poster</code>、<code>release</code>、<code>start</code>、<code>finish</code>、<code>review</code>、<code>score</code>、<code>link</code>。</p>
@@ -100,7 +100,7 @@
           <h2>电影日志</h2>
           <p class="note">手动记录</p>
         </header>
-        <p class="log-note">编辑 <code>data/movie-log.json</code>，字段和看番日志一样；海报可以填豆瓣本地路径 <code>assets/posters/douban/&lt;id&gt;.jpg</code>，也可以填外链。</p>
+        <p class="log-note">编辑 <code>data/movie-log.json</code>，字段和动画日志一样；海报可以填豆瓣本地路径 <code>assets/posters/douban/&lt;id&gt;.jpg</code>，也可以填外链。</p>
         <p class="result-line" id="movie-log-count">读取中…</p>
         <div class="watch-list" id="movie-log-list"></div>
         <div class="watch-empty" id="movie-log-empty" hidden>
@@ -176,6 +176,14 @@
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
+            <h2>动画归入动画日志</h2>
+            <p>「看番日志」更名为「动画日志」；所有动画电影、OVA、TV 共 33 条从电影日志移入动画日志。电影日志现在只保留真人电影。</p>
+            <div class="log-tags"><span>动画</span><span>电影</span></div>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
             <h2>电影日志补 35 部</h2>
             <p>补入 2024–2026 的 35 部电影，按看完时间记录。评分同时标豆瓣和 IMDb；导演、制作会社和海报尽量从 OMDb / 豆瓣补齐。</p>
             <div class="log-tags"><span>电影</span><span>评分</span><span>数据</span></div>
@@ -192,23 +200,23 @@
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
-            <h2>看番与电影记录导入</h2>
+            <h2>动画与电影记录导入</h2>
             <p>按你给的 2021–2026 片单录了 100 条，日期都按「看完时间」；海报、发行时间、评分、监督和制作会社均已从 Bangumi（bgm.lat）补齐。简称/别称保留在正式名后的括号里，系列标注季数。</p>
-            <div class="log-tags"><span>看番</span><span>电影</span><span>数据</span></div>
+            <div class="log-tags"><span>动画</span><span>电影</span><span>数据</span></div>
           </div>
         </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
             <h2>电影日志与海报卡片</h2>
-            <p>「日志」新增电影分区，字段和看番日志一致；两个分区都在名称前加海报，发行时间和评分改成小字。</p>
+            <p>「日志」新增电影分区，字段和动画日志一致；两个分区都在名称前加海报，发行时间和评分改成小字。</p>
             <div class="log-tags"><span>日志</span><span>海报</span></div>
           </div>
         </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>
-            <h2>看番日志上线</h2>
+            <h2>动画日志上线</h2>
             <p>「日志」新增第三个分区：动画名称、开始时间、看完时间、简评、评分和条目链接。数据在 <code>data/anime-log.json</code>，手动添加。</p>
             <div class="log-tags"><span>日志</span><span>动画</span></div>
           </div>

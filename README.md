@@ -36,7 +36,7 @@ shuishi/
 ├─ articles.html          # 文章
 ├─ projects.html          # 项目：站点周边工具
 ├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
-├─ logs.html              # 日志：看番 + 电影 + 网站 + 爬虫 runs
+├─ logs.html              # 日志：动画 + 电影 + 网站 + 爬虫 runs
 ├─ data.html              # 三张网：浏览抓取结果
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
@@ -45,7 +45,7 @@ shuishi/
 │  ├─ bilibili.json
 │  ├─ douban.json
 │  ├─ logs.json
-│  ├─ anime-log.json     # 看番日志（手动维护）
+│  ├─ anime-log.json     # 动画日志（手动维护）
 │  └─ movie-log.json     # 电影日志（手动维护）
 ├─ assets/posters/douban/  # 豆瓣海报（可压缩内嵌进 douban.json）
 ├─ crawlers/
@@ -56,7 +56,7 @@ shuishi/
    ├─ site.js             # 外观、导航、文章交互
    ├─ home.js             # 首页数字 / 最近运行
    ├─ logs.js             # 日志页标签
-   ├─ watch-log.js       # 看番 / 电影日志渲染
+   ├─ watch-log.js       # 动画 / 电影日志渲染
    ├─ data.js             # 数据页渲染
    └─ favicon.svg
 ```
@@ -173,14 +173,14 @@ python -m http.server 8080 --directory shuishi
 一级菜单固定为 **简介 / 文章 / 项目 / 爬虫 / 日志 / 友站**。数据浏览页 `data.html` 从爬虫页、简介和页脚进入，不占一级菜单。
 
 - 简介：三张网入口、实时数字、最近文章、最近运行
-- 日志：四个分区——看番日志、电影日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开看番日志
+- 日志：四个分区——动画日志、电影日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开动画日志
 - 三张网：按来源分栏、搜索、排序、翻页；豆瓣用本地海报，Bangumi / B 站用远程封面，失败时回退字体占位
 - 网站日志并入 `logs.html#changelog`，复制一条 `<li class="log-entry">` 就能记一笔
-- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；字段：`title` / `alias` / `season` / `poster` / `release` / `start` / `finish` / `review` / `score` / `score_imdb` / `link` / `director` / `studio`
+- 动画日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；字段：`title` / `alias` / `season` / `poster` / `release` / `start` / `finish` / `review` / `score` / `score_imdb` / `link` / `director` / `studio`
 
-## 加一条看番 / 电影记录
+## 加一条动画 / 电影记录
 
-看番打开 `data/anime-log.json`，电影打开 `data/movie-log.json`，在 `items` 里加一条：
+动画打开 `data/anime-log.json`，电影打开 `data/movie-log.json`，在 `items` 里加一条：
 
 ```json
 {
