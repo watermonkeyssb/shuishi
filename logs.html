@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -18,9 +18,9 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202e">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
   <script src="assets/site.js?v=20261202b" defer></script>
-  <script src="assets/logs.js?v=20261202b" defer></script>
+  <script src="assets/logs.js?v=20261202f" defer></script>
   <script src="assets/watch-log.js?v=20261202e" defer></script>
 </head>
 <body>
@@ -162,7 +162,7 @@
           </table>
         </div>
         <p class="empty" id="log-empty" hidden>没有匹配的记录，换个状态或关键词试试。</p>
-        <p class="log-note">日志来自 crawlers/state.db 的 runs 表，每次运行自动追加；表格显示最近 80 条。数据文件在 data/logs.json。</p>
+        <p class="log-note">日志来自 crawlers/state.db 的 runs 表，每次运行自动追加。同一天的运行合并成一行，点击日期展开到每次的精确时间；表格显示最近 80 条。</p>
       </section>
 
       <section id="changelog" class="log-section" hidden>
@@ -173,6 +173,14 @@
         </header>
         <p class="log-note">最新在上。新增时在 <code>logs.html</code> 里复制一条 <code>&lt;li class="log-entry"&gt;</code>，改日期和内容。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>爬虫日志按天合并</h2>
+            <p>同一天的运行先合并成一行，显示当天总条数、总耗时和状态；点击日期展开到每次运行的精确时间（时:分:秒）。搜索和状态筛选仍然作用于单次运行。</p>
+            <div class="log-tags"><span>日志</span><span>交互</span></div>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>

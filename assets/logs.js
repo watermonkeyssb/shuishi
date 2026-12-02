@@ -70,6 +70,24 @@
     return value.toFixed(1).replace(/\.0$/, "") + "s";
   };
 
+  var dateKey = function (iso) {
+    var d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso || "未知").slice(0, 10);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  };
+
+  var dayLabel = function (iso) {
+    var d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso || "—");
+    return pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  };
+
+  var exactTime = function (iso) {
+    var d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso || "—";
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  };
+
   var setText = function (id, value) {
     var node = document.getElementById(id);
     if (node) node.textContent = value;
@@ -124,20 +142,64 @@
 
   function renderRows() {
     var query = state.query.trim().toLowerCase();
-    var visible = 0;
-    var elements = rows.map(function (run) {
-      var meta = statusMeta[run.status] || statusMeta.ok;
-      var tr = document.createElement("tr");
-      tr.dataset.status = run.status;
+    var filtered = rows.filter(function (run) {
+      var matchesStatus = state.status === "all" || run.status === state.status;
+      var haystack = [run.label, run.note, run.params, run.dataset, run.finished_at].join(" ").toLowerCase();
+      var matchesText = !query || haystack.indexOf(query) !== -1;
+      return matchesStatus && matchesText;
+    });
+
+    var groups = {};
+    var order = [];
+    filtered.forEach(function (run) {
+      var key = dateKey(run.finished_at);
+      if (!groups[key]) {
+        groups[key] = [];
+        order.push(key);
+      }
+      groups[key].push(run);
+    });
+
+    var elements = [];
+    order.forEach(function (key) {
+      var runs = groups[key];
+      var statuses = runs.map(function (run) { return run.status; });
+      var aggregate = statuses.indexOf("fail") !== -1 ? "fail" : statuses.indexOf("warn") !== -1 ? "warn" : "ok";
+      var meta = statusMeta[aggregate] || statusMeta.ok;
+      var saved = runs.reduce(function (sum, run) { return sum + Number(run.saved || 0); }, 0);
+      var duration = runs.reduce(function (sum, run) { return sum + Number(run.duration || 0); }, 0);
+
+      var labelCounts = {};
+      runs.forEach(function (run) {
+        labelCounts[run.label] = (labelCounts[run.label] || 0) + 1;
+      });
+      var labelText = Object.keys(labelCounts).map(function (label) {
+        return labelCounts[label] > 1 ? label + " ×" + labelCounts[label] : label;
+      }).join(" / ");
+
+      var day = document.createElement("tr");
+      day.className = "log-day";
+      day.dataset.date = key;
+      day.dataset.status = aggregate;
+      day.tabIndex = 0;
+      day.setAttribute("aria-expanded", "false");
 
       var tdTime = document.createElement("td");
       tdTime.dataset.label = "时间";
-      tdTime.textContent = timeLabel(run.finished_at);
+      var arrow = document.createElement("span");
+      arrow.className = "day-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "▸";
+      var date = document.createTextNode(dayLabel(runs[0].finished_at));
+      var count = document.createElement("span");
+      count.className = "day-count";
+      count.textContent = runs.length + " 次";
+      tdTime.append(arrow, date, count);
 
       var tdLabel = document.createElement("td");
       tdLabel.dataset.label = "目标";
       tdLabel.className = "target";
-      tdLabel.textContent = run.label;
+      tdLabel.textContent = labelText;
 
       var tdStatus = document.createElement("td");
       tdStatus.dataset.label = "状态";
@@ -149,32 +211,86 @@
       var tdCount = document.createElement("td");
       tdCount.dataset.label = "条目";
       tdCount.className = "num";
-      tdCount.textContent = Number(run.saved || 0).toLocaleString("zh-CN");
+      tdCount.textContent = Number(saved || 0).toLocaleString("zh-CN");
 
       var tdDuration = document.createElement("td");
       tdDuration.dataset.label = "耗时";
       tdDuration.className = "num";
-      tdDuration.textContent = durationLabel(run.duration);
+      tdDuration.textContent = durationLabel(duration);
 
       var tdNote = document.createElement("td");
       tdNote.dataset.label = "备注";
       tdNote.className = "muted";
-      tdNote.textContent = run.note || "—";
+      tdNote.textContent = runs.length + " 次运行，点击展开";
 
-      tr.append(tdTime, tdLabel, tdStatus, tdCount, tdDuration, tdNote);
+      day.append(tdTime, tdLabel, tdStatus, tdCount, tdDuration, tdNote);
+      elements.push(day);
 
-      var matchesStatus = state.status === "all" || run.status === state.status;
-      var matchesText = !query || tr.textContent.toLowerCase().indexOf(query) !== -1;
-      var show = matchesStatus && matchesText;
-      tr.hidden = !show;
-      if (show) visible += 1;
-      return tr;
+      var children = [];
+      runs.forEach(function (run) {
+        var runMeta = statusMeta[run.status] || statusMeta.ok;
+        var tr = document.createElement("tr");
+        tr.className = "log-run";
+        tr.dataset.status = run.status;
+        tr.hidden = true;
+
+        var runTime = document.createElement("td");
+        runTime.dataset.label = "时间";
+        runTime.textContent = exactTime(run.finished_at);
+
+        var runLabel = document.createElement("td");
+        runLabel.dataset.label = "目标";
+        runLabel.className = "target";
+        runLabel.textContent = run.label;
+
+        var runStatus = document.createElement("td");
+        runStatus.dataset.label = "状态";
+        var runPill = document.createElement("span");
+        runPill.className = "status " + runMeta.cls;
+        runPill.textContent = runMeta.label;
+        runStatus.appendChild(runPill);
+
+        var runCount = document.createElement("td");
+        runCount.dataset.label = "条目";
+        runCount.className = "num";
+        runCount.textContent = Number(run.saved || 0).toLocaleString("zh-CN");
+
+        var runDuration = document.createElement("td");
+        runDuration.dataset.label = "耗时";
+        runDuration.className = "num";
+        runDuration.textContent = durationLabel(run.duration);
+
+        var runNote = document.createElement("td");
+        runNote.dataset.label = "备注";
+        runNote.className = "muted";
+        runNote.textContent = run.note || "—";
+
+        tr.append(runTime, runLabel, runStatus, runCount, runDuration, runNote);
+        children.push(tr);
+        elements.push(tr);
+      });
+
+      var toggle = function () {
+        var expanded = day.getAttribute("aria-expanded") === "true";
+        day.setAttribute("aria-expanded", expanded ? "false" : "true");
+        day.classList.toggle("is-open", !expanded);
+        children.forEach(function (child) {
+          child.hidden = expanded;
+        });
+      };
+      day.addEventListener("click", toggle);
+      day.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      });
     });
 
     body.replaceChildren.apply(body, elements);
-    setText("log-count", "显示 " + visible + " / " + rows.length + " 条记录");
+    setText("log-count", "显示 " + order.length + " 天 · " + filtered.length + " / " + rows.length + " 条记录");
     var empty = document.getElementById("log-empty");
-    if (empty) empty.hidden = visible > 0;
+    if (empty) empty.hidden = filtered.length > 0;
   }
 
   var search = document.getElementById("log-search");

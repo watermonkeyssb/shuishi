@@ -2243,3 +2243,52 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   color: var(--muted);
   font: 500 10.5px/1.6 var(--font-mono);
 }
+
+
+/* 爬虫日志：按天合并 */
+
+.log-day {
+  cursor: pointer;
+}
+
+.log-day td {
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.log-day:hover td,
+.log-day:focus-visible td {
+  background: var(--tag);
+}
+
+.log-day .day-arrow {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.log-day.is-open .day-arrow {
+  transform: rotate(90deg);
+}
+
+.log-day .day-count {
+  margin-left: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.log-run td {
+  background: var(--surface);
+}
+
+.log-run td:first-child {
+  padding-left: 28px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.log-run[hidden] {
+  display: none;
+}
