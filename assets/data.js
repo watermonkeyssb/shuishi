@@ -3,9 +3,8 @@
 
   var PAGE_SIZE = 24;
 
-  // 外链封面默认关闭：图床可能防盗链或不可达，字体封面更稳。
-  // 想尝试加载原图，把它改成 true。
-  var SHOW_COVERS = false;
+  // 只加载本地缓存的海报（assets/posters/…）；外链图床可能防盗链或不可达。
+  var SHOW_COVERS = true;
 
   var TABS = {
     anime: {
@@ -310,7 +309,8 @@
     art.append(letter, label);
     cover.appendChild(art);
 
-    if (SHOW_COVERS && item.cover) {
+    var localCover = item.cover && (item.cover.indexOf("assets/posters/") === 0 || item.cover.indexOf("data:image/") === 0);
+    if (SHOW_COVERS && localCover) {
       var img = document.createElement("img");
       img.src = item.cover;
       img.alt = "";
