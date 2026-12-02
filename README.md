@@ -176,7 +176,7 @@ python -m http.server 8080 --directory shuishi
 - 日志：四个分区——看番日志、电影日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开看番日志
 - 三张网：按来源分栏、搜索、排序、翻页；豆瓣用本地海报，Bangumi / B 站用远程封面，失败时回退字体占位
 - 网站日志并入 `logs.html#changelog`，复制一条 `<li class="log-entry">` 就能记一笔
-- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；字段：`title` / `alias` / `season` / `poster` / `release` / `start` / `finish` / `review` / `score` / `link` / `director` / `studio`
+- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；字段：`title` / `alias` / `season` / `poster` / `release` / `start` / `finish` / `review` / `score` / `score_imdb` / `link` / `director` / `studio`
 
 ## 加一条看番 / 电影记录
 

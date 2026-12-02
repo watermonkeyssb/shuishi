@@ -59,11 +59,19 @@
     title.textContent = displayTitle;
     head.appendChild(title);
 
-    var score = scoreLabel(item.score);
-    if (score) {
+    var doubanScore = scoreLabel(item.score);
+    var imdbScore = scoreLabel(item.score_imdb);
+    if (doubanScore || imdbScore) {
       var scoreNode = document.createElement("span");
       scoreNode.className = "watch-score";
-      scoreNode.textContent = "★ " + score;
+      if (imdbScore) {
+        var bits = [];
+        if (doubanScore) bits.push("豆瓣 " + doubanScore);
+        bits.push("IMDb " + imdbScore);
+        scoreNode.textContent = bits.join(" · ");
+      } else {
+        scoreNode.textContent = "★ " + doubanScore;
+      }
       head.appendChild(scoreNode);
     }
 
