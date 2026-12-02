@@ -79,7 +79,7 @@
     return TABS[hash] ? hash : "anime";
   };
 
-  fetch("data/index.json", { cache: "no-cache" })
+  fetch("data/index.json?v=" + Date.now(), { cache: "no-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -154,7 +154,7 @@
     }
 
     setText("data-count", "读取中…");
-    fetch(config.file, { cache: "no-cache" })
+    fetch(config.file + "?v=" + Date.now(), { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
