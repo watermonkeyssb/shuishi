@@ -4,15 +4,19 @@
   var body = document.getElementById("log-body");
   if (!body) return;
 
-  var crawlerSection = document.getElementById("crawler-log");
-  var changelogSection = document.getElementById("changelog");
+  var sections = {
+    crawler: document.getElementById("crawler-log"),
+    changelog: document.getElementById("changelog"),
+    anime: document.getElementById("anime-log"),
+  };
   var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-log-view]"));
+  var hashes = { crawler: "#crawler-log", changelog: "#changelog", anime: "#anime-log" };
 
   function showLogView(name, updateHash) {
-    if (!crawlerSection || !changelogSection) return;
-    var isCrawler = name === "crawler";
-    crawlerSection.hidden = !isCrawler;
-    changelogSection.hidden = isCrawler;
+    if (!sections[name]) return;
+    Object.keys(sections).forEach(function (key) {
+      if (sections[key]) sections[key].hidden = key !== name;
+    });
     viewButtons.forEach(function (button) {
       var active = button.getAttribute("data-log-view") === name;
       button.classList.toggle("is-on", active);
@@ -20,7 +24,7 @@
     });
     if (updateHash) {
       try {
-        history.replaceState(null, "", isCrawler ? "#crawler-log" : "#changelog");
+        history.replaceState(null, "", hashes[name]);
       } catch (err) {}
     }
   }
@@ -31,7 +35,8 @@
     });
   });
 
-  showLogView(location.hash === "#crawler-log" ? "crawler" : "changelog", false);
+  var initialView = location.hash === "#crawler-log" ? "crawler" : location.hash === "#changelog" ? "changelog" : "anime";
+  showLogView(initialView, false);
 
   var state = { status: "all", query: "" };
   var rows = [];
