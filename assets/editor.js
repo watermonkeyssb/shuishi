@@ -213,7 +213,7 @@
     if (!searchResults) return;
     clearSearchResults();
     if (!results.length) return;
-    results.slice(0, 18).forEach(function (result) {
+    results.slice(0, 60).forEach(function (result) {
       var button = document.createElement("button");
       button.type = "button";
       button.className = "search-result";
@@ -349,7 +349,7 @@
       } catch (err) {}
     }));
     results.sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
-    return results.slice(0, 12);
+    return results.slice(0, 40);
   }
 
   async function loadSubject(id, query) {
