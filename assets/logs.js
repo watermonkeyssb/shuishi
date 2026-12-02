@@ -8,9 +8,10 @@
     crawler: document.getElementById("crawler-log"),
     changelog: document.getElementById("changelog"),
     anime: document.getElementById("anime-log"),
+    movie: document.getElementById("movie-log"),
   };
   var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-log-view]"));
-  var hashes = { crawler: "#crawler-log", changelog: "#changelog", anime: "#anime-log" };
+  var hashes = { crawler: "#crawler-log", changelog: "#changelog", anime: "#anime-log", movie: "#movie-log" };
 
   function showLogView(name, updateHash) {
     if (!sections[name]) return;
@@ -35,7 +36,10 @@
     });
   });
 
-  var initialView = location.hash === "#crawler-log" ? "crawler" : location.hash === "#changelog" ? "changelog" : "anime";
+  var initialView = location.hash === "#crawler-log" ? "crawler"
+    : location.hash === "#changelog" ? "changelog"
+    : location.hash === "#movie-log" ? "movie"
+    : "anime";
   showLogView(initialView, false);
 
   var state = { status: "all", query: "" };

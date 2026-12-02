@@ -36,7 +36,7 @@ shuishi/
 ├─ articles.html          # 文章
 ├─ projects.html          # 项目：站点周边工具
 ├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
-├─ logs.html              # 日志：看番 + 网站 + 爬虫 runs
+├─ logs.html              # 日志：看番 + 电影 + 网站 + 爬虫 runs
 ├─ data.html              # 三张网：浏览抓取结果
 ├─ friends.html           # 友站
 ├─ data/                  # 爬虫导出的 JSON
@@ -45,7 +45,8 @@ shuishi/
 │  ├─ bilibili.json
 │  ├─ douban.json
 │  ├─ logs.json
-│  └─ anime-log.json     # 看番日志（手动维护）
+│  ├─ anime-log.json     # 看番日志（手动维护）
+│  └─ movie-log.json     # 电影日志（手动维护）
 ├─ assets/posters/douban/  # 豆瓣海报（可压缩内嵌进 douban.json）
 ├─ crawlers/
 │  ├─ crawl.py            # 三只爬虫 + 统一导出
@@ -54,7 +55,8 @@ shuishi/
    ├─ style.css
    ├─ site.js             # 外观、导航、文章交互
    ├─ home.js             # 首页数字 / 最近运行
-   ├─ logs.js             # 日志页渲染
+   ├─ logs.js             # 日志页标签
+   ├─ watch-log.js       # 看番 / 电影日志渲染
    ├─ data.js             # 数据页渲染
    └─ favicon.svg
 ```
@@ -171,18 +173,20 @@ python -m http.server 8080 --directory shuishi
 一级菜单固定为 **简介 / 文章 / 项目 / 爬虫 / 日志 / 友站**。数据浏览页 `data.html` 从爬虫页、简介和页脚进入，不占一级菜单。
 
 - 简介：三张网入口、实时数字、最近文章、最近运行
-- 日志：三个分区——看番日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开看番日志
+- 日志：四个分区——看番日志、电影日志、网站日志、爬虫真实 runs / 7 日柱状图 / 状态筛选；默认打开看番日志
 - 三张网：按来源分栏、搜索、排序、翻页；豆瓣用本地海报，Bangumi / B 站用远程封面，失败时回退字体占位
 - 网站日志并入 `logs.html#changelog`，复制一条 `<li class="log-entry">` 就能记一笔
-- 看番日志数据在 `data/anime-log.json`，手动加 `title` / `start` / `finish` / `review` / `score` / `link`
+- 看番日志在 `data/anime-log.json`，电影日志在 `data/movie-log.json`；手动加 `title` / `poster` / `release` / `start` / `finish` / `review` / `score` / `link`
 
-## 加一条看番记录
+## 加一条看番 / 电影记录
 
-打开 `data/anime-log.json`，在 `items` 里加一条：
+看番打开 `data/anime-log.json`，电影打开 `data/movie-log.json`，在 `items` 里加一条：
 
 ```json
 {
   "title": "小神拳",
+  "poster": "https://lain.fxbgm.tv/r/200/pic/cover/l/2a/0d/89332_v7ee7.jpg",
+  "release": "1980",
   "start": "2026-11-20",
   "finish": "2026-12-01",
   "review": "看完之后写一句。",
@@ -191,7 +195,22 @@ python -m http.server 8080 --directory shuishi
 }
 ```
 
-`start` / `finish` 用 `YYYY-MM-DD`；`score` / `link` 可省略。保存后刷新 `logs.html`，按看完时间倒序显示。
+电影示例：
+
+```json
+{
+  "title": "肖申克的救赎",
+  "poster": "assets/posters/douban/1292052.jpg",
+  "release": "1994",
+  "start": "2026-11-01",
+  "finish": "2026-11-03",
+  "review": "看完之后写一句。",
+  "score": 9.7,
+  "link": "https://movie.douban.com/subject/1292052/"
+}
+```
+
+`poster` 可以填外链或本地海报路径；`release` 填发行年份或日期；`start` / `finish` 用 `YYYY-MM-DD`；`score` / `link` 可省略。保存后刷新 `logs.html`，按看完时间倒序显示。
 
 ## 改 UI 和布局
 

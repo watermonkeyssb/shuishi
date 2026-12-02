@@ -2118,3 +2118,121 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   .anime-log-card { padding: 15px 16px; }
   .anime-log-head h3 { font-size: 18px; }
 }
+
+
+/* 看番 / 电影日志：海报 + 小字发行时间和评分 */
+
+.watch-list {
+  display: grid;
+  gap: 12px;
+}
+
+.watch-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.watch-poster {
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--tag);
+}
+
+.watch-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.watch-poster.is-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 28px;
+}
+
+.watch-body {
+  min-width: 0;
+}
+
+.watch-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.watch-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.watch-score {
+  flex: none;
+  color: var(--accent);
+  font: 500 11px/1 var(--font-mono);
+}
+
+.watch-meta {
+  margin: 5px 0 8px;
+  color: var(--muted);
+  font: 500 10.5px/1.6 var(--font-mono);
+}
+
+.watch-review {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.watch-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.watch-link:hover {
+  text-decoration: underline;
+}
+
+.watch-empty {
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.watch-empty p {
+  margin: 0;
+}
+
+.watch-empty .snippet {
+  margin: 14px 0 0;
+}
+
+@media (max-width: 640px) {
+  .watch-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 13px;
+    padding: 12px;
+  }
+  .watch-poster { width: 76px; }
+  .watch-head h3 { font-size: 18px; }
+  .watch-poster.is-empty { font-size: 22px; }
+}

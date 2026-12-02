@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
   <script src="assets/logs.js" defer></script>
-  <script src="assets/anime-log.js" defer></script>
+  <script src="assets/watch-log.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -60,12 +60,13 @@
     <section class="page-head wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>LOGS / 日志</p>
       <h1>跑过的，改过的，<br>都记在这里。</h1>
-      <p class="lede">三个分区：看番记录、网站改动、爬虫运行。默认打开看番日志，点上面的标签切换。</p>
+      <p class="lede">四个分区：看番、电影、网站改动、爬虫运行。默认打开看番日志，点上面的标签切换。</p>
     </section>
 
     <div class="wrap">
       <div class="chips log-jump" role="tablist" aria-label="日志分区">
         <button class="chip is-on" type="button" role="tab" aria-selected="true" aria-controls="anime-log" data-log-view="anime">看番日志</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="movie-log" data-log-view="movie">电影日志</button>
         <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="changelog" data-log-view="changelog">网站日志</button>
         <button class="chip" type="button" role="tab" aria-selected="false" aria-controls="crawler-log" data-log-view="crawler">爬虫日志</button>
       </div>
@@ -76,13 +77,15 @@
           <h2>看番日志</h2>
           <p class="note">手动记录</p>
         </header>
-        <p class="log-note">编辑 <code>data/anime-log.json</code>，在 <code>items</code> 里加一条；按看完时间倒序。字段：<code>title</code>、<code>start</code>、<code>finish</code>、<code>review</code>、<code>score</code>、<code>link</code>。</p>
+        <p class="log-note">编辑 <code>data/anime-log.json</code>，在 <code>items</code> 里加一条；按看完时间倒序。字段：<code>title</code>、<code>poster</code>、<code>release</code>、<code>start</code>、<code>finish</code>、<code>review</code>、<code>score</code>、<code>link</code>。</p>
         <p class="result-line" id="anime-log-count">读取中…</p>
-        <div class="anime-log-list" id="anime-log-list"></div>
-        <div class="anime-log-empty" id="anime-log-empty" hidden>
+        <div class="watch-list" id="anime-log-list"></div>
+        <div class="watch-empty" id="anime-log-empty" hidden>
           <p>还没有记录。打开 <code>data/anime-log.json</code>，在 <code>items</code> 里复制一条：</p>
           <pre class="snippet"><code>{
   "title": "小神拳",
+  "poster": "https://lain.fxbgm.tv/r/200/pic/cover/l/2a/0d/89332_v7ee7.jpg",
+  "release": "1980",
   "start": "2026-11-20",
   "finish": "2026-12-01",
   "review": "看完之后写一句。",
@@ -91,9 +94,33 @@
         </div>
       </section>
 
+      <section id="movie-log" class="log-section" hidden>
+        <header class="section-head">
+          <span class="index">02</span>
+          <h2>电影日志</h2>
+          <p class="note">手动记录</p>
+        </header>
+        <p class="log-note">编辑 <code>data/movie-log.json</code>，字段和看番日志一样；海报可以填豆瓣本地路径 <code>assets/posters/douban/&lt;id&gt;.jpg</code>，也可以填外链。</p>
+        <p class="result-line" id="movie-log-count">读取中…</p>
+        <div class="watch-list" id="movie-log-list"></div>
+        <div class="watch-empty" id="movie-log-empty" hidden>
+          <p>还没有记录。打开 <code>data/movie-log.json</code>，在 <code>items</code> 里复制一条：</p>
+          <pre class="snippet"><code>{
+  "title": "肖申克的救赎",
+  "poster": "assets/posters/douban/1292052.jpg",
+  "release": "1994",
+  "start": "2026-11-01",
+  "finish": "2026-11-03",
+  "review": "看完之后写一句。",
+  "score": 9.7,
+  "link": "https://movie.douban.com/subject/1292052/"
+}</code></pre>
+        </div>
+      </section>
+
       <section id="crawler-log" class="log-section" hidden>
         <header class="section-head">
-          <span class="index">03</span>
+          <span class="index">04</span>
           <h2>爬虫日志</h2>
           <p class="note">真实运行记录</p>
         </header>
@@ -140,12 +167,20 @@
 
       <section id="changelog" class="log-section" hidden>
         <header class="section-head">
-          <span class="index">02</span>
+          <span class="index">03</span>
           <h2>网站日志</h2>
           <p class="note">手动记录每次改动</p>
         </header>
         <p class="log-note">最新在上。新增时在 <code>logs.html</code> 里复制一条 <code>&lt;li class="log-entry"&gt;</code>，改日期和内容。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <h2>电影日志与海报卡片</h2>
+            <p>「日志」新增电影分区，字段和看番日志一致；两个分区都在名称前加海报，发行时间和评分改成小字。</p>
+            <div class="log-tags"><span>日志</span><span>海报</span></div>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-02">2026-12-02</time>
           <div>

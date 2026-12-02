@@ -1,0 +1,130 @@
+(function () {
+  "use strict";
+
+  var configs = [
+    { list: "anime-log-list", count: "anime-log-count", empty: "anime-log-empty", file: "data/anime-log.json", fallback: "番" },
+    { list: "movie-log-list", count: "movie-log-count", empty: "movie-log-empty", file: "data/movie-log.json", fallback: "影" },
+  ];
+
+  function dateLabel(value) {
+    if (!value) return "";
+    var parts = String(value).split("-");
+    if (parts.length !== 3) return String(value);
+    return parts[0] + "." + parts[1] + "." + parts[2];
+  }
+
+  function scoreLabel(value) {
+    if (value == null || value === "") return "";
+    var number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(1) : String(value);
+  }
+
+  function posterNode(item, fallback) {
+    var poster = document.createElement("div");
+    poster.className = "watch-poster";
+    if (item.poster) {
+      var img = document.createElement("img");
+      img.src = item.poster;
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () {
+        img.remove();
+        poster.classList.add("is-empty");
+        poster.textContent = fallback;
+      });
+      poster.appendChild(img);
+    } else {
+      poster.classList.add("is-empty");
+      poster.textContent = fallback;
+    }
+    return poster;
+  }
+
+  function card(item, fallback) {
+    var article = document.createElement("article");
+    article.className = "watch-card";
+
+    article.appendChild(posterNode(item, fallback));
+
+    var body = document.createElement("div");
+    body.className = "watch-body";
+
+    var head = document.createElement("div");
+    head.className = "watch-head";
+    var title = document.createElement("h3");
+    title.textContent = item.title || "未命名";
+    head.appendChild(title);
+
+    var score = scoreLabel(item.score);
+    if (score) {
+      var scoreNode = document.createElement("span");
+      scoreNode.className = "watch-score";
+      scoreNode.textContent = "★ " + score;
+      head.appendChild(scoreNode);
+    }
+
+    var meta = document.createElement("p");
+    meta.className = "watch-meta";
+    var parts = [];
+    if (item.release) parts.push("发行 " + dateLabel(item.release));
+    if (item.start) parts.push("开始 " + dateLabel(item.start));
+    if (item.finish) parts.push("看完 " + dateLabel(item.finish));
+    meta.textContent = parts.join("　·　");
+
+    var review = document.createElement("p");
+    review.className = "watch-review";
+    review.textContent = item.review || "还没有写简评。";
+
+    body.appendChild(head);
+    if (meta.textContent) body.appendChild(meta);
+    body.appendChild(review);
+
+    if (item.link) {
+      var link = document.createElement("a");
+      link.className = "watch-link";
+      link.href = item.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "条目 ↗";
+      body.appendChild(link);
+    }
+
+    article.appendChild(body);
+    return article;
+  }
+
+  function init(config) {
+    var list = document.getElementById(config.list);
+    if (!list) return;
+    var count = document.getElementById(config.count);
+    var empty = document.getElementById(config.empty);
+
+    fetch(config.file + "?v=" + Date.now(), { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var items = (data.items || []).slice().sort(function (a, b) {
+          return String(b.finish || "").localeCompare(String(a.finish || ""));
+        });
+        if (count) count.textContent = items.length ? "共 " + items.length + " 部" : "0 部";
+        if (!items.length) {
+          list.replaceChildren();
+          if (empty) empty.hidden = false;
+          return;
+        }
+        if (empty) empty.hidden = true;
+        list.replaceChildren.apply(list, items.map(function (item) {
+          return card(item, config.fallback);
+        }));
+      })
+      .catch(function () {
+        if (count) count.textContent = "读取失败";
+        if (empty) empty.hidden = false;
+      });
+  }
+
+  configs.forEach(init);
+})();
