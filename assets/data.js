@@ -355,8 +355,7 @@
     var sub = document.createElement("p");
     sub.className = "data-sub";
     if (config.kind === "anime") {
-      var meta = (extra.meta_tags || []).join(" / ");
-      sub.textContent = meta || item.subtitle || "";
+      sub.textContent = extra.original || item.subtitle || "";
     } else if (config.kind === "bilibili") {
       sub.textContent = (extra.author || "未知 UP 主") + " · " + playLabel(extra.play) + " 播放 · " + (extra.duration || "");
     } else {
