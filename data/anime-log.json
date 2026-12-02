@@ -149,7 +149,14 @@
       "season": "第三季第14集",
       "bgm_id": 277554,
       "director": "岡本学",
-      "studio": "スタジオバインド（Studio Bind）"
+      "studio": "スタジオバインド（Studio Bind）",
+      "credits": [
+        {
+          "label": "第三季第14集",
+          "director": "渋谷亮介",
+          "studio": "スタジオバインド（Studio Bind）"
+        }
+      ]
     },
     {
       "title": "调教咖啡厅",
@@ -179,7 +186,24 @@
       "season": "第一季+第二季+第三季第13集",
       "bgm_id": 277554,
       "director": "岡本学",
-      "studio": "スタジオバインド（Studio Bind）"
+      "studio": "スタジオバインド（Studio Bind）",
+      "credits": [
+        {
+          "label": "第一季",
+          "director": "岡本学",
+          "studio": "スタジオバインド（Studio Bind）"
+        },
+        {
+          "label": "第二季",
+          "director": "平野宏樹",
+          "studio": "スタジオバインド（Studio Bind）"
+        },
+        {
+          "label": "第三季第13集",
+          "director": "渋谷亮介",
+          "studio": "スタジオバインド（Studio Bind）"
+        }
+      ]
     },
     {
       "title": "孤独摇滚！",
@@ -507,7 +531,14 @@
       "season": "第二季",
       "bgm_id": 105426,
       "director": "永居慎平",
-      "studio": "ドリームクリエイション"
+      "studio": "ドリームクリエイション",
+      "credits": [
+        {
+          "label": "第二季",
+          "director": "永居慎平",
+          "studio": "ダックスプロダクション"
+        }
+      ]
     },
     {
       "title": "关于完全听不懂老公在说什么的事",
@@ -522,7 +553,14 @@
       "season": "第一季",
       "bgm_id": 105426,
       "director": "永居慎平",
-      "studio": "ドリームクリエイション"
+      "studio": "ドリームクリエイション",
+      "credits": [
+        {
+          "label": "第一季",
+          "director": "永居慎平",
+          "studio": "ドリームクリエイション"
+        }
+      ]
     },
     {
       "title": "机动战士高达SEED",
@@ -567,7 +605,19 @@
       "season": "第一季+剧场版·蕾塞篇",
       "bgm_id": 321885,
       "director": "中山竜",
-      "studio": "MAPPA"
+      "studio": "MAPPA",
+      "credits": [
+        {
+          "label": "TV 第一季",
+          "director": "中山竜",
+          "studio": "MAPPA"
+        },
+        {
+          "label": "剧场版·蕾塞篇",
+          "director": "吉原達矢",
+          "studio": "MAPPA"
+        }
+      ]
     },
     {
       "title": "轻音少女",
@@ -732,7 +782,24 @@
       "season": "第一季+第二季+剧场版",
       "bgm_id": 100403,
       "director": "亀井幹太",
-      "studio": "A-1 Pictures"
+      "studio": "A-1 Pictures",
+      "credits": [
+        {
+          "label": "第一季",
+          "director": "亀井幹太",
+          "studio": "A-1 Pictures"
+        },
+        {
+          "label": "第二季",
+          "director": "亀井幹太",
+          "studio": "A-1 Pictures"
+        },
+        {
+          "label": "剧场版 Fine",
+          "director": "柴田彰久",
+          "studio": "CloverWorks"
+        }
+      ]
     },
     {
       "title": "在下坂本，有何贵干？",

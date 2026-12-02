@@ -82,14 +82,28 @@
     body.appendChild(head);
     if (meta.textContent) body.appendChild(meta);
 
-    var credits = [];
-    if (item.director) credits.push("监督 " + item.director);
-    if (item.studio) credits.push("制作 " + item.studio);
-    if (credits.length) {
-      var credit = document.createElement("p");
-      credit.className = "watch-credits";
-      credit.textContent = credits.join("　·　");
-      body.appendChild(credit);
+    if (Array.isArray(item.credits) && item.credits.length) {
+      item.credits.forEach(function (part) {
+        var bits = [];
+        if (part.label) bits.push(part.label);
+        if (part.director) bits.push("监督 " + part.director);
+        if (part.studio) bits.push("制作 " + part.studio);
+        if (!bits.length) return;
+        var credit = document.createElement("p");
+        credit.className = "watch-credits";
+        credit.textContent = bits.join("　·　");
+        body.appendChild(credit);
+      });
+    } else {
+      var credits = [];
+      if (item.director) credits.push("监督 " + item.director);
+      if (item.studio) credits.push("制作 " + item.studio);
+      if (credits.length) {
+        var credit = document.createElement("p");
+        credit.className = "watch-credits";
+        credit.textContent = credits.join("　·　");
+        body.appendChild(credit);
+      }
     }
 
     body.appendChild(review);

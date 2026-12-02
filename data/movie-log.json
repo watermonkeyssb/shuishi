@@ -372,7 +372,24 @@
       "season": "全三季（Cars 1–3）",
       "bgm_id": 36828,
       "director": "John Lasseter",
-      "studio": "Pixar Animation Studios"
+      "studio": "Pixar Animation Studios",
+      "credits": [
+        {
+          "label": "Cars 1",
+          "director": "John Lasseter",
+          "studio": "Pixar Animation Studios"
+        },
+        {
+          "label": "Cars 2",
+          "director": "John Lasseter、Bradford Lewis",
+          "studio": "Pixar Animation Studios"
+        },
+        {
+          "label": "Cars 3",
+          "director": "Brian Fee",
+          "studio": "Pixar Animation Studios"
+        }
+      ]
     },
     {
       "title": "名侦探柯南 独眼的残像",

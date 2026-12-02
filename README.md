@@ -214,7 +214,7 @@ python -m http.server 8080 --directory shuishi
 }
 ```
 
-`alias` 是简称/别称，会显示在正式名后面的括号里；`season` 用来标系列季数；`poster` 可以填外链或本地海报路径；`release` 填发行日期；`start` / `finish` 用 `YYYY-MM-DD`；`director` / `studio` 填监督和制作会社。保存后刷新 `logs.html`，按看完时间倒序显示。
+`alias` 是简称/别称，会显示在正式名后面的括号里；`season` 用来标系列季数；`poster` 可以填外链或本地海报路径；`release` 填发行日期；`start` / `finish` 用 `YYYY-MM-DD`；`director` / `studio` 填监督和制作会社。多季但监督或公司不同时，加 `credits` 数组逐季标：`[{"label":"第一季","director":"…","studio":"…"}]`。保存后刷新 `logs.html`，按看完时间倒序显示。
 
 ## 改 UI 和布局
 
