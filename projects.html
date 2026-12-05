@@ -18,8 +18,9 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261205">
   <script src="assets/site.js" defer></script>
+  <script src="assets/projects.js?v=20261205" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -59,10 +60,11 @@
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>PROJECTS / 项目</p>
       <h1>项目，<br>一些不抓数据的东西。</h1>
       <p class="lede">三只爬虫已经搬到 <a href="crawlers.html">爬虫</a>。这里放站点周边的小工具：生成、索引、监控，以及水師自己。</p>
+      <p class="log-note project-actions"><button class="btn btn-primary" type="button" id="add-project">＋ 添加项目</button></p>
     </section>
 
     <div class="wrap">
-      <div class="project-grid">
+      <div class="project-grid" id="project-grid">
         <article class="project-card">
           <div class="p-top"><span class="p-no">01 / STATIC</span><span class="status ok">维护中</span></div>
           <h2>纸鸢 <span>Kite</span></h2>
@@ -98,6 +100,52 @@
 
       <p class="log-note">抓取、入库、导出的三个项目，以及共同底座「潮汐」，都在 <a href="crawlers.html">爬虫</a>。</p>
     </div>
+
+    <dialog class="project-dialog" id="project-dialog">
+      <form id="project-form">
+        <div class="dialog-head">
+          <div>
+            <p class="k">NEW PROJECT</p>
+            <h2>添加项目</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-project aria-label="关闭">×</button>
+        </div>
+        <div class="field">
+          <label for="p-title">项目名称</label>
+          <input id="p-title" type="text" required placeholder="例如：纸鸢">
+        </div>
+        <div class="dialog-grid">
+          <div class="field">
+            <label for="p-time">时间</label>
+            <input id="p-time" type="text" placeholder="2026-12">
+          </div>
+          <div class="field">
+            <label for="p-github">GitHub 链接</label>
+            <input id="p-github" type="url" placeholder="https://github.com/…">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-desc">简介</label>
+          <textarea id="p-desc" rows="3" placeholder="一两句话说明这个项目做什么。"></textarea>
+        </div>
+        <div class="field">
+          <label for="p-tags">标签</label>
+          <input id="p-tags" type="text" placeholder="Python, 静态, 工具（逗号分隔）">
+        </div>
+        <div class="field">
+          <label for="p-token">GitHub Token（用于发布）</label>
+          <input id="p-token" type="password" placeholder="github_pat_… / ghp_…" autocomplete="off">
+          <label class="token-remember"><input id="p-remember" type="checkbox"><span>在这台电脑记住 Token</span></label>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-primary" type="submit" id="p-save">添加并发布</button>
+          <button class="btn" type="button" data-close-project>取消</button>
+          <button class="btn" type="button" id="p-download">下载 JSON</button>
+        </div>
+        <p class="editor-status" id="p-status" role="status"></p>
+        <p class="field-hint">Token 需要仓库 <code>watermonkeyssb/shuishi</code> 的 Contents: Read and write 权限。</p>
+      </form>
+    </dialog>
   </main>
 
   <footer class="site-foot">

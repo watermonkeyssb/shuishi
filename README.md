@@ -38,6 +38,7 @@ shuishi/
 ├─ crawlers.html          # 爬虫：三只爬虫 + 共同底座
 ├─ logs.html              # 日志：动画 + 电影 + 网站 + 爬虫 runs
 ├─ editor.html            # 网页编辑：搜索作品、写简评、提交 GitHub
+├─ projects.html           # 项目：可添加项目名称/时间/简介/标签/GitHub
 ├─ how.html               # 做法：爬虫、导出、封面、日志、编辑器、部署
 ├─ data.html              # 三张网：浏览抓取结果
 ├─ friends.html           # 友站
@@ -47,6 +48,7 @@ shuishi/
 │  ├─ bilibili.json
 │  ├─ douban.json
 │  ├─ logs.json
+│  ├─ projects.json      # 项目页新增项目
 │  ├─ anime-log.json     # 动画日志（手动维护）
 │  └─ movie-log.json     # 电影日志（手动维护）
 ├─ assets/posters/douban/  # 豆瓣海报（可压缩内嵌进 douban.json）
@@ -60,6 +62,7 @@ shuishi/
    ├─ logs.js             # 日志页标签
    ├─ watch-log.js       # 动画 / 电影日志渲染
    ├─ editor.js          # 网页编辑器（Bangumi / 豆瓣 / IMDb + GitHub API）
+   ├─ projects.js        # 项目页：添加项目 + GitHub API
    ├─ data.js             # 数据页渲染
    └─ favicon.svg
 ```
@@ -231,6 +234,19 @@ python -m http.server 8080 --directory shuishi
 3. 填 GitHub Token，点「保存到 GitHub」。
 
 Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 默认只存在当前浏览器会话；编辑器可勾选「长期记住」（localStorage），公共电脑不要勾选。也可以下载 JSON 手动提交。
+
+## 在项目页添加项目
+
+打开 `projects.html`，点「＋ 添加项目」：
+
+- 项目名称
+- 时间
+- 简介
+- 标签（逗号分隔）
+- GitHub 链接
+- GitHub Token（与日志编辑器共用；勾选长期记住会存 localStorage）
+
+点「添加并发布」会提交 `data/projects.json`；也可以「下载 JSON」手动提交。新项目卡片会出现在项目列表最前面，带 NEW 标记。
 
 ## 改 UI 和布局
 

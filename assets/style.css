@@ -2711,3 +2711,101 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 @media (max-width: 620px) {
   .search-results { grid-template-columns: 1fr; }
 }
+
+
+/* 项目页：添加项目 */
+
+.project-actions {
+  margin-top: 14px;
+}
+
+.project-dialog {
+  width: min(92vw, 620px);
+  max-height: 88vh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+.project-dialog::backdrop {
+  background: rgba(20, 18, 16, 0.38);
+}
+
+.project-dialog form {
+  padding: 22px;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dialog-head h2 {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.dialog-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.project-dialog .field {
+  margin-top: 14px;
+}
+
+.project-dialog label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font: 500 11px/1.4 var(--font-mono);
+}
+
+.project-dialog input,
+.project-dialog textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--font-sans);
+}
+
+.project-dialog textarea {
+  resize: vertical;
+}
+
+.project-dialog input:focus,
+.project-dialog textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.dialog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.project-dialog .token-remember input {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 620px) {
+  .project-dialog form { padding: 16px; }
+  .dialog-grid { grid-template-columns: 1fr; }
+}
