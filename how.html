@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-preset="editorial" data-theme="auto" data-accent="auto" data-width="normal" data-view="cards" data-motion="on">
 <head>
   <meta charset="utf-8">
@@ -126,6 +126,7 @@ python crawlers/crawl.py export</code></pre>
 PUT  /repos/watermonkeyssb/shuishi/contents/data/anime-log.json
 Authorization: Bearer &lt;fine-grained token&gt;
 Permissions: Contents — Read and write</code></pre>
+        <p>项目页的「＋ 添加项目」也用同一套 API：写 <code>data/projects.json</code>，新卡片带 NEW；Token 与日志编辑器共用 <code>shuishi:gh-token</code>。</p>
       </section>
 
       <section class="section">

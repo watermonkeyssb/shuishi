@@ -202,7 +202,9 @@
       setStatus("已发布。等 1–2 分钟 GitHub Pages 自动更新。", "ok");
       setTimeout(closeDialog, 900);
     } catch (err) {
-      setStatus("发布失败：" + err.message, "bad");
+      projects.shift();
+      render();
+      setStatus("发布失败：" + err.message + "（已撤回本页卡片，可重试）", "bad");
     } finally {
       saveButton.disabled = false;
     }
