@@ -18,10 +18,10 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202h">
+  <link rel="stylesheet" href="assets/style.css?v=20261211">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
-  <script src="assets/watch-log.js?v=20261202g" defer></script>
+  <script src="assets/watch-log.js?v=20261211" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -80,8 +80,14 @@
           <p class="note">手动记录</p>
         </header>
         <p class="log-note">编辑 <code>data/anime-log.json</code>，在 <code>items</code> 里加一条；按看完时间倒序。字段：<code>title</code>、<code>poster</code>、<code>release</code>、<code>start</code>、<code>finish</code>、<code>review</code>、<code>score</code>、<code>link</code>。</p>
+        <label class="search watch-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+          <span class="sr-only">搜索动画日志</span>
+          <input id="anime-log-search" type="search" placeholder="搜标题、别名、监督、公司、简评…" autocomplete="off">
+        </label>
         <p class="result-line" id="anime-log-count">读取中…</p>
         <div class="watch-list" id="anime-log-list"></div>
+        <p class="watch-empty" id="anime-log-match-empty" hidden>没有匹配的动画记录，换个关键词试试。</p>
         <div class="watch-empty" id="anime-log-empty" hidden>
           <p>还没有记录。打开 <code>data/anime-log.json</code>，在 <code>items</code> 里复制一条：</p>
           <pre class="snippet"><code>{
@@ -103,8 +109,14 @@
           <p class="note">手动记录</p>
         </header>
         <p class="log-note">编辑 <code>data/movie-log.json</code>，字段和动画日志一样；海报可以填豆瓣本地路径 <code>assets/posters/douban/&lt;id&gt;.jpg</code>，也可以填外链。</p>
+        <label class="search watch-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+          <span class="sr-only">搜索电影日志</span>
+          <input id="movie-log-search" type="search" placeholder="搜标题、别名、导演、公司、简评…" autocomplete="off">
+        </label>
         <p class="result-line" id="movie-log-count">读取中…</p>
         <div class="watch-list" id="movie-log-list"></div>
+        <p class="watch-empty" id="movie-log-match-empty" hidden>没有匹配的电影记录，换个关键词试试。</p>
         <div class="watch-empty" id="movie-log-empty" hidden>
           <p>还没有记录。打开 <code>data/movie-log.json</code>，在 <code>items</code> 里复制一条：</p>
           <pre class="snippet"><code>{
@@ -175,6 +187,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <div>
+            <h2>电影日志加搜索，补《黑色星期天》</h2>
+            <p>动画 / 电影日志现在可以直接搜标题、别名、监督、导演、公司、年份和简评；补入 1977 年《黑色星期天》，豆瓣 7.4 / IMDb 6.8。</p>
+            <div class="log-tags"><span>电影</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>搜索框只在前端过滤已加载的 <code>watch-log.js</code> 卡片数据，不重新请求；匹配 title/alias/director/studio/review/release/finish 和 credits；电影元数据搜索另加豆瓣 suggest + OMDb 候选兜底。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-11">2026-12-11</time>
           <div>

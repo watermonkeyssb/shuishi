@@ -2809,3 +2809,15 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   .project-dialog form { padding: 16px; }
   .dialog-grid { grid-template-columns: 1fr; }
 }
+
+
+/* 动画 / 电影日志搜索 */
+
+.watch-search {
+  max-width: 440px;
+  margin: 4px 0 12px;
+}
+
+.watch-search input {
+  width: 100%;
+}

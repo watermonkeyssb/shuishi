@@ -2,8 +2,8 @@
   "use strict";
 
   var configs = [
-    { list: "anime-log-list", count: "anime-log-count", empty: "anime-log-empty", file: "data/anime-log.json", fallback: "番" },
-    { list: "movie-log-list", count: "movie-log-count", empty: "movie-log-empty", file: "data/movie-log.json", fallback: "影" },
+    { list: "anime-log-list", count: "anime-log-count", empty: "anime-log-empty", search: "anime-log-search", matchEmpty: "anime-log-match-empty", file: "data/anime-log.json", fallback: "番" },
+    { list: "movie-log-list", count: "movie-log-count", empty: "movie-log-empty", search: "movie-log-search", matchEmpty: "movie-log-match-empty", file: "data/movie-log.json", fallback: "影" },
   ];
 
   function dateLabel(value) {
@@ -130,11 +130,53 @@
     return article;
   }
 
+  function itemText(item) {
+    var parts = [item.title, item.alias, item.season, item.director, item.studio, item.review, item.release, item.start, item.finish];
+    (item.credits || []).forEach(function (part) {
+      parts.push(part.label, part.director, part.studio);
+    });
+    (item.tags || []).forEach(function (tag) { parts.push(tag); });
+    return parts.filter(Boolean).join(" ").toLowerCase();
+  }
+
   function init(config) {
     var list = document.getElementById(config.list);
     if (!list) return;
     var count = document.getElementById(config.count);
     var empty = document.getElementById(config.empty);
+    var search = document.getElementById(config.search);
+    var matchEmpty = document.getElementById(config.matchEmpty);
+    var items = [];
+
+    function render() {
+      var query = search ? search.value.trim().toLowerCase() : "";
+      var filtered = query ? items.filter(function (item) {
+        return itemText(item).indexOf(query) !== -1;
+      }) : items;
+      if (count) {
+        count.textContent = items.length
+          ? "共 " + items.length + " 部" + (query ? " · 匹配 " + filtered.length : "")
+          : "0 部";
+      }
+      if (!items.length) {
+        list.replaceChildren();
+        if (empty) empty.hidden = false;
+        if (matchEmpty) matchEmpty.hidden = true;
+        return;
+      }
+      if (empty) empty.hidden = true;
+      if (!filtered.length) {
+        list.replaceChildren();
+        if (matchEmpty) matchEmpty.hidden = false;
+        return;
+      }
+      if (matchEmpty) matchEmpty.hidden = true;
+      list.replaceChildren.apply(list, filtered.map(function (item) {
+        return card(item, config.fallback);
+      }));
+    }
+
+    if (search) search.addEventListener("input", render);
 
     fetch(config.file + "?v=" + Date.now(), { cache: "no-cache" })
       .then(function (res) {
@@ -142,23 +184,15 @@
         return res.json();
       })
       .then(function (data) {
-        var items = (data.items || []).slice().sort(function (a, b) {
+        items = (data.items || []).slice().sort(function (a, b) {
           return String(b.finish || "").localeCompare(String(a.finish || ""));
         });
-        if (count) count.textContent = items.length ? "共 " + items.length + " 部" : "0 部";
-        if (!items.length) {
-          list.replaceChildren();
-          if (empty) empty.hidden = false;
-          return;
-        }
-        if (empty) empty.hidden = true;
-        list.replaceChildren.apply(list, items.map(function (item) {
-          return card(item, config.fallback);
-        }));
+        render();
       })
       .catch(function () {
         if (count) count.textContent = "读取失败";
         if (empty) empty.hidden = false;
+        if (matchEmpty) matchEmpty.hidden = true;
       });
   }
 

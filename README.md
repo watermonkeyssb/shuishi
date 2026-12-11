@@ -235,6 +235,10 @@ python -m http.server 8080 --directory shuishi
 
 Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 默认只存在当前浏览器会话；编辑器可勾选「长期记住」（localStorage），公共电脑不要勾选。也可以下载 JSON 手动提交。
 
+## 搜索动画 / 电影日志
+
+动画 / 电影日志页有搜索框，可按标题、别名、监督、导演、公司、年份和简评过滤；也可以直接用编辑器里左侧的「搜索名称」。
+
 ## 在项目页添加项目
 
 打开 `projects.html`，点「＋ 添加项目」：
