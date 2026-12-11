@@ -88,6 +88,10 @@
     formTitle.textContent = "新增" + FILES[type].label;
     formMode.textContent = "新建";
     deleteBtn.hidden = true;
+    $("f-title").placeholder = type === "movie" ? "电影名 / 英文名 / 年份" : "作品名 / 别名 / 监督 / 公司";
+    setStatus(searchStatus, type === "movie"
+      ? "电影走豆瓣 / IMDb；可搜片名或英文名。"
+      : "动画走 Bangumi；可搜作品名、别名、监督或公司。");
     resetForm();
     renderList();
   }
@@ -505,16 +509,19 @@
     clearSearchResults();
     setStatus(searchStatus, "正在找候选…", "loading");
     try {
+      var isMovie = state.type === "movie";
       var personQuery = PERSON_ALIASES[query] || PERSON_ALIASES[query.toLowerCase()] || query;
       var local = searchLocal(query);
-      var subjectPromise = personQuery !== query
+      var subjectPromise = !isMovie && personQuery === query
+        ? searchSubjectList(query).catch(function () { return []; })
+        : Promise.resolve([]);
+      var personPromise = isMovie
         ? Promise.resolve([])
-        : searchSubjectList(query).catch(function () { return []; });
-      var personPromise = searchPersonWorks(personQuery).catch(function () { return []; });
-      var doubanPromise = state.type === "movie"
+        : searchPersonWorks(personQuery).catch(function () { return []; });
+      var doubanPromise = isMovie
         ? searchDoubanList(query).catch(function () { return []; })
         : Promise.resolve([]);
-      var omdbPromise = state.type === "movie"
+      var omdbPromise = isMovie
         ? searchOmdbList(query).catch(function () { return []; })
         : Promise.resolve([]);
       var subjectResults = await subjectPromise;
@@ -530,11 +537,13 @@
       });
       renderSearchResults(results);
       if (!results.length) {
-        setStatus(searchStatus, "没有候选，换个作品名、别名、监督或公司试试。", "warn");
+        setStatus(searchStatus, isMovie
+          ? "没有候选；电影试试豆瓣片名或英文名。"
+          : "没有候选；动画试试 Bangumi 的作品名、别名、监督或公司。", "warn");
       } else {
         setStatus(searchStatus,
           "找到 " + results.length + " 个候选" +
-          (personQuery !== query ? "；已按「" + personQuery + "」查监督/公司作品" : "") +
+          (!isMovie && personQuery !== query ? "；已按「" + personQuery + "」查监督/公司作品" : "") +
           "。点一个有海报的，自动填入。", "ok");
       }
     } catch (err) {

@@ -120,7 +120,7 @@ python crawlers/crawl.py export</code></pre>
 
       <section class="section">
         <header class="section-head"><span class="index">06</span><h2>网页编辑器</h2><p class="note">无后端写入</p></header>
-        <p><code>editor.html</code> + <code>assets/editor.js</code>：输入作品名，Bangumi 搜索直接请求 <code>fxbgm.tv</code>（CORS <code>*</code>）；电影再用豆瓣代理和 OMDb 补豆瓣/IMDb 评分、导演、海报。</p>
+        <p><code>editor.html</code> + <code>assets/editor.js</code>：按类型拆搜索源——动画只走 Bangumi（<code>fxbgm.tv</code>，CORS <code>*</code>），电影只走豆瓣 suggest 和 OMDb/IMDb；选中后再补评分、导演、海报。</p>
         <p>保存不是写服务器，而是调用 GitHub Contents API：先 GET 拿 <code>sha</code>，再 PUT base64 后的 JSON。Token 只放 <code>sessionStorage</code>，不写进页面；也可以下载 JSON 手动提交。</p>
         <pre class="snippet"><code>GET  /repos/watermonkeyssb/shuishi/contents/data/anime-log.json
 PUT  /repos/watermonkeyssb/shuishi/contents/data/anime-log.json

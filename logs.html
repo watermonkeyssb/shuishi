@@ -190,6 +190,15 @@
         <li class="log-entry">
           <time datetime="2026-12-11">2026-12-11</time>
           <div>
+            <h2>搜索源按类型拆分</h2>
+            <p>编辑器现在明确分工：动画只查 Bangumi，电影只查豆瓣 + IMDb/OMDb；电影不再混入 Bangumi 的无关条目。</p>
+            <div class="log-tags"><span>编辑</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong><code>doSearch</code> 按当前 tab 决定候选源；动画走 <code>searchSubjectList</code> + 人物作品，电影走 <code>searchDoubanList</code> + <code>searchOmdbList</code>；切换 tab 时同步更新输入提示和状态文案。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <div>
             <h2>电影日志加搜索，补《黑色星期天》</h2>
             <p>动画 / 电影日志现在可以直接搜标题、别名、监督、导演、公司、年份和简评；补入 1977 年《黑色星期天》，豆瓣 7.4 / IMDb 6.8。</p>
             <div class="log-tags"><span>电影</span><span>搜索</span></div>
