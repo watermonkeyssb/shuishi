@@ -1,6 +1,21 @@
 {
-  "updated_at": "2026-12-11T22:25:00+08:00",
+  "updated_at": "2026-12-11T14:57:54.307Z",
   "items": [
+    {
+      "title": "黑色星期天",
+      "alias": "Black Sunday",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNmUzZTFmMTEtMzVhMC00N2U3LTlmYzEtMjNlNzgxMDM2NzI0XkEyXkFqcGc@._V1_QL75_UX380_CR0,7,380,562_.jpg",
+      "release": "1977-04-01",
+      "start": "",
+      "finish": "2026-12-11",
+      "review": "好作品 男主有意思",
+      "score": 7.4,
+      "score_imdb": 6.8,
+      "link": "https://movie.douban.com/subject/1499656/",
+      "season": "",
+      "director": "John Frankenheimer",
+      "studio": "Paramount Pictures"
+    },
     {
       "title": "风柜来的人",
       "alias": "",
@@ -480,21 +495,6 @@
       "season": "",
       "director": "James Cameron",
       "studio": "Paramount Pictures / 20th Century Fox"
-    },
-    {
-      "title": "黑色星期天",
-      "alias": "Black Sunday",
-      "poster": "https://m.media-amazon.com/images/M/MV5BNmUzZTFmMTEtMzVhMC00N2U3LTlmYzEtMjNlNzgxMDM2NzI0XkEyXkFqcGc@._V1_QL75_UX380_CR0,7,380,562_.jpg",
-      "release": "1977-04-01",
-      "start": "",
-      "finish": "",
-      "review": "",
-      "score": 7.4,
-      "score_imdb": 6.8,
-      "link": "https://movie.douban.com/subject/1499656/",
-      "season": "",
-      "director": "John Frankenheimer",
-      "studio": "Paramount Pictures"
     }
   ]
 }
