@@ -392,6 +392,108 @@
     }
   }
 
+  async function searchDoubanList(query) {
+    var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (hit) { return hit.type === "movie" || !hit.type; }).slice(0, 6).map(function (hit) {
+      return {
+        key: "douban:" + hit.id,
+        source: "豆瓣",
+        title: hit.title || "未命名",
+        subtitle: [hit.year, hit.sub_title].filter(Boolean).join(" · "),
+        poster: hit.img,
+        onSelect: function () { loadDoubanCandidate(hit); },
+      };
+    });
+  }
+
+  async function searchOmdbList(query) {
+    var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(query), { signal: AbortSignal.timeout(15000) });
+    var list = (await res.json()).Search || [];
+    return list.filter(function (hit) { return hit.Type === "movie"; }).slice(0, 6).map(function (hit) {
+      return {
+        key: "imdb:" + hit.imdbID,
+        source: "IMDb",
+        title: hit.Title || "未命名",
+        subtitle: [hit.Year, "IMDb"].filter(Boolean).join(" · "),
+        poster: hit.Poster && hit.Poster !== "N/A" ? hit.Poster : "",
+        onSelect: function () { loadOmdbCandidate(hit); },
+      };
+    });
+  }
+
+  async function fetchDoubanAbstract(id) {
+    var data = await doubanProxy("https://movie.douban.com/j/subject_abstract?subject_id=" + id);
+    return data && data.subject ? data.subject : null;
+  }
+
+  async function searchOmdbByTitle(title, year) {
+    var url = "https://www.omdbapi.com/?apikey=thewdb&t=" + encodeURIComponent(title) + (year ? "&y=" + encodeURIComponent(year) : "");
+    var res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    var data = await res.json();
+    if (data.Response !== "False") return data;
+    var search = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(title), { signal: AbortSignal.timeout(15000) });
+    var list = (await search.json()).Search || [];
+    var hit = year ? list.find(function (x) { return x.Year === String(year); }) : list[0];
+    if (!hit) return null;
+    var detail = await fetch("https://www.omdbapi.com/?apikey=thewdb&i=" + hit.imdbID, { signal: AbortSignal.timeout(15000) });
+    var full = await detail.json();
+    return full.Response === "False" ? null : full;
+  }
+
+  async function loadDoubanCandidate(hit) {
+    setValue("f-title", hit.title || formValue("f-title"));
+    setValue("f-alias", hit.sub_title || formValue("f-alias"));
+    setValue("f-release", hit.year || formValue("f-release"));
+    setValue("f-poster", hit.img || formValue("f-poster"));
+    setValue("f-link", "https://movie.douban.com/subject/" + hit.id + "/");
+    clearSearchResults();
+    document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    setStatus(searchStatus, "已选中豆瓣条目；补评分和导演…", "loading");
+
+    var results = await Promise.allSettled([
+      fetchDoubanAbstract(hit.id),
+      searchOmdbByTitle(hit.sub_title || hit.title, hit.year),
+    ]);
+    var subject = results[0].status === "fulfilled" ? results[0].value : null;
+    var omdb = results[1].status === "fulfilled" ? results[1].value : null;
+
+    if (subject) {
+      if (subject.rate) setValue("f-score", subject.rate);
+      if (subject.directors && subject.directors.length) setValue("f-director", subject.directors[0]);
+    }
+    if (omdb) {
+      if (omdb.imdbRating && omdb.imdbRating !== "N/A") setValue("f-score-imdb", omdb.imdbRating);
+      if (omdb.Poster && omdb.Poster !== "N/A") setValue("f-poster", omdb.Poster);
+      if (!formValue("f-director") && omdb.Director && omdb.Director !== "N/A") setValue("f-director", omdb.Director.split(",")[0].trim());
+      if (omdb.Production && omdb.Production !== "N/A") setValue("f-studio", omdb.Production);
+      if (omdb.Released && omdb.Released !== "N/A") setValue("f-release", omdb.Released);
+    }
+    setStatus(searchStatus, "已填充；检查一下，再写简评。", "ok");
+  }
+
+  async function loadOmdbCandidate(hit) {
+    var originalTitle = formValue("f-title");
+    setStatus(searchStatus, "载入 IMDb 条目…", "loading");
+    var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&i=" + hit.imdbID, { signal: AbortSignal.timeout(15000) });
+    var data = await res.json();
+    if (data.Response === "False") {
+      setStatus(searchStatus, "IMDb 条目读取失败。", "bad");
+      return;
+    }
+    setValue("f-title", data.Title || hit.Title);
+    if (normalize(originalTitle) !== normalize(data.Title)) setValue("f-alias", originalTitle);
+    setValue("f-release", data.Released && data.Released !== "N/A" ? data.Released : data.Year);
+    if (data.Poster && data.Poster !== "N/A") setValue("f-poster", data.Poster);
+    if (data.imdbRating && data.imdbRating !== "N/A") setValue("f-score-imdb", data.imdbRating);
+    if (data.Director && data.Director !== "N/A") setValue("f-director", data.Director.split(",")[0].trim());
+    if (data.Production && data.Production !== "N/A") setValue("f-studio", data.Production);
+    setValue("f-link", "https://www.imdb.com/title/" + hit.imdbID + "/");
+    clearSearchResults();
+    document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    setStatus(searchStatus, "已填充 IMDb 信息；检查一下，再写简评。", "ok");
+  }
+
   async function doSearch() {
     var query = formValue("f-title");
     if (!query) {
@@ -409,11 +511,19 @@
         ? Promise.resolve([])
         : searchSubjectList(query).catch(function () { return []; });
       var personPromise = searchPersonWorks(personQuery).catch(function () { return []; });
+      var doubanPromise = state.type === "movie"
+        ? searchDoubanList(query).catch(function () { return []; })
+        : Promise.resolve([]);
+      var omdbPromise = state.type === "movie"
+        ? searchOmdbList(query).catch(function () { return []; })
+        : Promise.resolve([]);
       var subjectResults = await subjectPromise;
       var personResults = await personPromise;
+      var doubanResults = await doubanPromise;
+      var omdbResults = await omdbPromise;
       var seen = {};
       var results = [];
-      local.concat(personResults, subjectResults).forEach(function (item) {
+      local.concat(doubanResults, omdbResults, personResults, subjectResults).forEach(function (item) {
         if (!item || seen[item.key]) return;
         seen[item.key] = true;
         results.push(item);
