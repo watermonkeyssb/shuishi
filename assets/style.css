@@ -2821,3 +2821,42 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
 .watch-search input {
   width: 100%;
 }
+
+
+.watch-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.watch-tools .watch-search {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+.watch-select-wrap {
+  flex: 0 0 auto;
+}
+
+.watch-select {
+  min-width: 170px;
+  padding: 9px 30px 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 13px/1.4 var(--font-sans);
+  cursor: pointer;
+}
+
+.watch-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+@media (max-width: 620px) {
+  .watch-select-wrap { width: 100%; }
+  .watch-select { width: 100%; }
+}

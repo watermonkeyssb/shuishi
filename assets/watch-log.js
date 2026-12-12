@@ -2,8 +2,8 @@
   "use strict";
 
   var configs = [
-    { list: "anime-log-list", count: "anime-log-count", empty: "anime-log-empty", search: "anime-log-search", matchEmpty: "anime-log-match-empty", file: "data/anime-log.json", fallback: "番" },
-    { list: "movie-log-list", count: "movie-log-count", empty: "movie-log-empty", search: "movie-log-search", matchEmpty: "movie-log-match-empty", file: "data/movie-log.json", fallback: "影" },
+    { list: "anime-log-list", count: "anime-log-count", empty: "anime-log-empty", search: "anime-log-search", matchEmpty: "anime-log-match-empty", directorFilter: "anime-log-director", directorLabel: "全部监督", file: "data/anime-log.json", fallback: "番" },
+    { list: "movie-log-list", count: "movie-log-count", empty: "movie-log-empty", search: "movie-log-search", matchEmpty: "movie-log-match-empty", directorFilter: "movie-log-director", directorLabel: "全部导演", file: "data/movie-log.json", fallback: "影" },
   ];
 
   function dateLabel(value) {
@@ -146,16 +146,20 @@
     var empty = document.getElementById(config.empty);
     var search = document.getElementById(config.search);
     var matchEmpty = document.getElementById(config.matchEmpty);
+    var directorFilter = document.getElementById(config.directorFilter);
     var items = [];
 
     function render() {
       var query = search ? search.value.trim().toLowerCase() : "";
-      var filtered = query ? items.filter(function (item) {
-        return itemText(item).indexOf(query) !== -1;
-      }) : items;
+      var director = directorFilter ? directorFilter.value : "";
+      var filtered = items.filter(function (item) {
+        if (director && item.director !== director) return false;
+        return !query || itemText(item).indexOf(query) !== -1;
+      });
+      var filtering = Boolean(query || director);
       if (count) {
         count.textContent = items.length
-          ? "共 " + items.length + " 部" + (query ? " · 匹配 " + filtered.length : "")
+          ? "共 " + items.length + " 部" + (filtering ? " · 匹配 " + filtered.length : "")
           : "0 部";
       }
       if (!items.length) {
@@ -177,6 +181,29 @@
     }
 
     if (search) search.addEventListener("input", render);
+    if (directorFilter) directorFilter.addEventListener("change", render);
+
+    function fillDirectors() {
+      if (!directorFilter) return;
+      var current = directorFilter.value;
+      var directors = Array.from(new Set(items.map(function (item) {
+        return String(item.director || "").trim();
+      }).filter(Boolean))).sort(function (a, b) {
+        return a.localeCompare(b, "zh");
+      });
+      directorFilter.replaceChildren();
+      var all = document.createElement("option");
+      all.value = "";
+      all.textContent = config.directorLabel || "全部";
+      directorFilter.appendChild(all);
+      directors.forEach(function (name) {
+        var option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        directorFilter.appendChild(option);
+      });
+      if (current && directors.indexOf(current) !== -1) directorFilter.value = current;
+    }
 
     fetch(config.file + "?v=" + Date.now(), { cache: "no-cache" })
       .then(function (res) {
@@ -187,6 +214,7 @@
         items = (data.items || []).slice().sort(function (a, b) {
           return String(b.finish || "").localeCompare(String(a.finish || ""));
         });
+        fillDirectors();
         render();
       })
       .catch(function () {

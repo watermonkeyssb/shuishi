@@ -18,10 +18,10 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261211">
+  <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
-  <script src="assets/watch-log.js?v=20261211" defer></script>
+  <script src="assets/watch-log.js?v=20261212" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -80,11 +80,17 @@
           <p class="note">手动记录</p>
         </header>
         <p class="log-note">编辑 <code>data/anime-log.json</code>，在 <code>items</code> 里加一条；按看完时间倒序。字段：<code>title</code>、<code>poster</code>、<code>release</code>、<code>start</code>、<code>finish</code>、<code>review</code>、<code>score</code>、<code>link</code>。</p>
-        <label class="search watch-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
-          <span class="sr-only">搜索动画日志</span>
-          <input id="anime-log-search" type="search" placeholder="搜标题、别名、监督、公司、简评…" autocomplete="off">
-        </label>
+        <div class="watch-tools">
+          <label class="search watch-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+            <span class="sr-only">搜索动画日志</span>
+            <input id="anime-log-search" type="search" placeholder="搜标题、别名、监督、公司、简评…" autocomplete="off">
+          </label>
+          <label class="watch-select-wrap">
+            <span class="sr-only">按监督筛选</span>
+            <select id="anime-log-director" class="watch-select"><option value="">全部监督</option></select>
+          </label>
+        </div>
         <p class="result-line" id="anime-log-count">读取中…</p>
         <div class="watch-list" id="anime-log-list"></div>
         <p class="watch-empty" id="anime-log-match-empty" hidden>没有匹配的动画记录，换个关键词试试。</p>
@@ -109,11 +115,17 @@
           <p class="note">手动记录</p>
         </header>
         <p class="log-note">编辑 <code>data/movie-log.json</code>，字段和动画日志一样；海报可以填豆瓣本地路径 <code>assets/posters/douban/&lt;id&gt;.jpg</code>，也可以填外链。</p>
-        <label class="search watch-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
-          <span class="sr-only">搜索电影日志</span>
-          <input id="movie-log-search" type="search" placeholder="搜标题、别名、导演、公司、简评…" autocomplete="off">
-        </label>
+        <div class="watch-tools">
+          <label class="search watch-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+            <span class="sr-only">搜索电影日志</span>
+            <input id="movie-log-search" type="search" placeholder="搜标题、别名、导演、公司、简评…" autocomplete="off">
+          </label>
+          <label class="watch-select-wrap">
+            <span class="sr-only">按导演筛选</span>
+            <select id="movie-log-director" class="watch-select"><option value="">全部导演</option></select>
+          </label>
+        </div>
         <p class="result-line" id="movie-log-count">读取中…</p>
         <div class="watch-list" id="movie-log-list"></div>
         <p class="watch-empty" id="movie-log-match-empty" hidden>没有匹配的电影记录，换个关键词试试。</p>
@@ -187,6 +199,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
+            <h2>电影日志加导演筛选，补《海外特派员》</h2>
+            <p>动画/电影日志新增「全部监督 / 全部导演」下拉筛选，可与搜索框叠加使用；补入希区柯克 1940 年《海外特派员》，豆瓣 7.1 / IMDb 7.4。</p>
+            <div class="log-tags"><span>电影</span><span>筛选</span></div>
+            <p class="log-how"><strong>关键做法：</strong>从当前 JSON 去重生成导演下拉选项，筛选和关键词过滤共用一次 render；编辑器豆瓣搜索会先去掉「希区柯克的」这类前缀，再重试片名。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-11">2026-12-11</time>
           <div>

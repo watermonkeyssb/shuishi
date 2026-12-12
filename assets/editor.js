@@ -396,8 +396,31 @@
     }
   }
 
+  function doubanQueries(query) {
+    var out = [query];
+    var text = String(query || "").trim();
+    if (text.indexOf("的") !== -1) out.push(text.split("的").pop().trim());
+    if (/s/.test(text)) {
+      out.push(text.split(/s+/).slice(1).join(" "));
+      out.push(text.split(/s+/).pop());
+    }
+    return out.filter(function (item, index) {
+      return item && out.indexOf(item) === index;
+    });
+  }
+
   async function searchDoubanList(query) {
-    var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
+    var list = [];
+    var variants = doubanQueries(query);
+    for (var i = 0; i < variants.length; i += 1) {
+      try {
+        var got = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(variants[i]));
+        if (Array.isArray(got) && got.length) {
+          list = got;
+          break;
+        }
+      } catch (err) {}
+    }
     if (!Array.isArray(list)) return [];
     return list.filter(function (hit) { return hit.type === "movie" || !hit.type; }).slice(0, 6).map(function (hit) {
       return {
