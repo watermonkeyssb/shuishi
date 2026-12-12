@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-13">2026-12-13</time>
           <div>
+            <h2>编辑器本地草稿自动保存</h2>
+            <p>表单输入后自动存 localStorage；刷新/重开可恢复未提交的简评。点「加入/更新」但未保存到 GitHub 的整份修改也会留下快照，恢复后再发布。</p>
+            <div class="log-tags"><span>编辑</span><span>草稿</span></div>
+            <p class="log-how"><strong>关键做法：</strong>表单草稿 350ms 防抖写入 <code>shuishi:editor-form-draft:v1</code>；加入/删除后把两份列表写入 <code>shuishi:editor-unsaved:v1</code>；页面加载只提示恢复，不自动覆盖线上数据，发布成功才清未发布快照。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-13">2026-12-13</time>
+          <div>
             <h2>编辑器海报栏支持本地路径和预览</h2>
             <p>海报字段从 <code>type="url"</code> 改成普通文本，可以填外链，也可以填 <code>assets/posters/...</code> 本地路径；旁边会显示缩略图。</p>
             <div class="log-tags"><span>编辑</span><span>海报</span></div>

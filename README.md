@@ -230,7 +230,7 @@ python -m http.server 8080 --directory shuishi
    - 候选卡片带海报预览；点一个有海报的，再自动填入。
    - 动画：只查 Bangumi，补海报、发行、监督、制作会社、评分。
    - 电影：片名搜索走豆瓣 + OMDb/IMDb；导演名会查 Bangumi 人物作品，选中后再补豆瓣/IMDb 评分。
-2. 补看完日期和简评，点「加入 / 更新」。也支持按已有记录的监督、公司、别名搜索。
+2. 补看完日期和简评，点「加入 / 更新」。编辑器和未发布的本地修改会自动存 localStorage，刷新后可恢复。也支持按已有记录的监督、公司、别名搜索。
 3. 填 GitHub Token，点「保存到 GitHub」。
 
 Token 只需要一次配置：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选 `watermonkeyssb/shuishi`，权限 **Contents: Read and write**。Token 默认只存在当前浏览器会话；编辑器可勾选「长期记住」（localStorage），公共电脑不要勾选。也可以下载 JSON 手动提交。

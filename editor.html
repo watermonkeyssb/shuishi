@@ -19,9 +19,9 @@
       } catch (err) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261213">
+  <link rel="stylesheet" href="assets/style.css?v=20261213a">
   <script src="assets/site.js" defer></script>
-  <script src="assets/editor.js?v=20261202x" defer></script>
+  <script src="assets/editor.js?v=20261202y" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -68,6 +68,17 @@
       <div class="chips editor-tabs" role="tablist" aria-label="日志类型">
         <button class="chip is-on" type="button" data-editor-type="anime">动画日志</button>
         <button class="chip" type="button" data-editor-type="movie">电影日志</button>
+      </div>
+
+      <div class="draft-banner" id="draft-banner" hidden>
+        <div class="draft-banner-copy">
+          <b>本地草稿</b>
+          <p id="draft-text"></p>
+        </div>
+        <div class="draft-banner-actions">
+          <button class="btn btn-primary" type="button" id="draft-restore">恢复</button>
+          <button class="btn" type="button" id="draft-discard">丢弃</button>
+        </div>
       </div>
 
       <div class="editor-grid">

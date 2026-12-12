@@ -63,6 +63,14 @@
   var posterPreview = $("poster-preview");
   var subjectCache = {};
   var rememberInput = $("remember-token");
+  var draftBanner = $("draft-banner");
+  var draftText = $("draft-text");
+  var FORM_DRAFT_KEY = "shuishi:editor-form-draft:v1";
+  var UNSAVED_KEY = "shuishi:editor-unsaved:v1";
+  var draftMode = "";
+  var draftData = null;
+  var draftTimer = null;
+  var suppressDraft = false;
 
   function setStatus(node, text, kind) {
     if (!node) return;
@@ -165,6 +173,7 @@
     deleteBtn.hidden = true;
     clearSearchResults();
     updatePosterPreview();
+    if (!suppressDraft) clearDraftKey(FORM_DRAFT_KEY);
     setStatus(entryStatus, "");
   }
 
@@ -185,6 +194,152 @@
       score: score === "" ? "" : Number(score),
       score_imdb: imdb === "" ? "" : Number(imdb),
     };
+  }
+
+  function readDraft(key) {
+    try {
+      var text = localStorage.getItem(key);
+      return text ? JSON.parse(text) : null;
+    } catch (err) { return null; }
+  }
+
+  function writeDraft(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+  }
+
+  function clearDraftKey(key) {
+    try { localStorage.removeItem(key); } catch (err) {}
+  }
+
+  function formHasContent(values) {
+    return ["title", "alias", "season", "finish", "release", "poster", "director", "studio", "link", "review", "score", "score_imdb"]
+      .some(function (key) { return String(values[key] == null ? "" : values[key]).trim() !== ""; });
+  }
+
+  function draftEditingKey() {
+    if (state.editing < 0) return null;
+    var item = currentItems()[state.editing];
+    return item ? { title: item.title || "", release: item.release || "" } : null;
+  }
+
+  function saveFormDraft() {
+    if (suppressDraft) return;
+    var values = readForm();
+    if (!formHasContent(values)) {
+      clearDraftKey(FORM_DRAFT_KEY);
+      return;
+    }
+    writeDraft(FORM_DRAFT_KEY, {
+      type: state.type,
+      values: values,
+      editing: draftEditingKey(),
+      saved_at: Date.now(),
+    });
+  }
+
+  function scheduleFormDraft() {
+    if (suppressDraft) return;
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveFormDraft, 350);
+  }
+
+  function saveUnsavedSnapshot() {
+    if (!state.dirty.anime && !state.dirty.movie) {
+      clearDraftKey(UNSAVED_KEY);
+      return;
+    }
+    writeDraft(UNSAVED_KEY, {
+      anime: state.data.anime,
+      movie: state.data.movie,
+      dirty: state.dirty,
+      saved_at: Date.now(),
+    });
+  }
+
+  function showDraftBanner(mode, data) {
+    if (!draftBanner || !draftText) return;
+    draftMode = mode;
+    draftData = data;
+    if (mode === "unsaved") {
+      var an = (data.anime || []).length;
+      var mv = (data.movie || []).length;
+      draftText.textContent = "发现未发布的本地修改：动画 " + an + " 条、电影 " + mv + " 条。恢复后仍需点「保存到 GitHub」；直接发布会以本地列表为准。";
+    } else {
+      var title = data.values && data.values.title ? data.values.title : "未命名";
+      var time = data.saved_at ? new Date(data.saved_at).toLocaleString("zh-CN", { hour12: false }) : "";
+      draftText.textContent = "发现未保存的表单草稿：" + title + (time ? "（" + time + "）" : "") + "。恢复后可继续编辑。";
+    }
+    draftBanner.hidden = false;
+  }
+
+  function checkDrafts() {
+    var unsaved = readDraft(UNSAVED_KEY);
+    if (unsaved && (unsaved.anime || unsaved.movie)) {
+      showDraftBanner("unsaved", unsaved);
+      return;
+    }
+    var formDraft = readDraft(FORM_DRAFT_KEY);
+    if (formDraft && formDraft.values && formHasContent(formDraft.values)) {
+      showDraftBanner("form", formDraft);
+    }
+  }
+
+  function restoreDraft() {
+    if (!draftData) return;
+    if (draftMode === "unsaved") {
+      state.data.anime = Array.isArray(draftData.anime) ? draftData.anime : state.data.anime;
+      state.data.movie = Array.isArray(draftData.movie) ? draftData.movie : state.data.movie;
+      state.dirty = Object.assign({ anime: false, movie: false }, draftData.dirty || {});
+      sortItems(state.data.anime);
+      sortItems(state.data.movie);
+      renderList();
+      if (draftBanner) draftBanner.hidden = true;
+      draftMode = "";
+      setStatus(entryStatus, "已恢复未发布的本地修改；确认后点「保存到 GitHub」。", "warn");
+      return;
+    }
+    var data = draftData;
+    suppressDraft = true;
+    if (data.type && data.type !== state.type) switchType(data.type);
+    var map = {
+      title: "f-title", alias: "f-alias", season: "f-season", finish: "f-finish", release: "f-release",
+      poster: "f-poster", director: "f-director", studio: "f-studio", link: "f-link",
+      review: "f-review", score: "f-score", score_imdb: "f-score-imdb",
+    };
+    Object.keys(map).forEach(function (key) {
+      setValue(map[key], data.values[key] == null ? "" : data.values[key]);
+    });
+    var idx = -1;
+    if (data.editing && data.editing.title) {
+      idx = currentItems().findIndex(function (item) {
+        return item.title === data.editing.title && String(item.release || "") === String(data.editing.release || "");
+      });
+    }
+    if (idx >= 0) {
+      state.editing = idx;
+      formTitle.textContent = "编辑" + FILES[state.type].label;
+      formMode.textContent = "编辑中";
+      deleteBtn.hidden = false;
+    } else {
+      state.editing = -1;
+      formTitle.textContent = "新增" + FILES[state.type].label;
+      formMode.textContent = "新建";
+      deleteBtn.hidden = true;
+    }
+    updatePosterPreview();
+    suppressDraft = false;
+    if (draftBanner) draftBanner.hidden = true;
+    draftMode = "";
+    setStatus(entryStatus, "已恢复本地草稿；修改后记得保存到 GitHub。", "ok");
+  }
+
+  function discardDraft() {
+    if (draftMode === "unsaved") clearDraftKey(UNSAVED_KEY);
+    else if (draftMode === "form") clearDraftKey(FORM_DRAFT_KEY);
+    if (draftBanner) draftBanner.hidden = true;
+    draftMode = "";
+    draftData = null;
+    setStatus(entryStatus, "已丢弃本地草稿。", "warn");
   }
 
   function fillForm(item, index) {
@@ -217,7 +372,7 @@
         return tokens.every(function (token) { return text.indexOf(token) !== -1; });
       });
     }
-    listCount.textContent = "共 " + items.length + " 条" + (query ? " · 匹配 " + rows.length : "");
+    listCount.textContent = "共 " + items.length + " 条" + (tokens.length ? " · 匹配 " + rows.length : "");
     listEl.replaceChildren();
     if (!rows.length) {
       var empty = document.createElement("p");
@@ -729,6 +884,7 @@
     state.dirty[state.type] = true;
     renderList();
     resetForm();
+    saveUnsavedSnapshot();
     setStatus(entryStatus, "已更新本地列表；点「保存到 GitHub」才会发布。", "ok");
   }
 
@@ -740,6 +896,7 @@
     state.dirty[state.type] = true;
     renderList();
     resetForm();
+    saveUnsavedSnapshot();
     setStatus(entryStatus, "已删除，记得保存到 GitHub。", "warn");
   }
 
@@ -803,8 +960,10 @@
         await ghPut(info.file, token, content, "Update " + info.title + " from web editor");
         state.dirty[type] = false;
       }
+      clearDraftKey(UNSAVED_KEY);
       setStatus(publishStatus, "已提交。等 1–2 分钟 GitHub Pages 自动重建。", "ok");
     } catch (err) {
+      saveUnsavedSnapshot();
       setStatus(publishStatus, "提交失败：" + err.message, "bad");
     } finally {
       button.disabled = false;
@@ -841,6 +1000,7 @@
       } else if (sessionToken) {
         tokenInput.value = sessionToken;
       }
+      checkDrafts();
     } catch (err) {
       listCount.textContent = "读取失败";
       setStatus(entryStatus, "读取日志失败：" + err.message, "bad");
@@ -852,6 +1012,10 @@
   });
   $("search-btn").addEventListener("click", doSearch);
   if (posterInput) posterInput.addEventListener("input", updatePosterPreview);
+  form.addEventListener("input", scheduleFormDraft);
+  form.addEventListener("change", scheduleFormDraft);
+  if ($("draft-restore")) $("draft-restore").addEventListener("click", restoreDraft);
+  if ($("draft-discard")) $("draft-discard").addEventListener("click", discardDraft);
   form.addEventListener("submit", saveEntry);
   $("reset-form").addEventListener("click", resetForm);
   deleteBtn.addEventListener("click", deleteEntry);
