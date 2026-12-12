@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-13">2026-12-13</time>
           <div>
+            <h2>动画海报全部本地化</h2>
+            <p>动画日志 110 条的海报全部下载到 <code>assets/posters/anime</code>，不再依赖 <code>lain.fxbgm.tv</code>；之前它返回 429，海报栏只剩「番」字占位。</p>
+            <div class="log-tags"><span>动画</span><span>海报</span></div>
+            <p class="log-how"><strong>关键做法：</strong>优先从 afans 条目页取封面 WebP；没有 Bangumi id 的少数条目用 OMDb/豆瓣海报直链下载；数据里的 <code>poster</code> 改成相对路径，图片加载失败仍保留字体占位。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-13">2026-12-13</time>
+          <div>
             <h2>补《我的女神 OVA》</h2>
             <p>补入 1993 年 OVA 版《我的女神》，全 5 集，Bangumi 7.3；2005 年 TV 版仍在，两条分开。</p>
             <div class="log-tags"><span>动画</span><span>OVA</span></div>
