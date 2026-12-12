@@ -1,6 +1,21 @@
 {
-  "updated_at": "2026-12-12T14:55:00+08:00",
+  "updated_at": "2026-12-12T06:53:18.096Z",
   "items": [
+    {
+      "title": "海外特派员",
+      "alias": "Foreign Correspondent",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNzE1M2QxY2YtNzI3NS00ZTViLTkxZTEtNGM4NWVjMjAyYjM0XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "release": "1940-08-16",
+      "start": "",
+      "finish": "2026-12-12",
+      "review": "抄袭今敏",
+      "score": 7.1,
+      "score_imdb": 7.4,
+      "link": "https://movie.douban.com/subject/1295082/",
+      "season": "",
+      "director": "Alfred Hitchcock",
+      "studio": "Walter Wanger Productions"
+    },
     {
       "title": "黑色星期天",
       "alias": "Black Sunday",
@@ -495,21 +510,6 @@
       "season": "",
       "director": "James Cameron",
       "studio": "Paramount Pictures / 20th Century Fox"
-    },
-    {
-      "title": "海外特派员",
-      "alias": "Foreign Correspondent",
-      "poster": "https://m.media-amazon.com/images/M/MV5BNzE1M2QxY2YtNzI3NS00ZTViLTkxZTEtNGM4NWVjMjAyYjM0XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
-      "release": "1940-08-16",
-      "start": "",
-      "finish": "",
-      "review": "",
-      "score": 7.1,
-      "score_imdb": 7.4,
-      "link": "https://movie.douban.com/subject/1295082/",
-      "season": "",
-      "director": "Alfred Hitchcock",
-      "studio": "Walter Wanger Productions"
     }
   ]
 }
