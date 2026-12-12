@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T23:55:00+08:00",
+  "updated_at": "2026-12-13T00:05:00+08:00",
   "items": [
     {
       "title": "源氏物语千年纪",
@@ -1715,6 +1715,22 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 4217
+    },
+    {
+      "title": "我的女神 OVA",
+      "alias": "ああっ女神さまっ OVA / Ah! My Goddess OVA / 幸运女神 OVA",
+      "season": "",
+      "poster": "assets/posters/anime/13549.webp",
+      "release": "1993-02-21",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 7.3,
+      "score_imdb": "",
+      "link": "https://bgm.lat/subject/13549",
+      "director": "合田浩章",
+      "studio": "AIC",
+      "bgm_id": 13549
     }
   ]
 }

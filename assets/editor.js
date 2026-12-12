@@ -10,8 +10,12 @@
     "唐老鸭从军记 2": "The Vanishing Private",
     "消失的士兵": "The Vanishing Private",
     "我的女神": "ああっ女神さまっ",
+    "我的女神 OVA": "ああっ女神さまっ OVA",
+    "我的女神OVA": "ああっ女神さまっ OVA",
     "幸运女神": "ああっ女神さまっ",
+    "幸运女神 OVA": "ああっ女神さまっ OVA",
     "Ah! My Goddess": "ああっ女神さまっ",
+    "Ah! My Goddess OVA": "ああっ女神さまっ OVA",
   };
   var MOVIE_ALIASES = {
     "石榴的颜色": "The Color of Pomegranates",
