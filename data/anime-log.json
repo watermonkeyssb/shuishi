@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T16:04:47.557Z",
+  "updated_at": "2026-12-12T15:35:00+08:00",
   "items": [
     {
       "title": "源氏物语千年纪",
@@ -1641,6 +1641,22 @@
       "bgm_id": 43525,
       "director": "大地丙太郎",
       "studio": "トムス・エンタテインメント"
+    },
+    {
+      "title": "唐老鸭从军记2：消失的大兵",
+      "alias": "The Vanishing Private / 消失的士兵 / 唐老鸭从军记 2",
+      "season": "",
+      "poster": "https://lain.fxbgm.tv/pic/cover/l/10/b3/529276_8Lj9d.jpg",
+      "release": "1942-09-25",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 7.5,
+      "score_imdb": 7.1,
+      "link": "https://bgm.lat/subject/529276",
+      "director": "Jack King",
+      "studio": "Walt Disney Productions",
+      "bgm_id": 529276
     }
   ]
 }

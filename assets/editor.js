@@ -5,6 +5,11 @@
     anime: { file: "data/anime-log.json", label: "动画", title: "动画日志" },
     movie: { file: "data/movie-log.json", label: "电影", title: "电影日志" },
   };
+  var ANIME_ALIASES = {
+    "唐老鸭从军记2": "The Vanishing Private",
+    "唐老鸭从军记 2": "The Vanishing Private",
+    "消失的士兵": "The Vanishing Private",
+  };
   var MOVIE_ALIASES = {
     "石榴的颜色": "The Color of Pomegranates",
     "卡宾枪手": "The Carabineers",
@@ -547,10 +552,11 @@
     setStatus(searchStatus, "正在找候选…", "loading");
     try {
       var isMovie = state.type === "movie";
-      var personQuery = PERSON_ALIASES[query] || PERSON_ALIASES[query.toLowerCase()] || query;
+      var animeQuery = isMovie ? query : (ANIME_ALIASES[query] || query);
+      var personQuery = PERSON_ALIASES[animeQuery] || PERSON_ALIASES[animeQuery.toLowerCase()] || animeQuery;
       var local = searchLocal(query);
-      var subjectPromise = !isMovie && personQuery === query
-        ? searchSubjectList(query).catch(function () { return []; })
+      var subjectPromise = !isMovie
+        ? searchSubjectList(animeQuery).catch(function () { return []; })
         : Promise.resolve([]);
       var personPromise = searchPersonWorks(personQuery, isMovie ? 6 : null).catch(function () { return []; });
       var doubanPromise = isMovie
@@ -578,6 +584,7 @@
       } else {
         setStatus(searchStatus,
           "找到 " + results.length + " 个候选" +
+          (!isMovie && animeQuery !== query ? "；已按「" + animeQuery + "」查 Bangumi" : "") +
           (!isMovie && personQuery !== query ? "；已按「" + personQuery + "」查监督/公司作品" : "") +
           "。点一个有海报的，自动填入。", "ok");
       }
