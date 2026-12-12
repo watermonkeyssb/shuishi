@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-13">2026-12-13</time>
           <div>
+            <h2>编辑器海报栏支持本地路径和预览</h2>
+            <p>海报字段从 <code>type="url"</code> 改成普通文本，可以填外链，也可以填 <code>assets/posters/...</code> 本地路径；旁边会显示缩略图。</p>
+            <div class="log-tags"><span>编辑</span><span>海报</span></div>
+            <p class="log-how"><strong>关键做法：</strong>相对路径在 <code>type=url</code> 下会触发校验问题，改成 text；<code>updatePosterPreview</code> 在输入和回填时更新 54×76 缩略图，加载失败显示「无预览」。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-13">2026-12-13</time>
+          <div>
             <h2>日志搜索忽略空格和标点</h2>
             <p>搜索「我的女神OVA 1993」「我的女神 OVA 1993」都能命中，不再要求和标题里的空格/连字符完全一致。</p>
             <div class="log-tags"><span>搜索</span><span>动画</span></div>

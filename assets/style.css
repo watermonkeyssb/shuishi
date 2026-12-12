@@ -2860,3 +2860,47 @@ html[data-theme="dark"] .cover-art::before { opacity: .18; }
   .watch-select-wrap { width: 100%; }
   .watch-select { width: 100%; }
 }
+
+
+/* 编辑器：海报输入与预览 */
+
+.poster-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.poster-field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.poster-preview {
+  display: block;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 76px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--tag);
+}
+
+.poster-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-preview.is-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font: 500 9px/1.3 var(--font-mono);
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .poster-field { gap: 8px; }
+}

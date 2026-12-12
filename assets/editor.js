@@ -59,6 +59,8 @@
   var deleteBtn = $("delete-entry");
   var tokenInput = $("gh-token");
   var searchResults = $("search-results");
+  var posterInput = $("f-poster");
+  var posterPreview = $("poster-preview");
   var subjectCache = {};
   var rememberInput = $("remember-token");
 
@@ -98,7 +100,34 @@
   }
 
   function formValue(id) { return $(id).value.trim(); }
-  function setValue(id, value) { if (value !== undefined && value !== null) $(id).value = value; }
+  function setValue(id, value) {
+    if (value !== undefined && value !== null) {
+      $(id).value = value;
+      if (id === "f-poster") updatePosterPreview();
+    }
+  }
+
+  function updatePosterPreview() {
+    if (!posterPreview) return;
+    var url = posterInput ? posterInput.value.trim() : "";
+    posterPreview.replaceChildren();
+    posterPreview.classList.remove("is-empty");
+    if (!url) {
+      posterPreview.hidden = true;
+      return;
+    }
+    var img = document.createElement("img");
+    img.src = url;
+    img.alt = "海报预览";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", function () {
+      img.remove();
+      posterPreview.classList.add("is-empty");
+      posterPreview.textContent = "无预览";
+    });
+    posterPreview.appendChild(img);
+    posterPreview.hidden = false;
+  }
 
   function currentItems() { return state.data[state.type]; }
 
@@ -135,6 +164,7 @@
     formMode.textContent = "新建";
     deleteBtn.hidden = true;
     clearSearchResults();
+    updatePosterPreview();
     setStatus(entryStatus, "");
   }
 
@@ -821,6 +851,7 @@
     button.addEventListener("click", function () { switchType(button.getAttribute("data-editor-type")); });
   });
   $("search-btn").addEventListener("click", doSearch);
+  if (posterInput) posterInput.addEventListener("input", updatePosterPreview);
   form.addEventListener("submit", saveEntry);
   $("reset-form").addEventListener("click", resetForm);
   deleteBtn.addEventListener("click", deleteEntry);
