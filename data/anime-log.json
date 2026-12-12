@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T07:36:45.862Z",
+  "updated_at": "2026-12-12T07:38:57.342Z",
   "items": [
     {
       "title": "源氏物语千年纪",
@@ -549,6 +549,20 @@
       "director": "Jack King",
       "studio": "Walt Disney Productions",
       "bgm_id": 529276
+    },
+    {
+      "title": "唐老鸭从军记",
+      "alias": "",
+      "season": "",
+      "finish": "2026-04-16",
+      "release": "1942-05-01",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/00/45/262367_LKTLB.jpg",
+      "director": "Jack King",
+      "studio": "Walt Disney Productions (现 Walt Disney Animation Studios)",
+      "link": "https://bgm.lat/subject/262367",
+      "review": "",
+      "score": 7,
+      "score_imdb": ""
     },
     {
       "title": "机动警察剧场版1 东京毁灭战",
