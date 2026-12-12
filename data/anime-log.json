@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T08:10:47.962Z",
+  "updated_at": "2026-12-12T23:55:00+08:00",
   "items": [
     {
       "title": "源氏物语千年纪",
@@ -1699,6 +1699,22 @@
       "bgm_id": 43525,
       "director": "大地丙太郎",
       "studio": "トムス・エンタテインメント"
+    },
+    {
+      "title": "我的女神",
+      "alias": "ああっ女神さまっ / Ah! My Goddess / 幸运女神",
+      "season": "",
+      "poster": "assets/posters/anime/4217.webp",
+      "release": "2005-01-06",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 7.2,
+      "score_imdb": "",
+      "link": "https://bgm.lat/subject/4217",
+      "director": "合田浩章",
+      "studio": "AIC",
+      "bgm_id": 4217
     }
   ]
 }
