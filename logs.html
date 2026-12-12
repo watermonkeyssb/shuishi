@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-12">2026-12-12</time>
           <div>
+            <h2>电影支持按导演名搜索</h2>
+            <p>电影 tab 现在可以输入导演名（如「希区柯克」「Alfred Hitchcock」）：用 Bangumi 人物作品找到候选，选中后再用豆瓣/IMDb 补评分和海报。片名搜索仍然走豆瓣/IMDb。</p>
+            <div class="log-tags"><span>电影</span><span>导演</span></div>
+            <p class="log-how"><strong>关键做法：</strong>人物别名先映射（希区柯克 → Alfred Hitchcock），再查 <code>/v0/search/persons</code> 和 <code>/v0/persons/{id}/subjects</code>，电影只保留 type 6 且角色为导演的作品；选中后沿用现有豆瓣/OMDb 补全。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <div>
             <h2>电影日志加导演筛选，补《海外特派员》</h2>
             <p>动画/电影日志新增「全部监督 / 全部导演」下拉筛选，可与搜索框叠加使用；补入希区柯克 1940 年《海外特派员》，豆瓣 7.1 / IMDb 7.4。</p>
             <div class="log-tags"><span>电影</span><span>筛选</span></div>

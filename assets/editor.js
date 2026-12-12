@@ -8,6 +8,9 @@
   var PERSON_ALIASES = {
     "金敏": "今敏",
     "satoshi kon": "今敏",
+    "希区柯克": "Alfred Hitchcock",
+    "阿尔弗雷德·希区柯克": "Alfred Hitchcock",
+    "希区考克": "Alfred Hitchcock",
     "新海诚": "新海誠",
     "新海城": "新海誠",
     "宫崎骏": "宮崎駿",
@@ -312,7 +315,7 @@
     });
   }
 
-  async function searchPersonWorks(query) {
+  async function searchPersonWorks(query, onlyType) {
     var res = await fetch("https://fxbgm.tv/v0/search/persons?limit=3", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -335,7 +338,8 @@
         if (!workRes.ok) return;
         var works = await workRes.json();
         (Array.isArray(works) ? works : []).forEach(function (work) {
-          if (work.type !== 2 && work.type !== 6) return;
+          if (onlyType && work.type !== onlyType) return;
+          if (!onlyType && work.type !== 2 && work.type !== 6) return;
           var staff = String(work.staff || "");
           var isDirector = /(^|[、,，])\s*(导演|总导演|監督)\s*($|[、,，])/.test(staff) || /^(导演|总导演|監督)$/.test(staff);
           var isStudio = /动画制作/.test(staff);
@@ -345,7 +349,7 @@
           seen[key] = true;
           results.push({
             key: key,
-            source: isDirector ? "监督作品" : "公司作品",
+            source: isDirector ? (onlyType === 6 ? "导演作品" : "监督作品") : "公司作品",
             priority: isDirector ? 2 : 1,
             title: work.name_cn || work.name || "未命名",
             subtitle: [person.name, staff].filter(Boolean).join(" · "),
@@ -538,9 +542,7 @@
       var subjectPromise = !isMovie && personQuery === query
         ? searchSubjectList(query).catch(function () { return []; })
         : Promise.resolve([]);
-      var personPromise = isMovie
-        ? Promise.resolve([])
-        : searchPersonWorks(personQuery).catch(function () { return []; });
+      var personPromise = searchPersonWorks(personQuery, isMovie ? 6 : null).catch(function () { return []; });
       var doubanPromise = isMovie
         ? searchDoubanList(query).catch(function () { return []; })
         : Promise.resolve([]);
