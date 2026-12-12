@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-13T00:05:00+08:00",
+  "updated_at": "2026-12-12T16:45:07.353Z",
   "items": [
+    {
+      "title": "我的女神 OVA",
+      "alias": "ああっ女神さまっ OVA / Ah! My Goddess OVA / 幸运女神 OVA",
+      "season": "",
+      "poster": "assets/posters/anime/13549.webp",
+      "release": "1993-02-21",
+      "start": "",
+      "finish": "2026-12-12",
+      "review": "好作品！\n低？开高走 前面两话男主魅力没有完全体现出来 让人觉得有点拉郎配的感觉（也可能是我嫉妒了吧）第三话开始观感好很多 尤其是最后两话的配乐和剧情氛围相互配合让人感动\n“夏天中的一个礼拜……就像是一年般的充实 却又像一日般的短暂”赞",
+      "score": 7.3,
+      "score_imdb": "",
+      "link": "https://bgm.lat/subject/13549",
+      "director": "合田浩章",
+      "studio": "AIC",
+      "bgm_id": 13549
+    },
     {
       "title": "源氏物语千年纪",
       "poster": "assets/posters/anime/2098.webp",
@@ -1718,22 +1734,6 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 4217
-    },
-    {
-      "title": "我的女神 OVA",
-      "alias": "ああっ女神さまっ OVA / Ah! My Goddess OVA / 幸运女神 OVA",
-      "season": "",
-      "poster": "assets/posters/anime/13549.webp",
-      "release": "1993-02-21",
-      "start": "",
-      "finish": "",
-      "review": "",
-      "score": 7.3,
-      "score_imdb": "",
-      "link": "https://bgm.lat/subject/13549",
-      "director": "合田浩章",
-      "studio": "AIC",
-      "bgm_id": 13549
     }
   ]
 }
