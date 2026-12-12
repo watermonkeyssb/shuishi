@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T07:58:43.066Z",
+  "updated_at": "2026-12-12T08:10:47.962Z",
   "items": [
     {
       "title": "源氏物语千年纪",
@@ -1655,6 +1655,20 @@
       "bgm_id": 248175,
       "director": "畠山守",
       "studio": "A-1 Pictures"
+    },
+    {
+      "title": "间谍过家家",
+      "alias": "",
+      "season": "",
+      "finish": "2022-06-10",
+      "release": "2022-04-09",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/de/4a/329906_hmtVD.jpg",
+      "director": "古橋一浩",
+      "studio": "WIT STUDIO×CloverWorks",
+      "link": "https://bgm.lat/subject/329906",
+      "review": "",
+      "score": 7.2,
+      "score_imdb": ""
     },
     {
       "title": "日常",
