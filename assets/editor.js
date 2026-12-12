@@ -79,6 +79,14 @@
       .toLowerCase();
   }
 
+  function searchKey(value) {
+    return String(value || "").toLowerCase().replace(/[\s\-_/（）()·:：,，.。、]/g, "");
+  }
+
+  function searchTokens(value) {
+    return String(value || "").toLowerCase().split(/[\s\-_/（）()·:：,，.。、]+/).filter(Boolean).map(searchKey);
+  }
+
   function b64EncodeUnicode(text) {
     var bytes = new TextEncoder().encode(text);
     var binary = "";
@@ -171,12 +179,12 @@
 
   function renderList() {
     var items = currentItems();
-    var query = state.query.trim().toLowerCase();
+    var tokens = searchTokens(state.query);
     var rows = items.map(function (item, index) { return { item: item, index: index }; });
-    if (query) {
+    if (tokens.length) {
       rows = rows.filter(function (row) {
-        return [row.item.title, row.item.alias, row.item.review, row.item.director, row.item.studio]
-          .join(" ").toLowerCase().indexOf(query) !== -1;
+        var text = searchKey([row.item.title, row.item.alias, row.item.review, row.item.director, row.item.studio].join(" "));
+        return tokens.every(function (token) { return text.indexOf(token) !== -1; });
       });
     }
     listCount.textContent = "共 " + items.length + " 条" + (query ? " · 匹配 " + rows.length : "");
@@ -288,13 +296,13 @@
   }
 
   function searchLocal(query) {
-    var needle = String(query || "").toLowerCase();
-    if (!needle) return [];
+    var tokens = searchTokens(query);
+    if (!tokens.length) return [];
     return currentItems().map(function (item, index) {
       return { item: item, index: index };
     }).filter(function (row) {
-      var text = [row.item.title, row.item.alias, row.item.director, row.item.studio].join(" ").toLowerCase();
-      return text.indexOf(needle) !== -1;
+      var text = searchKey([row.item.title, row.item.alias, row.item.director, row.item.studio].join(" "));
+      return tokens.every(function (token) { return text.indexOf(token) !== -1; });
     }).slice(0, 6).map(function (row) {
       var item = row.item;
       var bits = [];

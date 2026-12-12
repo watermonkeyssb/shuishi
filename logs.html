@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
-  <script src="assets/watch-log.js?v=20261212" defer></script>
+  <script src="assets/watch-log.js?v=20261213" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -199,6 +199,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-13">2026-12-13</time>
+          <div>
+            <h2>日志搜索忽略空格和标点</h2>
+            <p>搜索「我的女神OVA 1993」「我的女神 OVA 1993」都能命中，不再要求和标题里的空格/连字符完全一致。</p>
+            <div class="log-tags"><span>搜索</span><span>动画</span></div>
+            <p class="log-how"><strong>关键做法：</strong>查询按空格/标点切成 token，标题、别名、导演、发行日期先去掉空格和标点再匹配；每个 token 都命中才算结果，所以「我的女神」「OVA」「1993」可以分开写。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-13">2026-12-13</time>
           <div>

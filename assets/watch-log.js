@@ -130,13 +130,21 @@
     return article;
   }
 
+  function searchKey(value) {
+    return String(value || "").toLowerCase().replace(/[\s\-_/（）()·:：,，.。、]/g, "");
+  }
+
+  function searchTokens(value) {
+    return String(value || "").toLowerCase().split(/[\s\-_/（）()·:：,，.。、]+/).filter(Boolean).map(searchKey);
+  }
+
   function itemText(item) {
     var parts = [item.title, item.alias, item.season, item.director, item.studio, item.review, item.release, item.start, item.finish];
     (item.credits || []).forEach(function (part) {
       parts.push(part.label, part.director, part.studio);
     });
     (item.tags || []).forEach(function (tag) { parts.push(tag); });
-    return parts.filter(Boolean).join(" ").toLowerCase();
+    return searchKey(parts.filter(Boolean).join(" "));
   }
 
   function init(config) {
@@ -150,13 +158,15 @@
     var items = [];
 
     function render() {
-      var query = search ? search.value.trim().toLowerCase() : "";
+      var tokens = search ? searchTokens(search.value) : [];
       var director = directorFilter ? directorFilter.value : "";
       var filtered = items.filter(function (item) {
         if (director && item.director !== director) return false;
-        return !query || itemText(item).indexOf(query) !== -1;
+        if (!tokens.length) return true;
+        var text = itemText(item);
+        return tokens.every(function (token) { return text.indexOf(token) !== -1; });
       });
-      var filtering = Boolean(query || director);
+      var filtering = Boolean(tokens.length || director);
       if (count) {
         count.textContent = items.length
           ? "共 " + items.length + " 部" + (filtering ? " · 匹配 " + filtered.length : "")
