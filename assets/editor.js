@@ -5,12 +5,21 @@
     anime: { file: "data/anime-log.json", label: "动画", title: "动画日志" },
     movie: { file: "data/movie-log.json", label: "电影", title: "电影日志" },
   };
+  var MOVIE_ALIASES = {
+    "石榴的颜色": "The Color of Pomegranates",
+    "卡宾枪手": "The Carabineers",
+    "海外特派员": "Foreign Correspondent",
+  };
   var PERSON_ALIASES = {
     "金敏": "今敏",
     "satoshi kon": "今敏",
     "希区柯克": "Alfred Hitchcock",
     "阿尔弗雷德·希区柯克": "Alfred Hitchcock",
     "希区考克": "Alfred Hitchcock",
+    "戈达尔": "Jean-Luc Godard",
+    "让-吕克·戈达尔": "Jean-Luc Godard",
+    "帕拉杰诺夫": "Sergei Parajanov",
+    "谢尔盖·帕拉杰诺夫": "Sergei Parajanov",
     "新海诚": "新海誠",
     "新海城": "新海誠",
     "宫崎骏": "宮崎駿",
@@ -439,7 +448,8 @@
   }
 
   async function searchOmdbList(query) {
-    var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(query), { signal: AbortSignal.timeout(15000) });
+    var lookup = MOVIE_ALIASES[query] || query;
+    var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(lookup), { signal: AbortSignal.timeout(15000) });
     var list = (await res.json()).Search || [];
     return list.filter(function (hit) { return hit.Type === "movie"; }).slice(0, 6).map(function (hit) {
       return {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T06:53:18.096Z",
+  "updated_at": "2026-12-12T15:20:00+08:00",
   "items": [
     {
       "title": "海外特派员",
@@ -510,6 +510,36 @@
       "season": "",
       "director": "James Cameron",
       "studio": "Paramount Pictures / 20th Century Fox"
+    },
+    {
+      "title": "石榴的颜色",
+      "alias": "The Color of Pomegranates",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMTIwZWRlYzItYzFkYS00NmUzLTg2NDctZWExZjIwNDkzZTA0XkEyXkFqcGc@._V1_SX300.jpg",
+      "release": "1969",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 8.6,
+      "score_imdb": 7.6,
+      "link": "https://movie.douban.com/subject/1303542/",
+      "season": "",
+      "director": "Sergei Parajanov",
+      "studio": "Armenfilm"
+    },
+    {
+      "title": "卡宾枪手",
+      "alias": "Les carabiniers / The Carabineers",
+      "poster": "https://m.media-amazon.com/images/M/MV5BZDg4ZDBkNjQtNGY0Yi00NTY2LWJiM2ItNWYxNTkyOGYwMzE4XkEyXkFqcGc@._V1_QL75_UY562_CR20,0,380,562_.jpg",
+      "release": "1963",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 7.4,
+      "score_imdb": 6.7,
+      "link": "https://movie.douban.com/subject/1401580/",
+      "season": "",
+      "director": "Jean-Luc Godard",
+      "studio": ""
     }
   ]
 }
