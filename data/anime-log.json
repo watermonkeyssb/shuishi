@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T05:57:24.111Z",
+  "updated_at": "2026-12-13T14:22:00+08:00",
   "items": [
     {
       "title": "再续前缘",
@@ -7,13 +7,14 @@
       "season": "",
       "finish": "2026-12-13",
       "release": "2000-09-21",
-      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/b0/5b/5495_44zjr.jpg",
+      "poster": "assets/posters/anime/5495.webp",
       "director": "",
       "studio": "",
       "link": "https://bgm.lat/subject/5495",
       "review": "不错 音乐好听 女主有点骚",
       "score": 6.1,
-      "score_imdb": ""
+      "score_imdb": "",
+      "bgm_id": 5495
     },
     {
       "title": "电影少女",
@@ -53,13 +54,14 @@
       "season": "",
       "finish": "2026-12-11",
       "release": "2015-12-22",
-      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f7/d2/165394_Q2PhF.jpg",
+      "poster": "assets/posters/anime/165394.webp",
       "director": "",
       "studio": "",
       "link": "https://bgm.lat/subject/165394",
       "review": "超级短",
       "score": 5.2,
-      "score_imdb": ""
+      "score_imdb": "",
+      "bgm_id": 165394
     },
     {
       "title": "源氏物语千年纪",

@@ -222,7 +222,9 @@
       })
       .then(function (data) {
         items = (data.items || []).slice().sort(function (a, b) {
-          return String(b.finish || "").localeCompare(String(a.finish || ""));
+          var byFinish = String(b.finish || "").localeCompare(String(a.finish || ""));
+          if (byFinish !== 0) return byFinish;
+          return String(a.release || "").localeCompare(String(b.release || ""));
         });
         fillDirectors();
         render();
