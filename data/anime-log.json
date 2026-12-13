@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T02:01:47.238Z",
+  "updated_at": "2026-12-13T14:00:00+08:00",
   "items": [
     {
       "title": "再续前缘",
@@ -1762,6 +1762,22 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 4217
+    },
+    {
+      "title": "电影少女",
+      "alias": "電影少女 -VIDEO GIRL AI- / Video Girl Ai",
+      "season": "OVA",
+      "poster": "assets/posters/anime/1583.webp",
+      "release": "1992-03-27",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 6.9,
+      "score_imdb": "",
+      "link": "https://bgm.lat/subject/1583",
+      "director": "西久保瑞穂",
+      "studio": "Production I.G",
+      "bgm_id": 1583
     }
   ]
 }
