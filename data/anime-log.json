@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:45:07.353Z",
+  "updated_at": "2026-12-13T01:12:05.703Z",
   "items": [
     {
       "title": "我的女神 OVA",
@@ -16,6 +16,20 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 13549
+    },
+    {
+      "title": "KoChinPa!",
+      "alias": "",
+      "season": "",
+      "finish": "2026-12-11",
+      "release": "2015-12-22",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/f7/d2/165394_Q2PhF.jpg",
+      "director": "",
+      "studio": "",
+      "link": "https://bgm.lat/subject/165394",
+      "review": "超级短",
+      "score": 5.2,
+      "score_imdb": ""
     },
     {
       "title": "源氏物语千年纪",
