@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:00:00+08:00",
+  "updated_at": "2026-12-13T05:57:24.111Z",
   "items": [
     {
       "title": "再续前缘",
@@ -14,6 +14,22 @@
       "review": "不错 音乐好听 女主有点骚",
       "score": 6.1,
       "score_imdb": ""
+    },
+    {
+      "title": "电影少女",
+      "alias": "電影少女 -VIDEO GIRL AI- / Video Girl Ai",
+      "season": "OVA",
+      "poster": "assets/posters/anime/1583.webp",
+      "release": "1992-03-27",
+      "start": "",
+      "finish": "2026-12-13",
+      "review": "画面好看 音乐不错 后面的感觉想上升到对爱的哲学讨论（发现看的是OVA剪辑版 还以为是电影 不知道删减了多少 还有女主的胸部被打码了www）",
+      "score": 6.9,
+      "score_imdb": "",
+      "link": "https://bgm.lat/subject/1583",
+      "director": "西久保瑞穂",
+      "studio": "Production I.G",
+      "bgm_id": 1583
     },
     {
       "title": "我的女神 OVA",
@@ -1762,22 +1778,6 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 4217
-    },
-    {
-      "title": "电影少女",
-      "alias": "電影少女 -VIDEO GIRL AI- / Video Girl Ai",
-      "season": "OVA",
-      "poster": "assets/posters/anime/1583.webp",
-      "release": "1992-03-27",
-      "start": "",
-      "finish": "",
-      "review": "",
-      "score": 6.9,
-      "score_imdb": "",
-      "link": "https://bgm.lat/subject/1583",
-      "director": "西久保瑞穂",
-      "studio": "Production I.G",
-      "bgm_id": 1583
     }
   ]
 }
