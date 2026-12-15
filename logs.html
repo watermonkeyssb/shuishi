@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-16">2026-12-16</time>
           <div>
+            <h2>电影搜索改用豆瓣移动端 JSONP</h2>
+            <p>黑泽明、昆汀、周星驰等导演/演员现在能直接搜；片名和人物都不再依赖 allorigins 代理。</p>
+            <div class="log-tags"><span>电影</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>搜索接口换成 <code>m.douban.com/rexxar/api/v2/search?callback=</code>，从 <code>subjects.items</code> 取电影/人物；人物作品和电影详情也用同一套 JSONP；只在失败时回退旧代理和 suggest。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <div>
             <h2>补豆瓣人物 ID 快捷搜索</h2>
             <p>豆瓣 suggest 代理不稳时，黑泽明、昆汀、高仓健等常见导演/演员可以直接用内置人物 ID 拉作品；也可粘贴豆瓣人物链接或 ID。</p>
             <div class="log-tags"><span>电影</span><span>搜索</span></div>

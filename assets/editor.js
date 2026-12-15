@@ -44,6 +44,9 @@
     "Shunji Iwai": "1005064",
     "汤姆·汉克斯": "1054450",
     "Tom Hanks": "1054450",
+    "周星驰": "27253787",
+    "周星星": "27253787",
+    "Stephen Chow": "27253787",
   };
   var PERSON_ALIASES = {
     "金敏": "今敏",
@@ -655,30 +658,53 @@
   }
 
   async function searchDoubanList(query) {
-    var list = [];
     var variants = doubanQueries(query);
     var mapped = MOVIE_ALIASES[query];
     if (mapped && variants.indexOf(mapped) === -1) variants.push(mapped);
+    var results = [];
     for (var i = 0; i < variants.length; i += 1) {
       try {
-        var got = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(variants[i]));
-        if (Array.isArray(got) && got.length) {
-          list = got;
+        var data = await doubanJsonp("https://m.douban.com/rexxar/api/v2/search?q=" + encodeURIComponent(variants[i]) + "&type=movie");
+        var items = (data.subjects && data.subjects.items) || [];
+        var movies = items.filter(function (x) { return x.target_type === "movie" && x.target && x.target.id; });
+        if (movies.length) {
+          results = movies.slice(0, 6).map(function (x) {
+            var t = x.target;
+            return {
+              key: "douban:" + t.id,
+              source: "豆瓣",
+              title: t.title || "未命名",
+              subtitle: [t.year, t.original_title].filter(Boolean).join(" · "),
+              poster: t.cover_url || (t.pic && t.pic.normal) || "",
+              onSelect: function () {
+                loadDoubanCandidate({
+                  id: t.id, title: t.title, sub_title: t.original_title || "",
+                  year: t.year || "", img: t.cover_url || (t.pic && t.pic.normal) || "", type: "movie",
+                });
+              },
+            };
+          });
           break;
         }
       } catch (err) {}
     }
-    if (!Array.isArray(list)) return [];
-    return list.filter(function (hit) { return hit.type === "movie" || !hit.type; }).slice(0, 6).map(function (hit) {
-      return {
-        key: "douban:" + hit.id,
-        source: "豆瓣",
-        title: hit.title || "未命名",
-        subtitle: [hit.year, hit.sub_title].filter(Boolean).join(" · "),
-        poster: hit.img,
-        onSelect: function () { loadDoubanCandidate(hit); },
-      };
-    });
+    if (results.length) return results;
+    // fallback: older suggest endpoint (via proxy) if mobile search is unavailable
+    for (var j = 0; j < variants.length; j += 1) {
+      try {
+        var got = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(variants[j]));
+        if (Array.isArray(got) && got.length) {
+          return got.filter(function (hit) { return hit.type === "movie" || !hit.type; }).slice(0, 6).map(function (hit) {
+            return {
+              key: "douban:" + hit.id, source: "豆瓣", title: hit.title || "未命名",
+              subtitle: [hit.year, hit.sub_title].filter(Boolean).join(" · "), poster: hit.img,
+              onSelect: function () { loadDoubanCandidate(hit); },
+            };
+          });
+        }
+      } catch (err) {}
+    }
+    return [];
   }
 
   async function searchOmdbList(query) {
@@ -700,6 +726,14 @@
   async function fetchDoubanAbstract(id) {
     var data = await doubanProxy("https://movie.douban.com/j/subject_abstract?subject_id=" + id);
     return data && data.subject ? data.subject : null;
+  }
+
+  async function fetchDoubanDetail(id) {
+    try {
+      return await doubanJsonp("https://m.douban.com/rexxar/api/v2/movie/" + id);
+    } catch (err) {
+      return await fetchDoubanAbstract(id);
+    }
   }
 
   async function searchOmdbByTitle(title, year) {
@@ -727,16 +761,23 @@
     setStatus(searchStatus, "已选中豆瓣条目；补评分和导演…", "loading");
 
     var results = await Promise.allSettled([
-      fetchDoubanAbstract(hit.id),
+      fetchDoubanDetail(hit.id),
       searchOmdbByTitle(hit.sub_title || hit.title, hit.year),
     ]);
     var subject = results[0].status === "fulfilled" ? results[0].value : null;
     var omdb = results[1].status === "fulfilled" ? results[1].value : null;
 
     if (subject) {
-      if (subject.rate) setValue("f-score", subject.rate);
-      if (subject.directors && subject.directors.length) setValue("f-director", subject.directors[0]);
-      if (subject.actors && subject.actors.length) setValue("f-actor", subject.actors.slice(0, 4).join("、"));
+      var doubanScore = (subject.rating && subject.rating.value) || subject.rate;
+      if (doubanScore) setValue("f-score", doubanScore);
+      var directors = subject.directors || [];
+      var directorName = directors.length ? (typeof directors[0] === "string" ? directors[0] : directors[0].name) : "";
+      if (directorName) setValue("f-director", directorName);
+      var actors = subject.actors || [];
+      var actorNames = actors.map(function (x) { return typeof x === "string" ? x : x.name; }).filter(Boolean);
+      if (actorNames.length) setValue("f-actor", actorNames.slice(0, 4).join("、"));
+      if (subject.original_title && !formValue("f-alias")) setValue("f-alias", subject.original_title);
+      if (subject.pic && subject.pic.normal) setValue("f-poster", subject.pic.normal);
     }
     if (omdb) {
       if (omdb.imdbRating && omdb.imdbRating !== "N/A") setValue("f-score-imdb", omdb.imdbRating);
@@ -812,6 +853,24 @@
         onSelect: function () { showDoubanPersonWorks({ id: id, title: raw }); },
       }];
     }
+    try {
+      var data = await doubanJsonp("https://m.douban.com/rexxar/api/v2/search?q=" + encodeURIComponent(query) + "&type=celebrity");
+      var items = (data.subjects && data.subjects.items) || [];
+      var people = items.filter(function (x) { return x.target_type === "person" && x.target && x.target.id; });
+      if (people.length) {
+        return people.slice(0, 8).map(function (x) {
+          var t = x.target;
+          return {
+            key: "douban-person:" + t.id,
+            source: "豆瓣人物",
+            title: t.title || "未命名",
+            subtitle: t.latin_title || "",
+            poster: (t.cover && t.cover.normal && t.cover.normal.url) || (t.cover_img && t.cover_img.url) || "",
+            onSelect: function () { showDoubanPersonWorks({ id: t.id, title: t.title }); },
+          };
+        });
+      }
+    } catch (err) {}
     var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
     if (!Array.isArray(list)) return [];
     return list.filter(function (hit) { return hit.type === "celebrity"; }).slice(0, 8).map(function (hit) {
