@@ -168,9 +168,9 @@
     formTitle.textContent = "新增" + FILES[type].label;
     formMode.textContent = "新建";
     deleteBtn.hidden = true;
-    $("f-title").placeholder = type === "movie" ? "电影名 / 英文名 / 年份" : "作品名 / 别名 / 监督 / 公司";
+    $("f-title").placeholder = type === "movie" ? "电影名 / 导演 / 主演 / 年份" : "作品名 / 别名 / 监督 / 公司";
     setStatus(searchStatus, type === "movie"
-      ? "电影走豆瓣 / IMDb；可搜片名或英文名。"
+      ? "电影片名走豆瓣 / IMDb；导演、主演查 Bangumi 人物作品。"
       : "动画走 Bangumi；可搜作品名、别名、监督或公司。");
     resetForm();
     renderList();
@@ -200,6 +200,7 @@
       poster: formValue("f-poster"),
       director: formValue("f-director"),
       studio: formValue("f-studio"),
+      actor: formValue("f-actor"),
       link: formValue("f-link"),
       review: formValue("f-review"),
       score: score === "" ? "" : Number(score),
@@ -223,7 +224,7 @@
   }
 
   function formHasContent(values) {
-    return ["title", "alias", "season", "finish", "release", "poster", "director", "studio", "link", "review", "score", "score_imdb"]
+    return ["title", "alias", "season", "finish", "release", "poster", "director", "studio", "actor", "link", "review", "score", "score_imdb"]
       .some(function (key) { return String(values[key] == null ? "" : values[key]).trim() !== ""; });
   }
 
@@ -314,7 +315,7 @@
     if (data.type && data.type !== state.type) switchType(data.type);
     var map = {
       title: "f-title", alias: "f-alias", season: "f-season", finish: "f-finish", release: "f-release",
-      poster: "f-poster", director: "f-director", studio: "f-studio", link: "f-link",
+      poster: "f-poster", director: "f-director", studio: "f-studio", actor: "f-actor", link: "f-link",
       review: "f-review", score: "f-score", score_imdb: "f-score-imdb",
     };
     Object.keys(map).forEach(function (key) {
@@ -366,6 +367,7 @@
     setValue("f-poster", item.poster);
     setValue("f-director", item.director);
     setValue("f-studio", item.studio);
+    setValue("f-actor", item.actor);
     setValue("f-link", item.link);
     setValue("f-review", item.review);
     setValue("f-score", item.score);
@@ -379,7 +381,7 @@
     var rows = items.map(function (item, index) { return { item: item, index: index }; });
     if (tokens.length) {
       rows = rows.filter(function (row) {
-        var text = searchKey([row.item.title, row.item.alias, row.item.review, row.item.director, row.item.studio].join(" "));
+        var text = searchKey([row.item.title, row.item.alias, row.item.review, row.item.director, row.item.studio, row.item.actor].join(" "));
         return tokens.every(function (token) { return text.indexOf(token) !== -1; });
       });
     }
@@ -497,7 +499,7 @@
     return currentItems().map(function (item, index) {
       return { item: item, index: index };
     }).filter(function (row) {
-      var text = searchKey([row.item.title, row.item.alias, row.item.director, row.item.studio].join(" "));
+      var text = searchKey([row.item.title, row.item.alias, row.item.director, row.item.studio, row.item.actor].join(" "));
       return tokens.every(function (token) { return text.indexOf(token) !== -1; });
     }).slice(0, 6).map(function (row) {
       var item = row.item;
@@ -567,15 +569,16 @@
           if (!onlyType && work.type !== 2 && work.type !== 6) return;
           var staff = String(work.staff || "");
           var isDirector = /(^|[、,，])\s*(导演|总导演|監督)\s*($|[、,，])/.test(staff) || /^(导演|总导演|監督)$/.test(staff);
+          var isActor = /主演|演员/.test(staff);
           var isStudio = /动画制作/.test(staff);
-          if (!isDirector && !isStudio) return;
+          if (!isDirector && !isActor && !isStudio) return;
           var key = "bgm:" + work.id;
           if (seen[key]) return;
           seen[key] = true;
           results.push({
             key: key,
-            source: isDirector ? (onlyType === 6 ? "导演作品" : "监督作品") : "公司作品",
-            priority: isDirector ? 2 : 1,
+            source: isDirector ? (onlyType === 6 ? "导演作品" : "监督作品") : (isActor ? "主演作品" : "公司作品"),
+            priority: isDirector ? 3 : (isActor ? 2 : 1),
             title: work.name_cn || work.name || "未命名",
             subtitle: [person.name, staff].filter(Boolean).join(" · "),
             poster: work.image,
@@ -720,12 +723,14 @@
     if (subject) {
       if (subject.rate) setValue("f-score", subject.rate);
       if (subject.directors && subject.directors.length) setValue("f-director", subject.directors[0]);
+      if (subject.actors && subject.actors.length) setValue("f-actor", subject.actors.slice(0, 4).join("、"));
     }
     if (omdb) {
       if (omdb.imdbRating && omdb.imdbRating !== "N/A") setValue("f-score-imdb", omdb.imdbRating);
       if (omdb.Poster && omdb.Poster !== "N/A") setValue("f-poster", omdb.Poster);
       if (!formValue("f-director") && omdb.Director && omdb.Director !== "N/A") setValue("f-director", omdb.Director.split(",")[0].trim());
       if (omdb.Production && omdb.Production !== "N/A") setValue("f-studio", omdb.Production);
+      if (omdb.Actors && omdb.Actors !== "N/A") setValue("f-actor", omdb.Actors.split(",").slice(0, 4).map(function (x) { return x.trim(); }).join("、"));
       if (omdb.Released && omdb.Released !== "N/A") setValue("f-release", omdb.Released);
     }
     setStatus(searchStatus, "已填充；检查一下，再写简评。", "ok");
@@ -747,6 +752,7 @@
     if (data.imdbRating && data.imdbRating !== "N/A") setValue("f-score-imdb", data.imdbRating);
     if (data.Director && data.Director !== "N/A") setValue("f-director", data.Director.split(",")[0].trim());
     if (data.Production && data.Production !== "N/A") setValue("f-studio", data.Production);
+    if (data.Actors && data.Actors !== "N/A") setValue("f-actor", data.Actors.split(",").slice(0, 4).map(function (x) { return x.trim(); }).join("、"));
     setValue("f-link", "https://www.imdb.com/title/" + hit.imdbID + "/");
     clearSearchResults();
     document.querySelector(".editor-form").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -822,6 +828,8 @@
     if (score) setValue("f-score", score);
     setValue("f-director", director || formValue("f-director"));
     setValue("f-studio", studio || formValue("f-studio"));
+    var actor = infoValue(found.infobox, ["主演", "演员", "声优", "配音"]);
+    setValue("f-actor", actor || formValue("f-actor"));
     if (found.id) setValue("f-link", "https://bgm.lat/subject/" + found.id);
   }
 
@@ -855,6 +863,7 @@
     if (!formValue("f-poster") && d.Poster && d.Poster !== "N/A") setValue("f-poster", d.Poster);
     if (!formValue("f-director") && d.Director && d.Director !== "N/A") setValue("f-director", d.Director.split(",")[0].trim());
     if (!formValue("f-studio") && d.Production && d.Production !== "N/A") setValue("f-studio", d.Production);
+    if (!formValue("f-actor") && d.Actors && d.Actors !== "N/A") setValue("f-actor", d.Actors.split(",").slice(0, 4).map(function (x) { return x.trim(); }).join("、"));
     if (!formValue("f-release") && d.Year && d.Year !== "N/A") setValue("f-release", d.Year);
     return d;
   }

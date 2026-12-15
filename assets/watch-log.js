@@ -114,6 +114,13 @@
       }
     }
 
+    if (item.actor) {
+      var actor = document.createElement("p");
+      actor.className = "watch-credits";
+      actor.textContent = "主演 " + item.actor;
+      body.appendChild(actor);
+    }
+
     body.appendChild(review);
 
     if (item.link) {
@@ -139,7 +146,7 @@
   }
 
   function itemText(item) {
-    var parts = [item.title, item.alias, item.season, item.director, item.studio, item.review, item.release, item.start, item.finish];
+    var parts = [item.title, item.alias, item.season, item.director, item.studio, item.actor, item.review, item.release, item.start, item.finish];
     (item.credits || []).forEach(function (part) {
       parts.push(part.label, part.director, part.studio);
     });

@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
-  <script src="assets/watch-log.js?v=20261213a" defer></script>
+  <script src="assets/watch-log.js?v=20261216" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -199,6 +199,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <div>
+            <h2>电影加主演字段，支持导演/主演搜索</h2>
+            <p>电影表单新增「主演 / 声优」；搜索框可填导演或主演名，候选会标出来源（导演作品/主演作品）。豆瓣、OMDb 也会自动补主演。</p>
+            <div class="log-tags"><span>电影</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>Bangumi 人物作品现在保留「主演/演员」角色；电影选中后再用豆瓣和 OMDb 补演员，写入 <code>actor</code> 字段；<code>watch-log</code> 显示主演，搜索也包含输入。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-16">2026-12-16</time>
           <div>
