@@ -1,6 +1,21 @@
 {
-  "updated_at": "2026-12-15T16:30:13.368Z",
+  "updated_at": "2026-12-15T16:35:26.158Z",
   "items": [
+    {
+      "title": "烟花",
+      "alias": "打ち上げ花火、下から見るか？横から見るか？ / Fireworks, Should We See It from the Side or the Bottom? / 岩井俊二烟花",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNTA5NDA5OWYtN2YwNy00NTlhLWJkNTQtY2ZlYjNmODkyY2MwXkEyXkFqcGc@._V1_SX300.jpg",
+      "release": "1993-08-26",
+      "start": "",
+      "finish": "2026-12-16",
+      "review": "和动画很不一样 结尾不错 小孩团不错",
+      "score": 8.3,
+      "score_imdb": 7,
+      "link": "https://movie.douban.com/subject/1308685/",
+      "season": "",
+      "director": "岩井俊二",
+      "studio": "Fuji Television"
+    },
     {
       "title": "海外特派员",
       "alias": "Foreign Correspondent",
@@ -540,21 +555,6 @@
       "season": "",
       "director": "Jean-Luc Godard",
       "studio": ""
-    },
-    {
-      "title": "烟花",
-      "alias": "打ち上げ花火、下から見るか？横から見るか？ / Fireworks, Should We See It from the Side or the Bottom? / 岩井俊二烟花",
-      "poster": "https://m.media-amazon.com/images/M/MV5BNTA5NDA5OWYtN2YwNy00NTlhLWJkNTQtY2ZlYjNmODkyY2MwXkEyXkFqcGc@._V1_SX300.jpg",
-      "release": "1993-08-26",
-      "start": "",
-      "finish": "",
-      "review": "",
-      "score": 8.3,
-      "score_imdb": 7,
-      "link": "https://movie.douban.com/subject/1308685/",
-      "season": "",
-      "director": "岩井俊二",
-      "studio": "Fuji Television"
     }
   ]
 }
