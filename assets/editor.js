@@ -20,10 +20,17 @@
     "Ah! My Goddess": "ああっ女神さまっ",
     "Ah! My Goddess OVA": "ああっ女神さまっ OVA",
   };
+  var OMDB_ALIASES = {
+    "烟花": "Fireworks, Should We See It from the Side or the Bottom?",
+    "岩井俊二烟花": "Fireworks, Should We See It from the Side or the Bottom?",
+    "岩井俊二 烟花": "Fireworks, Should We See It from the Side or the Bottom?",
+  };
   var MOVIE_ALIASES = {
     "石榴的颜色": "The Color of Pomegranates",
     "卡宾枪手": "The Carabineers",
     "海外特派员": "Foreign Correspondent",
+    "岩井俊二烟花": "烟花",
+    "岩井俊二 烟花": "烟花",
   };
   var PERSON_ALIASES = {
     "金敏": "今敏",
@@ -35,6 +42,7 @@
     "让-吕克·戈达尔": "Jean-Luc Godard",
     "帕拉杰诺夫": "Sergei Parajanov",
     "谢尔盖·帕拉杰诺夫": "Sergei Parajanov",
+    "岩井俊二": "Shunji Iwai",
     "新海诚": "新海誠",
     "新海城": "新海誠",
     "宫崎骏": "宮崎駿",
@@ -622,8 +630,8 @@
     var text = String(query || "").trim();
     if (text.indexOf("的") !== -1) out.push(text.split("的").pop().trim());
     if (/s/.test(text)) {
-      out.push(text.split(/s+/).slice(1).join(" "));
-      out.push(text.split(/s+/).pop());
+      out.push(text.split(/\s+/).slice(1).join(" "));
+      out.push(text.split(/\s+/).pop());
     }
     return out.filter(function (item, index) {
       return item && out.indexOf(item) === index;
@@ -633,6 +641,8 @@
   async function searchDoubanList(query) {
     var list = [];
     var variants = doubanQueries(query);
+    var mapped = MOVIE_ALIASES[query];
+    if (mapped && variants.indexOf(mapped) === -1) variants.push(mapped);
     for (var i = 0; i < variants.length; i += 1) {
       try {
         var got = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(variants[i]));
@@ -656,7 +666,7 @@
   }
 
   async function searchOmdbList(query) {
-    var lookup = MOVIE_ALIASES[query] || query;
+    var lookup = OMDB_ALIASES[query] || MOVIE_ALIASES[query] || query;
     var res = await fetch("https://www.omdbapi.com/?apikey=thewdb&s=" + encodeURIComponent(lookup), { signal: AbortSignal.timeout(15000) });
     var list = (await res.json()).Search || [];
     return list.filter(function (hit) { return hit.Type === "movie"; }).slice(0, 6).map(function (hit) {
