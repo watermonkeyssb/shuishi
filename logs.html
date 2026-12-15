@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-16">2026-12-16</time>
           <div>
+            <h2>补豆瓣人物 ID 快捷搜索</h2>
+            <p>豆瓣 suggest 代理不稳时，黑泽明、昆汀、高仓健等常见导演/演员可以直接用内置人物 ID 拉作品；也可粘贴豆瓣人物链接或 ID。</p>
+            <div class="log-tags"><span>电影</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>新增 <code>PEOPLE_IDS</code> 缓存（黑泽明 1054529、昆汀 1054444 等）；<code>searchDoubanPeople</code> 先查缓存/URL/ID，跳过 allorigins，作品列表继续用 JSONP。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <div>
             <h2>电影人物搜索改豆瓣，移除 Bangumi</h2>
             <p>电影不再用 Bangumi 人物作品表；导演/主演改为查豆瓣人物页，作品列表通过豆瓣 JSONP 接口读取。</p>
             <div class="log-tags"><span>电影</span><span>搜索</span></div>

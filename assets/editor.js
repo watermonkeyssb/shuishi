@@ -32,6 +32,19 @@
     "岩井俊二烟花": "烟花",
     "岩井俊二 烟花": "烟花",
   };
+  var PEOPLE_IDS = {
+    "黑泽明": "1054529",
+    "Akira Kurosawa": "1054529",
+    "昆汀": "1054444",
+    "昆汀·塔伦蒂诺": "1054444",
+    "Quentin Tarantino": "1054444",
+    "高仓健": "1007153",
+    "Ken Takakura": "1007153",
+    "岩井俊二": "1005064",
+    "Shunji Iwai": "1005064",
+    "汤姆·汉克斯": "1054450",
+    "Tom Hanks": "1054450",
+  };
   var PERSON_ALIASES = {
     "金敏": "今敏",
     "satoshi kon": "今敏",
@@ -168,9 +181,9 @@
     formTitle.textContent = "新增" + FILES[type].label;
     formMode.textContent = "新建";
     deleteBtn.hidden = true;
-    $("f-title").placeholder = type === "movie" ? "电影名 / 导演 / 主演 / 年份" : "作品名 / 别名 / 监督 / 公司";
+    $("f-title").placeholder = type === "movie" ? "电影名 / 导演 / 主演 / 豆瓣人物ID" : "作品名 / 别名 / 监督 / 公司";
     setStatus(searchStatus, type === "movie"
-      ? "电影片名走豆瓣 / IMDb；导演、主演查豆瓣人物作品。"
+      ? "电影片名走豆瓣 / IMDb；导演/主演可输入名字、豆瓣人物链接或数字 ID。"
       : "动画走 Bangumi；可搜作品名、别名、监督或公司。");
     resetForm();
     renderList();
@@ -786,6 +799,19 @@
   }
 
   async function searchDoubanPeople(query) {
+    var raw = String(query || "").trim();
+    var matched = raw.match(/celebrity\/(\d+)/);
+    var id = matched ? matched[1] : (raw.match(/^\d{4,}$/) ? raw : PEOPLE_IDS[raw]);
+    if (id) {
+      return [{
+        key: "douban-person:" + id,
+        source: "豆瓣人物",
+        title: matched ? "豆瓣人物 " + id : raw,
+        subtitle: "",
+        poster: "",
+        onSelect: function () { showDoubanPersonWorks({ id: id, title: raw }); },
+      }];
+    }
     var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
     if (!Array.isArray(list)) return [];
     return list.filter(function (hit) { return hit.type === "celebrity"; }).slice(0, 8).map(function (hit) {
