@@ -170,7 +170,7 @@
     deleteBtn.hidden = true;
     $("f-title").placeholder = type === "movie" ? "电影名 / 导演 / 主演 / 年份" : "作品名 / 别名 / 监督 / 公司";
     setStatus(searchStatus, type === "movie"
-      ? "电影片名走豆瓣 / IMDb；导演、主演查 Bangumi 人物作品。"
+      ? "电影片名走豆瓣 / IMDb；导演、主演查豆瓣人物作品。"
       : "动画走 Bangumi；可搜作品名、别名、监督或公司。");
     resetForm();
     renderList();
@@ -759,6 +759,82 @@
     setStatus(searchStatus, "已填充 IMDb 信息；检查一下，再写简评。", "ok");
   }
 
+  function doubanJsonp(url) {
+    return new Promise(function (resolve, reject) {
+      var name = "__doubanJsonp" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+      var script = document.createElement("script");
+      var timer = setTimeout(function () {
+        cleanup();
+        reject(new Error("豆瓣人物接口超时"));
+      }, 20000);
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[name]; } catch (err) { window[name] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[name] = function (data) {
+        cleanup();
+        resolve(data);
+      };
+      script.onerror = function () {
+        cleanup();
+        reject(new Error("豆瓣人物接口失败"));
+      };
+      script.src = url + (url.indexOf("?") === -1 ? "?" : "&") + "callback=" + name;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function searchDoubanPeople(query) {
+    var list = await doubanProxy("https://movie.douban.com/j/subject_suggest?q=" + encodeURIComponent(query));
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (hit) { return hit.type === "celebrity"; }).slice(0, 8).map(function (hit) {
+      return {
+        key: "douban-person:" + hit.id,
+        source: "豆瓣人物",
+        title: hit.title || "未命名",
+        subtitle: hit.sub_title || "",
+        poster: hit.img,
+        onSelect: function () { showDoubanPersonWorks(hit); },
+      };
+    });
+  }
+
+  async function showDoubanPersonWorks(person) {
+    clearSearchResults();
+    setStatus(searchStatus, "载入「" + (person.title || person.sub_title || "") + "」的豆瓣作品…", "loading");
+    try {
+      var data = await doubanJsonp("https://m.douban.com/rexxar/api/v2/celebrity/" + person.id + "/works?start=0&count=60");
+      var works = (data.works || []).filter(function (row) {
+        return row.work && row.work.id && !row.work.is_show;
+      }).slice(0, 30).map(function (row) {
+        var work = row.work;
+        var year = work.year || (work.pubdate && work.pubdate[0] ? String(work.pubdate[0]).slice(0, 4) : "");
+        return {
+          key: "douban-work:" + work.id,
+          source: "豆瓣作品 · " + (row.roles ? row.roles.join("、") : ""),
+          title: work.title || work.name || "未命名",
+          subtitle: [year, work.card_subtitle].filter(Boolean).join(" · "),
+          poster: work.cover_url || (work.pic && work.pic.normal) || "",
+          onSelect: function () {
+            loadDoubanCandidate({
+              id: work.id,
+              title: work.title || work.name || "未命名",
+              sub_title: work.original_title || "",
+              year: year,
+              img: work.cover_url || (work.pic && work.pic.normal) || "",
+              type: "movie",
+            });
+          },
+        };
+      });
+      renderSearchResults(works);
+      setStatus(searchStatus, works.length ? "找到 " + works.length + " 部人物作品；点一部填充。" : "这个人物没有电影作品候选。", works.length ? "ok" : "warn");
+    } catch (err) {
+      setStatus(searchStatus, "豆瓣人物作品读取失败：" + err.message, "bad");
+    }
+  }
+
   async function doSearch() {
     var query = formValue("f-title");
     if (!query) {
@@ -777,7 +853,9 @@
       var subjectPromise = !isMovie
         ? searchSubjectList(animeQuery).catch(function () { return []; })
         : Promise.resolve([]);
-      var personPromise = searchPersonWorks(personQuery, isMovie ? 6 : null).catch(function () { return []; });
+      var personPromise = isMovie
+        ? searchDoubanPeople(query).catch(function () { return []; })
+        : searchPersonWorks(personQuery, null).catch(function () { return []; });
       var doubanPromise = isMovie
         ? searchDoubanList(query).catch(function () { return []; })
         : Promise.resolve([]);

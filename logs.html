@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-16">2026-12-16</time>
           <div>
+            <h2>电影人物搜索改豆瓣，移除 Bangumi</h2>
+            <p>电影不再用 Bangumi 人物作品表；导演/主演改为查豆瓣人物页，作品列表通过豆瓣 JSONP 接口读取。</p>
+            <div class="log-tags"><span>电影</span><span>搜索</span></div>
+            <p class="log-how"><strong>关键做法：</strong>用豆瓣 suggest 的角色候选拿人物 ID（type=celebrity），再请求 <code>/rexxar/api/v2/celebrity/{id}/works</code>；接口不返回 CORS 头，所以用 callback 动态 script；电影人物搜索与 Bangumi 彻底分开。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <div>
             <h2>电影加主演字段，支持导演/主演搜索</h2>
             <p>电影表单新增「主演 / 声优」；搜索框可填导演或主演名，候选会标出来源（导演作品/主演作品）。豆瓣、OMDb 也会自动补主演。</p>
             <div class="log-tags"><span>电影</span><span>搜索</span></div>
