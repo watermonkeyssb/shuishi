@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:54:46.940Z",
+  "updated_at": "2026-12-16T06:56:08.732Z",
   "items": [
     {
       "title": "烟花",
@@ -390,6 +390,21 @@
       "link": "https://movie.douban.com/subject/1291557/",
       "review": "确实蛮好看的",
       "score": 8.8,
+      "score_imdb": ""
+    },
+    {
+      "title": "修女也疯狂",
+      "alias": "Sister Act",
+      "season": "",
+      "finish": "2025-02-02",
+      "release": "1992",
+      "poster": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2461439892.jpg",
+      "director": "埃米利·阿朵里诺",
+      "studio": "",
+      "actor": "乌比·戈德堡、玛吉·史密斯、哈威·凯特尔、比尔·努恩",
+      "link": "https://movie.douban.com/subject/1301509/",
+      "review": "一场有意思的闹剧",
+      "score": 8.2,
       "score_imdb": ""
     },
     {
