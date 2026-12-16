@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:56:08.732Z",
+  "updated_at": "2026-12-16T06:58:17.949Z",
   "items": [
     {
       "title": "烟花",
@@ -405,6 +405,21 @@
       "link": "https://movie.douban.com/subject/1301509/",
       "review": "一场有意思的闹剧",
       "score": 8.2,
+      "score_imdb": ""
+    },
+    {
+      "title": "哪吒之魔童闹海",
+      "alias": "",
+      "season": "",
+      "finish": "2025-01-30",
+      "release": "2025",
+      "poster": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2916323291.jpg",
+      "director": "饺子",
+      "studio": "",
+      "actor": "吕艳婷、囧森瑟夫、瀚墨、陈浩",
+      "link": "https://movie.douban.com/subject/34780991/",
+      "review": "好看，值得去电影院里看\n剧情好，人物也很丰富",
+      "score": 8.4,
       "score_imdb": ""
     },
     {
