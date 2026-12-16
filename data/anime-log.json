@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:29:36.293Z",
+  "updated_at": "2026-12-16T06:40:07.565Z",
   "items": [
     {
       "title": "花绿青绽放的黎明",
@@ -1371,6 +1371,21 @@
       "bgm_id": 266794,
       "director": "飯野慎也",
       "studio": "トムス・エンタテインメント"
+    },
+    {
+      "title": "葬送的芙莉莲",
+      "alias": "",
+      "season": "",
+      "finish": "2025-08-31",
+      "release": "2023-09-29",
+      "poster": "https://lain.fxbgm.tv/r/800/pic/cover/l/13/c5/400602_ZI8Y9.jpg",
+      "director": "斎藤圭一郎",
+      "studio": "MADHOUSE",
+      "actor": "",
+      "link": "https://bgm.lat/subject/400602",
+      "review": "",
+      "score": 8.5,
+      "score_imdb": ""
     },
     {
       "title": "汽车总动员",
