@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:49:02.709Z",
+  "updated_at": "2026-12-16T06:52:21.445Z",
   "items": [
     {
       "title": "烟花",
@@ -285,6 +285,21 @@
       "link": "https://movie.douban.com/subject/1291999/",
       "review": "",
       "score": 8.8,
+      "score_imdb": ""
+    },
+    {
+      "title": "浓情巧克力",
+      "alias": "Chocolat",
+      "season": "",
+      "finish": "2025-04-05",
+      "release": "2000",
+      "poster": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p703826185.jpg",
+      "director": "拉斯·霍尔斯道姆",
+      "studio": "",
+      "actor": "朱丽叶·比诺什、薇朵儿·希维索、朱迪·丹奇、阿尔弗雷德·莫里纳",
+      "link": "https://movie.douban.com/subject/1301890/",
+      "review": "",
+      "score": 8,
       "score_imdb": ""
     },
     {
