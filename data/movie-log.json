@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:27:45.870Z",
+  "updated_at": "2026-12-16T06:49:02.709Z",
   "items": [
     {
       "title": "烟花",
@@ -271,6 +271,21 @@
       "season": "",
       "director": "大鹏",
       "studio": "儒意影业"
+    },
+    {
+      "title": "重庆森林",
+      "alias": "重慶森林",
+      "season": "",
+      "finish": "2025-05-04",
+      "release": "1994",
+      "poster": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p792381411.jpg",
+      "director": "王家卫",
+      "studio": "",
+      "actor": "林青霞、金城武、梁朝伟、王菲",
+      "link": "https://movie.douban.com/subject/1291999/",
+      "review": "",
+      "score": 8.8,
+      "score_imdb": ""
     },
     {
       "title": "风尘三侠",
