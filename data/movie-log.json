@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T16:36:28.766Z",
+  "updated_at": "2026-12-16T06:21:41.550Z",
   "items": [
     {
       "title": "烟花",
@@ -376,6 +376,21 @@
       "season": "",
       "director": "Danny Boyle",
       "studio": "PolyGram Filmed Entertainment"
+    },
+    {
+      "title": "八恶人",
+      "alias": "The Hateful Eight",
+      "season": "",
+      "finish": "2024-11-08",
+      "release": "2015",
+      "poster": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2306383252.jpg",
+      "director": "昆汀·塔伦蒂诺",
+      "studio": "",
+      "actor": "塞缪尔·杰克逊、库尔特·拉塞尔、詹妮弗·杰森·李、沃尔顿·戈金斯",
+      "link": "https://movie.douban.com/subject/25787888/",
+      "review": "",
+      "score": 8.7,
+      "score_imdb": ""
     },
     {
       "title": "海边的曼彻斯特",
