@@ -202,6 +202,15 @@
         <li class="log-entry">
           <time datetime="2026-12-19">2026-12-19</time>
           <div>
+            <h2>数据页豆瓣海报也压缩</h2>
+            <p>250 张豆瓣海报缩到 180px 宽，6.1MB → 3.2MB；图片仍按需 lazy 加载。</p>
+            <div class="log-tags"><span>海报</span><span>性能</span></div>
+            <p class="log-how"><strong>关键做法：</strong>JPEG quality 80、progressive；<code>data.js</code> 给本地海报加 <code>?v=20261219</code> 破缓存。</p>
+          </div>
+        </li>
+        <li class="log-entry">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <div>
             <h2>海报瘦身与电影海报本地化</h2>
             <p>动画海报从约 9.6MB 压到 1.9MB；电影日志 37 条海报全部改成本地 WebP，不再加载 OMDb/豆瓣外链。</p>
             <div class="log-tags"><span>海报</span><span>性能</span></div>

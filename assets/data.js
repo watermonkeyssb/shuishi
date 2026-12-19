@@ -348,7 +348,7 @@
     );
     if (SHOW_COVERS && (localCover || remoteCover)) {
       var img = document.createElement("img");
-      img.src = item.cover;
+      img.src = item.cover + (item.cover.indexOf("assets/posters/") === 0 ? "?v=20261219" : "");
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
