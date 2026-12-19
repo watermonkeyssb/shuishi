@@ -24,7 +24,7 @@
     poster.className = "watch-poster";
     if (item.poster) {
       var img = document.createElement("img");
-      img.src = item.poster;
+      img.src = item.poster + (String(item.poster).startsWith("assets/") ? "?v=20261219" : "");
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
