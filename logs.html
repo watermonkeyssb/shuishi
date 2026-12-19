@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script src="assets/site.js?v=20261202b" defer></script>
   <script src="assets/logs.js?v=20261202f" defer></script>
-  <script src="assets/watch-log.js?v=20261216" defer></script>
+  <script src="assets/watch-log.js?v=20261219" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -199,6 +199,15 @@
         </header>
         <p class="log-note">最新在上。每条下面有「关键做法」；完整流程见 <a href="how.html">做法</a>。</p>
         <ol class="log-timeline">
+        <li class="log-entry">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <div>
+            <h2>海报瘦身与电影海报本地化</h2>
+            <p>动画海报从约 9.6MB 压到 1.9MB；电影日志 37 条海报全部改成本地 WebP，不再加载 OMDb/豆瓣外链。</p>
+            <div class="log-tags"><span>海报</span><span>性能</span></div>
+            <p class="log-how"><strong>关键做法：</strong>海报统一缩到 240px 宽、WebP quality 80；电影海报下载后覆盖本地路径；<code>img</code> 保留 lazy，并加 <code>decoding=async</code>。</p>
+          </div>
+        </li>
         <li class="log-entry">
           <time datetime="2026-12-16">2026-12-16</time>
           <div>
