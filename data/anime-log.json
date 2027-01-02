@@ -1,20 +1,21 @@
 {
-  "updated_at": "2026-12-30T15:55:36.129Z",
+  "updated_at": "2027-01-02T12:45:00+08:00",
   "items": [
     {
       "title": "KAIBA",
       "alias": "海马",
       "season": "",
       "finish": "2026-12-30",
-      "release": "",
-      "poster": "",
-      "director": "",
-      "studio": "",
+      "release": "2008-04-10",
+      "poster": "assets/posters/anime/1625.webp",
+      "director": "汤浅政明",
+      "studio": "MADHOUSE",
       "actor": "",
-      "link": "",
+      "link": "https://fxbgm.tv/subject/1625",
       "review": "不知道算不算得上神作了 画风对口 前期单元剧都很喜欢 音乐好听 画面得劲 前期有点像小王子那种 后期有点抽象没看懂…那个蓝色头发的小姑娘好喜欢 可爱又有点sex的感觉 讲真这部人物没有出那种盲盒还是有点可惜 比泡泡*特好太多了人设",
-      "score": "",
-      "score_imdb": ""
+      "score": 8,
+      "score_imdb": "",
+      "bgm_id": 1625
     },
     {
       "title": "相聚一刻",
@@ -1869,6 +1870,22 @@
       "director": "合田浩章",
       "studio": "AIC",
       "bgm_id": 4217
+    },
+    {
+      "title": "英儿",
+      "alias": "「エイジ」 / EIJI / 少年拳击手",
+      "season": "OVA",
+      "poster": "assets/posters/anime/75239.webp",
+      "release": "1990-08-25",
+      "start": "",
+      "finish": "",
+      "review": "",
+      "score": 6.3,
+      "score_imdb": "",
+      "link": "https://fxbgm.tv/subject/75239",
+      "director": "西久保瑞穗",
+      "studio": "I.G Tatsunoko",
+      "bgm_id": 75239
     }
   ]
 }
